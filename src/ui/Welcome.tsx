@@ -17,6 +17,7 @@ import { toggleTheme, useTheme } from './theme';
 const ExamplePlans = lazy(() => import('./ExamplePlans').then((m) => ({ default: m.ExamplePlans })));
 const ExampleSizeSheet = lazy(() => import('./ExampleSize').then((m) => ({ default: m.ExampleSizeSheet })));
 const AreaCards = lazy(() => import('./AreaCards').then((m) => ({ default: m.AreaCards })));
+const ReleaseNotes = lazy(() => import('./ReleaseNotes').then((m) => ({ default: m.ReleaseNotes })));
 const LegalPanel = lazy(() => import('./LegalPanel').then((m) => ({ default: m.LegalPanel })));
 
 const plants = (n: number) => t(`${n} tő`, `${n} plants`);
@@ -39,6 +40,7 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
   const project = useProject((s) => s.project);
   const [picked, setPicked] = useState<string[]>(AREA_TEMPLATES.map((tp) => tp.key));
   const [legalOpen, setLegalOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
   const toggle = (k: string) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
   const other = getLang() === 'hu' ? 'en' : 'hu';
   const { dark } = useTheme();
@@ -212,6 +214,16 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
         {legalOpen && (
           <Suspense fallback={<p className="mono muted">{t('Betöltés…', 'Loading…')}</p>}>
             <LegalPanel />
+          </Suspense>
+        )}
+      </details>
+      <details className="welcome-legal welcome-version" onToggle={(e) => setNotesOpen(e.currentTarget.open)}>
+        <summary>
+          {t(`Verzió ${__APP_VERSION__}`, `Version ${__APP_VERSION__}`)} · {t('verziótörténet', 'release notes')}
+        </summary>
+        {notesOpen && (
+          <Suspense fallback={<p className="mono muted">{t('Betöltés…', 'Loading…')}</p>}>
+            <ReleaseNotes />
           </Suspense>
         )}
       </details>
