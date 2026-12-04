@@ -1,0 +1,61 @@
+# Release notes
+
+The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
+
+## 0.8.1 – 2026-12-04
+
+- The start page shows the current version number below the terms of use, and opens these release notes in one click.
+
+## 0.8.0 – 2026-12-04
+
+- **3D visualisation from the plan**: **Make the visualisation** in the Visualisation window draws the variant on the plan as an aerial view, computed from the plan data. Every plant in its place, each species with its own form and colour, with a fence, dimension lines and a title block; free-shape areas too. Download as PNG, PDF (with the full plant list) and manifest.json. Works on phones and offline.
+- **Prices hidden by default**: switch them on in *Menu → View and layers → Show prices*. When off, no price appears in the list, the totals, the exports, the print or the ChatGPT brief; the data keeps them.
+- **Structured ChatGPT brief**: role, site, plant table (every plant with id, species and coordinates), species, style, camera, prohibitions and a verification block with the plan's real plant count.
+- **New example plan**: “Curving front-garden bed”, with a free-shape area (eleven example plans in all).
+- **Start page**: your areas below the project list, as drawn cards in a row you can swipe.
+- The outdoor bench label is easy to read; plants on a lawn strip no longer get a warning.
+- Guide: fresh screenshots in Hungarian and English; chapter 16 is now “Visualisation (3D and ChatGPT)”.
+- Closed testing on Cloudflare (guide and upload command); the nursery server starts without settings in development.
+
+## 0.7.0 – 2026-11-06
+
+- **Several projects** on the device (Continue button, copy, rename, delete); images stored separately, once.
+- **Tiers**: Basic, Advanced and Pro in one app; locked features show a lock.
+- **Simple mode** and **larger text**; rarely used actions in the ⋯ menu; tree crowns as outline, transparent or filled.
+- Example plans fitted to your own garden size.
+- **171 species**: roses, fruit, vegetables, herbs; edible, native and bee-friendly marks; sowing, planting-out and harvest calendar; guide prices with a date.
+- Pro: PDF with your own header, **nursery catalogue** from a server (species, pot sizes, prices, stock; offline too), nursery admin page.
+- Feedback from the app; anonymous statistics only with consent.
+- Faster start (smaller start-up bundle).
+
+## 0.6.2 – 2026-11-03
+
+- Help button on the start page; English is the default language (following the browser).
+
+## 0.6.1 – 2026-11-02
+
+- Wikipedia photos off by default; safer share links; security headers; GDPR privacy notice with a contact e-mail; notice about what is sent to ChatGPT.
+
+## 0.6.0 – 2026-11-02
+
+- Ten planted example plans on the start page (Mediterranean, château, country yard, alpine, English, Japanese, prairie, shade, modern, round pollinator garden).
+
+## 0.5.0 – 2026-11-02
+
+- Round and oval areas; 146 plant pictograms (side and top view); concept plan mode; preferred plants in the idea generator.
+
+## 0.4.0 – 2026-10-31
+
+- New name and identity: **Planterra**. Start page (new area, your areas, templates); the logo leads home; the plan always shows the chosen variant; default names follow the language.
+
+## 0.3.0 – 2026-10-30
+
+- Persistent storage and backup reminder; legal pages; security hardening; location and climate; data checks; quick actions.
+
+## 0.2.0 – 2026-10-30
+
+- Idea generator with mixed planting and extra spacing; visualisation with ChatGPT; dark mode; bilingual interface; elements toolbar; variant tree; plant replacement; info card with photo; in-app help.
+
+## 0.1.0 – 2026-10-29
+
+- First version: areas, plant list, drifts, rows and curves, rule checks, plant list and ordering, season view, variants, schedule, export (PDF, PNG, SVG, JSON, read-only link); installable and works offline.

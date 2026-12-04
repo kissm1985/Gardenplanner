@@ -1,0 +1,61 @@
+# Verziótörténet
+
+A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
+
+## 0.8.1 – 2026-12-04
+
+- A kezdőoldal alján, a felhasználási feltételek alatt látszik az aktuális verziószám, és egy kattintással megnyílik ez a verziótörténet.
+
+## 0.8.0 – 2026-12-04
+
+- **3D látványterv a tervből**: a Látványterv ablak **Látványterv készítése** gombja a rajzon látható változatot légi nézetben, a terv adataiból rajzolja meg. Minden növény a helyén, fajonként saját formával és színnel, kerítéssel, méretvonalakkal és címblokkal; szabad alakú területen is. Letöltés PNG-ben, PDF-ben (teljes növénylistával) és manifest.json-ként. Telefonon és internet nélkül is működik.
+- **Árak alapból rejtve**: az árakat a *Menü → Nézet és rétegek → Árak megjelenítése* kapcsolja be. Kikapcsolva a lista, az összesítés, az exportok, a nyomtatás és a ChatGPT-leírás sem tartalmaz árat; az adat megmarad.
+- **Strukturált ChatGPT-leírás**: szerep, telek, növénytábla (minden növény azonosítóval, fajjal és koordinátával), fajok, stílus, kamera, tiltások és ellenőrző blokk a terv tényleges növényszámával.
+- **Új példaterv**: „Kanyargó előkerti ágyás”, szabad alakú területtel (összesen tizenegy példaterv).
+- **Kezdőoldal**: a területek a projektlista alatt, rajzos kártyákon, vízszintesen lapozható sávban.
+- A kültéri pad felirata jól olvasható; a gyepsávra tett növény nem kap figyelmeztetést.
+- Útmutató: friss képernyőképek magyarul és angolul; a 16. fejezet új címe „Látványterv (3D és ChatGPT)”.
+- Zárt tesztelés Cloudflare-en (útmutató és feltöltő parancs); a kertészeti szerver beállítás nélkül is indul fejlesztéskor.
+
+## 0.7.0 – 2026-11-06
+
+- **Több projekt** a készüléken (Folytatás gomb, másolás, átnevezés, törlés); a képek külön, egyszer tárolva.
+- **Csomagok**: Alap, Haladó és Profi egy alkalmazásban; a zárolt funkció lakattal látszik.
+- **Egyszerű mód** és **nagyobb betűk**; a ritkán használt műveletek a ⋯ menüben; lombkorona körvonallal, áttetszően vagy kitöltve.
+- Példatervek a saját kert méretére igazítva.
+- **171 faj**: rózsák, gyümölcsök, zöldségek, fűszernövények; ehető, őshonos, méhbarát jelölés; vetési, kiültetési és szüreti naptár; irányárak dátummal.
+- Profi: saját fejlécű PDF, **kertészeti katalógus** szerverről (fajok, cserépméretek, árak, készlet; offline is), kertészeti admin felület.
+- Visszajelzés küldése az alkalmazásból; névtelen statisztika csak hozzájárulással.
+- Gyorsabb indulás (kisebb induló csomag).
+
+## 0.6.2 – 2026-11-03
+
+- Súgó gomb a kezdőoldalon; az alapértelmezett nyelv az angol (a böngésző nyelve szerint).
+
+## 0.6.1 – 2026-11-02
+
+- A Wikipédia-fotók alapból kikapcsolva; biztonságosabb megosztott link; biztonsági fejlécek; adatvédelmi tájékoztató a GDPR szerint, kapcsolati e-mail-címmel; tájékoztató a ChatGPT-nek küldött adatokról.
+
+## 0.6.0 – 2026-11-02
+
+- Tíz beültetett példaterv a kezdőoldalon (mediterrán, kastélykert, vidéki udvar, alpesi, angol, japán, préri, árnyék, modern, kerek pillangókert).
+
+## 0.5.0 – 2026-11-02
+
+- Kör és ellipszis alakú terület; 146 növénypiktogram (oldal- és felülnézet); koncepcióterv-mód; preferált növények az ötletgenerátorban.
+
+## 0.4.0 – 2026-10-31
+
+- Új név és arculat: **Planterra**. Kezdőoldal (új terület, területeid, sablonok); a logóval vissza a kezdőoldalra; a rajzon mindig a választott terv; az alapnevek nyelvváltáskor átfordulnak.
+
+## 0.3.0 – 2026-10-30
+
+- Tartós tárhely és mentés-emlékeztető; jogi oldalak; biztonsági megerősítés; helyszín és éghajlat; adatellenőrzés; gyors műveletek.
+
+## 0.2.0 – 2026-10-30
+
+- Ötletgenerátor vegyes ültetéssel és plusz tőtávval; látványterv ChatGPT-vel; sötét mód; kétnyelvű felület; elemek eszköztár; változatfa; növénycsere; infókártya fotóval; súgó az alkalmazásban.
+
+## 0.1.0 – 2026-10-29
+
+- Az első verzió: területek, növénylista, folt, sor és ív, szabályellenőrzés, növénylista és rendelés, évszaknézet, változatok, menetrend, export (PDF, PNG, SVG, JSON, csak olvasható link); telepíthető, offline is működik.
