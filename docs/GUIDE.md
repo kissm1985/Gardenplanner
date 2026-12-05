@@ -38,16 +38,20 @@ All data stays on your own device, there is no sign-up, and after the first visi
 
 <img src="img/en/01-kezdo.png" width="280" align="right" alt="Start screen">
 
-The app opens with the **start page** every time, and the **Planterra logo** at the left of the top bar brings you back to it at any time. From the top:
+The app opens with the **start page** every time, and the **house** icon at the left of the top bar brings you back to it at any time. The start page has three clearly separate blocks:
 
-1. **+ Create a new area**: start with an empty area; the form opens at once (name, size, facing, sun; a rectangle, a circle or a free shape drawn on the plan, see [chapter 3](#3-areas)).
-2. **Your areas** (below the project list): the areas already planned, as cards with a small drawing of the plan on screen, size and plant count, in a row you can swipe. Tap one to open it.
-3. **Example plans**: eleven finished, planted plans for inspiration, each with a small drawing: *Mediterranean garden, Château garden, Country yard, Alpine rock garden, English garden, Japanese garden, Prairie garden, Shade garden, Modern city garden, Round pollinator garden, Curving front-garden bed* (the last one has a free shape). Tap one and it is added to your project as a new area with its planted **Plan A** and design notes; then change, copy or generate ideas for it freely. They use built-in species only, at the recommended spacing; a species you deleted from the database comes back.
-4. **Templates** (empty, only the area's data and elements):
+1. **Your projects**: the projects stored on this device (one project = one garden). Above them, **Continue** opens the area you edited last. Tap a project to open its **project page** (see below). **+ New project** starts an empty project and takes you straight to its page. Areas are neither created nor listed on the start page: they always belong to a project.
+2. **Example plans**: eleven finished, planted plans for inspiration, each with a small drawing: *Mediterranean garden, Château garden, Country yard, Alpine rock garden, English garden, Japanese garden, Prairie garden, Shade garden, Modern city garden, Round pollinator garden, Curving front-garden bed* (the last one has a free shape). On the start page a tap makes it a **new project** with its planted **Plan A** and design notes; then change it freely. They use built-in species only, at the recommended spacing; a species you deleted from the database comes back.
+3. **Templates**: empty areas with ready sizes and elements, no plants:
    - **House-side strip**: a 120 × 1200 cm gravel strip between the house wall and the pavement, for plants up to 50 cm;
-   - **Garden with lawn strip**: 500 × 1200 cm, a curved lawn strip in the middle, beds on both sides, a walnut tree next door.
+   - **Garden with lawn strip**: 500 × 1200 cm, a curved lawn strip in the middle, beds on both sides, a walnut tree next door;
+   - and **your own templates** (marked *own*, see [chapter 3](#3-areas)).
 
-   On the first start tick them and use **Start with the chosen templates**; later one tap adds a template as a new area.
+   On the first start tick the built-in templates and use **Start with the chosen templates**. Later a tap on a template starts a new project with it.
+
+<img src="img/en/01b-projektoldal.png" width="280" align="right" alt="Project page with its areas">
+
+**Project page**: the project's name (**Rename**), its **Areas** as cards (a small drawing of the plan, size and plant count; tap to open), and below them three ways to a new area: **+ New area** (empty; name, size, facing, sun; a rectangle, a circle or a free shape, see [chapter 3](#3-areas)), **New area from a template** and **New area from an example plan** (here the example becomes a new area of the project). **‹ Projects** takes you back to the project list.
 
 At the bottom of the start page, below the terms of use, you see the **current version number**; tap it to open the **release notes** (what changed in each version).
 
@@ -63,7 +67,7 @@ The first time, a short three-step introduction shows the most important buttons
 
 **Top bar**
 
-- **Planterra logo**: back to the start page (new area, your areas, example plans, templates).
+- **House**: back to the start page (projects, example plans, templates).
 - **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too.
 - **EN / HU**: switches to English or Hungarian with one tap.
@@ -76,7 +80,7 @@ The first time, a short three-step introduction shows the most important buttons
 **Plan style** (*View → Plan style*, or in ⚡ quick actions):
 
 - **Standard**: every plant is a coloured disc with its species code (e.g. purple coneflower = pink disc marked “EC”). The list and the legend use these.
-- **Concept plan**: each plant shows the species’ top-view drawing, sized by its mature spread; drifts keep their “code × count” label. Image exports follow it. The season view shows the monthly colours in both styles.
+- **Concept plan** (the default for new projects, in every tier): each plant shows the species’ top-view drawing, sized by its mature spread; drifts keep their “code × count” label. Image exports follow it. The season view shows the monthly colours in both styles.
 
 **Quick actions (⚡)**: on the right of the plan, above the zoom buttons. A searchable list of every feature (e.g. “replace”, “image”, “backup”), and the **steps of a first plan** checklist: area, fixed elements, plants, fixing errors, a variant, the list, a backup. Done steps tick themselves. On a computer **Ctrl+K** opens it too.
 
@@ -98,7 +102,8 @@ The first time, a short three-step introduction shows the most important buttons
 | **Plant** | place single plants |
 | **Drift** | fill an area with one species |
 | **Row** | plant along a straight line or a curve |
-| **Elements** | draw lawn, paving, wall, fence, tap, tree and so on |
+| **Surfaces** | lawn, paving, path/walkway, gravel bed, mulch |
+| **Objects** | wall, fence, window, tap, manhole, well, pond, shed, compost bin, rain barrel, raised bed, tree, walnut, bench, other |
 | **Season** | the garden’s colours month by month |
 | **List** | plant list, ordering, cost, schedule |
 
@@ -108,14 +113,15 @@ The first time, a short three-step introduction shows the most important buttons
 
 <img src="img/en/11-teruletek.png" width="280" align="right" alt="Areas">
 
-A project can have several areas (e.g. front garden, side strip, back garden). Tap the **area name** to open the list:
+A project can have several areas (e.g. front garden, side strip, back garden). New areas are always made inside a project: on the project page (see [chapter 1](#1-first-start)) or in the planner. Tap the **area name** to open the list:
 
 - **Tap an area’s name** to switch to it.
 - **Edit**: name, size, facing, sun, soil and limits.
 - **Edit shape**: drag the corners of the area on the plan.
 - **+ Lawn strip**: draw a lawn on this area (see [chapter 4](#4-fixed-elements-lawn-paving-wall-tree)).
+- **Save as template**: the area's size, shape, facing, sun, soil, limits and fixed elements (no plants) are saved as your own template. Own templates stay on this device, are offered in every project, for new areas and new projects; rename or delete them from their ⋯ menu (areas made from them stay).
 - **Delete**: undo brings it back.
-- **+ New area** or **From a template**: add an area.
+- **+ New area** or **From a template** (built-in and own): add an area to this project.
 
 **New area details**
 
@@ -141,30 +147,37 @@ A project can have several areas (e.g. front garden, side strip, back garden). T
 
 ## 4. Fixed elements: lawn, paving, wall, tree…
 
-<img src="img/en/10-elemek.png" width="280" align="right" alt="Elements toolbar, drawing a lawn">
+<img src="img/en/10-elemek.png" width="280" align="right" alt="Surfaces toolbar, drawing a lawn">
 
-Fixed elements are not plants but part of the plan: the rules and the idea generator take them into account. The **Elements** button in the bottom toolbar opens a row of elements under the plan.
+Fixed elements are not plants but part of the plan: the rules and the idea generator take them into account. The bottom toolbar has them in two groups: **Surfaces** and **Objects** each open a row under the plan. (On a phone the buttons read *Surface* and *Object*.)
+
+**Surfaces**
 
 | Element | How you draw it |
 |---|---|
-| **Lawn strip** | Tap its corners, then *Done*. Plants may go on it (e.g. a tree or bulbs in the grass) without a warning; it does not count towards the bed area. |
-| **Paving, Gravel bed, Pond, Shed, Raised bed** | Drag out the rectangle (the pond becomes an oval); a tap places one of the default size. |
-| **Wall, Fence, Path** | Drag along the line; it follows the longer direction. |
-| **Window, Tap, Manhole, Well, Compost bin, Rain barrel, Bench, Tree, Walnut, Other** | Tap the plan where it should go. |
+| **Lawn strip** | Tap its corners, then *Done*. Plants may go on it (e.g. a tree or bulbs in the grass) without a warning; the lawn does not count towards the bed area. |
+| **Paving, Gravel bed, Mulch** | Drag out the rectangle; a tap places one of the default size. |
+| **Path** | Drag along the line; it follows the longer direction. |
 
-**Gravel beds** and **raised beds** can be planted. A plant on paving, a path, pond, well, shed, compost bin, rain barrel, bench, tap or manhole gets a warning, and the idea generator and zone fill leave them free.
+**Objects**
+
+| Element | How you draw it |
+|---|---|
+| **Wall, Fence** | Drag along the line; it follows the longer direction. |
+| **Pond, Shed, Raised bed** | Drag out the rectangle (the pond becomes an oval); a tap places one of the default size. |
+| **Window, Tap, Manhole, Well, Compost bin, Rain barrel, Tree, Walnut, Bench, Other** | Tap the plan where it should go. |
+
+**Gravel beds**, **mulch** and **raised beds** can be planted. A plant on paving, a path, pond, well, shed, compost bin, rain barrel, bench, tap or manhole gets a warning, and the idea generator and zone fill leave them free.
+
+**After placing**, the app switches to the **Select** tool by itself and the new element stays selected: drag it, resize it, or edit it with **Details**. For another element tap **Surfaces** or **Objects** again. (Likewise after a drift, a row, a curve or a lawn strip, Select is active; after single plants the Plant tool stays, so you can place several in a row.)
 
 **Selecting and changing elements**
 
-- Tap any element to select it (with the **Select** tool, or with the **Elements** tool when no element is picked). Its name, **Details** and **Delete** appear at the bottom.
-- Small elements (tap, manhole, well, bench, tree…) can be dragged straight away. Large ones (wall, fence, paving, lawn, pond, shed, path…) **only move once selected**, so scrolling the plan does not shift them by accident.
+- Tap any element to select it. Its name, **Details** and **Delete** appear at the bottom.
+- Small elements (tap, manhole, well, bench, tree…) can be dragged straight away. Large ones (wall, fence, paving, lawn, pond, shed, path, mulch…) **only move once selected**, so scrolling the plan does not shift them by accident.
 - Drag the **handle** at the selected element’s corner to resize it (for a tree, its crown radius).
-- **Details** sets the type, label, position and size to the centimetre.
+- **Details** sets the type, label, **colour**, position and size to the centimetre. The colour is saved with the plan and shows on the plan, in image exports and in the 3D visualisation; **Default colour** brings back the type's own colour.
 - Trees are selected by their trunk, so elements under the crown stay reachable.
-
-**After placing**
-
-- The new element stays selected: drag it, resize it, or edit it with **Details**.
 - A lawn’s shape can be changed later: *List → lawn strip → Edit the shape on the plan*.
 - **List** shows all elements; for a lawn also its area in m², handy for seed or turf.
 
@@ -519,7 +532,7 @@ Drifts and rows: one gesture, and the count is automatic. Single plants are best
 
 **How do I plan a brand-new garden?**
 1. Create an area (rectangle or drawn shape) and set the facing, sun, soil and limits.
-2. With the **Elements** tool draw the lawn, paving, wall, fence and existing trees.
+2. With the **Surfaces** tool draw the lawn and paving, with **Objects** the wall, fence and existing trees.
 3. Ask the **idea generator** for an idea or two, or plant by hand.
 4. Fix or mute the warnings.
 5. Mark the best variant as **★ chosen**.
@@ -552,7 +565,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 ## 19. Projects, tiers, simple mode
 
-**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). **Continue** opens the plan you edited last. Start a new project from the list; it is named “My garden 2”, “My garden 3”… and you can rename it. Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
+**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). **Continue** opens the plan you edited last. Start a new project with **+ New project**; it is named “My garden 2”, “My garden 3”… and you can rename it. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
 **Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, **Quick actions** and **Feedback**. The language switch (**EN / HU**) stays one tap away in the top bar.
 

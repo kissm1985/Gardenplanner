@@ -100,14 +100,17 @@ await page
 await page.getByRole('button', { name: L('Kijelölés', 'Select'), exact: true }).click();
 await page.locator('.area-outline').waitFor();
 
-// Elements toolbar: drawing a lawn strip.
-await page.getByRole('button', { name: L('Elemek', 'Elements'), exact: true }).click();
+// Surfaces toolbar: drawing a lawn strip.
+await page.getByRole('button', { name: L('Felületek', 'Surfaces'), exact: true }).click();
 ({ r, cm } = await box());
 await shot('10-elemek', async () => {
   await page
-    .getByRole('toolbar', { name: L('Elemek', 'Elements') })
+    .getByRole('toolbar', { name: L('Felületek', 'Surfaces') })
     .getByRole('button', { name: L('Gyepsáv', 'Lawn strip') })
     .click();
+  // The element row closes while drawing, so the plan moves: measure it again.
+  await page.waitForTimeout(400);
+  ({ r, cm } = await box());
   for (const [x, y] of [
     [0, 1080],
     [120, 1080],
@@ -193,11 +196,16 @@ await shot('18-latvanyterv-3d', async () => {
 });
 await close();
 
-// Start page last, so it shows the projects, the area cards and the examples.
+// Start page last, so it shows the projects and the examples; then the project page with its areas.
 await shot('01-kezdo', async () => {
   await page.locator('button.topbar-brand').click();
-  await page.locator('.home-areas').waitFor();
-  await page.locator('.home-continue').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.locator('.home-block-projects').waitFor();
+  await page.locator('.home-block-projects').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+});
+await shot('01b-projektoldal', async () => {
+  await page.locator('.home-project.is-current').click();
+  await page.locator('.project-page .home-areas').waitFor();
+  await page.locator('.project-page').evaluate((el) => el.scrollIntoView({ block: 'start' }));
 });
 
 await browser.close();

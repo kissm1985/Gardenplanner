@@ -2,6 +2,18 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.0 – 2026-12-05
+
+- **Project-centred start page**: the start page lists only projects; areas show on the project's own page and are created there (empty, from a template or from an example plan). A project can hold several areas.
+- The start page has three clearly separate blocks: **Your projects**, **Example plans**, **Templates**. An example becomes a new project from the start page, and a new area from a project page.
+- **Own templates**: save an area as a template in the Areas window (size, shape, facing, soil, limits, elements; no plants). Offered for new areas and new projects; rename or delete them.
+- **Surfaces and Objects**: the Elements tool splits into two groups. Surfaces: lawn, paving, path, gravel bed and the new **mulch**. Objects: wall, fence, window, tap, manhole, well, pond, shed, compost bin, rain barrel, raised bed, tree, walnut, bench, other.
+- **Element colour**: give any element its own colour in Details; it is saved with the plan and shows on the plan, in images and in the 3D visualisation.
+- After drawing an element, a drift, a row, a curve or a lawn strip, the app switches to the **Select** tool.
+- A **house** icon at the top left leads back to the projects.
+- New projects open in the **concept plan** view (plant drawings); the concept plan is available in every tier.
+- The lawn strip hint is corrected: plants may go on it.
+
 ## 0.8.1 – 2026-12-04
 
 - The start page shows the current version number below the terms of use, and opens these release notes in one click.
