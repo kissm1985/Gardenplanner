@@ -527,6 +527,9 @@ After the first visit it **works offline**, and your work is saved on the device
 
 ## 18. Tips and FAQ
 
+**I see “A new version is available”. Is my plan lost?**
+No. It shows when Planterra was updated meanwhile and the tab still runs the old version (the app first reloads once by itself). Press **Reload**; if that does not help, close every Planterra tab and open it again. Without internet it says “No internet connection”: reload once you are back online.
+
 **Which tool plants many plants fast?**
 Drifts and rows: one gesture, and the count is automatic. Single plants are best for specimens, trees and accents.
 

@@ -23,6 +23,9 @@ import { SHARE_PREFIX } from './engine/io';
 import { autosave, loadProject, setCurrentProjectId, StoredProjectError } from './store/persist';
 import { useProjects } from './store/projects';
 import { ErrorBoundary, RecoveryScreen } from './ui/Recovery';
+import { installChunkReload } from './engine/chunkReload';
+
+installChunkReload();
 import { useProject } from './store/projectStore';
 
 autosave.onError(() => {

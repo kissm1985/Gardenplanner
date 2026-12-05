@@ -2,6 +2,10 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.2 – 2026-12-05
+
+- **Frissítés közben nincs többé „Valami elromlott”**: ha egy új verzió feltöltése után a még nyitott, régi alkalmazás nem találja egy programrészét, a terv mentése után magától egyszer újratölt, és az új verzió indul. Ha ez sem segít, „Új verzió érhető el” vagy „Nincs internetkapcsolat” üzenet jelenik meg, a terv törlésének lehetősége nélkül.
+
 ## 0.9.1 – 2026-12-05
 
 - Az **+ Új projekt** először a projekt nevét kéri (az ajánlott név „Kertem 2”, „Kertem 3”…), így a név a projekté lesz, nem a területé.

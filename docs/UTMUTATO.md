@@ -527,6 +527,9 @@ Első megnyitás után **internet nélkül is működik**, és a munka a készü
 
 ## 18. Tippek és gyakori kérdések
 
+**„Új verzió érhető el” üzenetet látok. Elveszett a tervem?**
+Nem. Ez akkor jelenik meg, ha a Planterra közben frissült, és a lap még a régi verziót futtatja (az alkalmazás ilyenkor előbb magától egyszer újratölt). Nyomd meg az **Újratöltés** gombot; ha ez sem segít, zárd be az összes Planterra-lapot, és nyisd meg újra. Internet nélkül „Nincs internetkapcsolat” a felirat: ilyenkor a kapcsolat visszatérése után tölts újra.
+
 **Melyik eszközzel ültessek gyorsan sok tövet?**
 Foltokkal és sorokkal: egy mozdulat, és a darabszám automatikus. Egyedi tövet csak szoliternek, fának vagy hangsúlynak érdemes letenni.
 
