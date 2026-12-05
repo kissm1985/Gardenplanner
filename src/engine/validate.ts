@@ -82,6 +82,7 @@ function area(a: unknown, i: number) {
     n(f, 'y', where);
     for (const k of ['w', 'h', 'radius']) n(f, k, where, true);
     if (f.polygon !== undefined) points(f.polygon, where, 3);
+    if (f.color !== undefined && !(typeof f.color === 'string' && /^#[0-9a-f]{6}$/i.test(f.color))) fail(where, t('hibás elemszín', 'bad element colour'));
   }
   const variants = arr(a, 'variants', where, LIMITS.variantsPerArea);
   if (!variants.length) fail(where, t('nincs változat', 'no variant'));

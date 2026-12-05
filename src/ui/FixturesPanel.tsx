@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { FeatureButton } from './Locked';
 import { polygonArea } from '../model/geometry';
-import { FIXTURE_LABEL, newFixture, retype } from '../model/fixtures';
+import { FIXTURE_DEFAULT_COLOR, FIXTURE_LABEL, OBJECT_TYPES, SURFACE_TYPES, newFixture, retype } from '../model/fixtures';
 import type { Area, Fixture, FixtureType } from '../model/types';
 import { startLawnEdit } from './ShapeEditBar';
 import { selectCurrentArea, useProject } from '../store/projectStore';
@@ -12,26 +12,7 @@ import { loadImage } from './imageFile';
 
 export { FIXTURE_LABEL };
 
-const ADDABLE: FixtureType[] = [
-  'walnut',
-  'tree',
-  'window',
-  'tap',
-  'manhole',
-  'paving',
-  'wall',
-  'fence',
-  'gravel',
-  'path',
-  'pond',
-  'well',
-  'shed',
-  'compost',
-  'rainBarrel',
-  'bench',
-  'raisedBed',
-  'other',
-];
+const ADDABLE: FixtureType[] = [...SURFACE_TYPES.filter((x) => x !== 'lawn'), ...OBJECT_TYPES];
 
 /** List, add and edit fixed elements; walnut juglone radius setting. */
 export function FixturesPanel({ onDone }: { onDone: () => void }) {
@@ -77,7 +58,7 @@ export function FixturesPanel({ onDone }: { onDone: () => void }) {
         {area.fixtures.map((x) => (
           <li key={x.id}>
             <button type="button" className="plant-row" onClick={() => setEditing(x.id)}>
-              <span className={`fx-dot fx-dot-${x.type}`} aria-hidden="true" />
+              <span className={`fx-dot fx-dot-${x.type}`} style={x.color ? { background: x.color } : undefined} aria-hidden="true" />
               <span className="plant-row-text">
                 <b>{localName(x.label) || FIXTURE_LABEL[x.type]}</b>
                 <span className="mono muted">
@@ -103,15 +84,23 @@ export function FixturesPanel({ onDone }: { onDone: () => void }) {
       </div>
       <p className="mono muted">
         {t(
-          'A gyepre nem kerül növény: ha mégis oda tennél, figyelmeztet. A gyep nem számít bele az ágyás területébe (mulcs, talajtakarás).',
-          'No plants go on the lawn: you get a warning if one does. The lawn does not count as bed area (mulch, cover).',
+          'Gyepsáv: koppints a sarkaira. Növény is kerülhet rá (pl. fa vagy hagymások a gyepben); a gyep nem számít bele az ágyás területébe.',
+          'Lawn strip: tap its corners. Plants may go on it too (e.g. a tree or bulbs in the grass); the lawn does not count as bed area.',
         )}
       </p>
-      <h3 className="sub-h">{t('Új elem a nézet közepére', 'New element in the middle of the view')}</h3>
+      <h3 className="sub-h">{t('Új felület a nézet közepére', 'New surface in the middle of the view')}</h3>
       <div className="seg">
-        {ADDABLE.map((t) => (
-          <button key={t} type="button" className="btn btn-small" onClick={() => add(t)}>
-            + {FIXTURE_LABEL[t]}
+        {SURFACE_TYPES.filter((x) => x !== 'lawn').map((ty) => (
+          <button key={ty} type="button" className="btn btn-small" onClick={() => add(ty)}>
+            + {FIXTURE_LABEL[ty]}
+          </button>
+        ))}
+      </div>
+      <h3 className="sub-h">{t('Új objektum a nézet közepére', 'New object in the middle of the view')}</h3>
+      <div className="seg">
+        {OBJECT_TYPES.map((ty) => (
+          <button key={ty} type="button" className="btn btn-small" onClick={() => add(ty)}>
+            + {FIXTURE_LABEL[ty]}
           </button>
         ))}
       </div>
@@ -174,6 +163,22 @@ function FixtureForm({ f, onBack, onReshape }: { f: Fixture; onBack: () => void;
         <span>{t('Felirat', 'Label')}</span>
         <input key={f.label} defaultValue={localName(f.label)} onBlur={(e) => e.target.value !== localName(f.label) && upd({ label: e.target.value })} />
       </label>
+      <div className="field">
+        <span id={`fx-color-${f.id}`}>{t('Szín', 'Colour')}</span>
+        <div className="fx-color-row">
+          <input
+            type="color"
+            aria-labelledby={`fx-color-${f.id}`}
+            value={f.color ?? FIXTURE_DEFAULT_COLOR[f.type]}
+            onChange={(e) => upd({ color: e.target.value.toLowerCase() })}
+          />
+          {f.color && (
+            <button type="button" className="btn btn-small" onClick={() => upd({ color: undefined })}>
+              {t('Alapszín', 'Default colour')}
+            </button>
+          )}
+        </div>
+      </div>
       {!f.polygon && (
         <div className="field-row">
           {num('x', 'x (cm)')}

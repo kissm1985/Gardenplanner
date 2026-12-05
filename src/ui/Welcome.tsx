@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { ConsentBanner } from './ConsentBanner';
-import { roomForArea, roomForProject } from './Locked';
+import { roomForProject } from './Locked';
+import { ProjectPage } from './ProjectPage';
+import { TemplateCards } from './TemplateCards';
 import { AREA_TEMPLATES } from '../data/templates';
 import { getLang, setLang, t } from '../i18n';
 import { localName } from '../i18n/names';
@@ -16,7 +18,6 @@ import { toggleTheme, useTheme } from './theme';
 // The example plans (data and thumbnails) load right after the start page.
 const ExamplePlans = lazy(() => import('./ExamplePlans').then((m) => ({ default: m.ExamplePlans })));
 const ExampleSizeSheet = lazy(() => import('./ExampleSize').then((m) => ({ default: m.ExampleSizeSheet })));
-const AreaCards = lazy(() => import('./AreaCards').then((m) => ({ default: m.AreaCards })));
 const ReleaseNotes = lazy(() => import('./ReleaseNotes').then((m) => ({ default: m.ReleaseNotes })));
 const LegalPanel = lazy(() => import('./LegalPanel').then((m) => ({ default: m.LegalPanel })));
 
@@ -32,9 +33,9 @@ export function ago(ms: number, now = Date.now()): string {
 }
 
 /**
- * Start page, on every launch and from the logo. Returning: "Continue" first, then a new area, the areas of the
- * open project, the other projects, the examples in a strip and the templates. First visit: a new area, the
- * examples and the templates.
+ * Start page, on every launch and from the house icon (spec "Több követelmény" #1, #11): three separate blocks –
+ * the projects (with "Continue"), the example plans and the templates. Areas are not listed or created here: a
+ * project opens its own page (ProjectPage), where its areas are.
  */
 export function Welcome({ onHelp }: { onHelp: () => void }) {
   const project = useProject((s) => s.project);
@@ -50,11 +51,12 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
     st.selectArea(areaId);
     ui.setHome(false);
   };
-  const newArea = () => {
-    if (project && !roomForArea()) return;
-    ui.setStartWithNewArea(true);
-    if (!project) st.createProject([]);
-    ui.setHome(false);
+  const homeView = useUi((s) => s.homeView);
+  /** A new, empty project; its page opens, where the areas are created. */
+  const startProject = async () => {
+    if (!roomForProject(useProjects.getState().list.length)) return;
+    await newProject([]);
+    ui.showProjectPage();
   };
   const projects = useProjects((s) => s.list);
   useEffect(() => {
@@ -85,124 +87,132 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
         <Logo size={84} stacked tagline={t('KERTTERVEZŐ SZOFTVER', 'GARDEN DESIGN SOFTWARE')} />
         <p className="welcome-slogan">{t('Formáld az élő tereket.', 'Shape living spaces.')}</p>
       </div>
-      <h1>{t('Tervezzük meg a kertet', "Let's plan the garden")}</h1>
-      <p className="lead">
-        {t(
-          'Rajzold meg a területet, húzd rá a növényeket, és az app összeállítja a listát. Minden adat ezen a készüléken marad.',
-          'Draw the area, drag the plants onto it, and the app puts the list together. All data stays on this device.',
-        )}
-      </p>
-
-      <ConsentBanner />
-
-      {returning && currentArea && (
-        <button type="button" className="tpl home-continue" onClick={() => open(currentArea.id)}>
-          <b>
-            {t('Folytatás', 'Continue')}: {localName(currentArea.name)} ›
-          </b>
-          <small>
-            {localName(project!.name)} · {localName(activeVariant(currentArea).name)} ·{' '}
-            {plants(activeVariant(currentArea).items.reduce((n, it) => n + (it.kind === 'plant' ? 1 : it.count), 0))}
-            {projects.find((m) => m.id === project!.id) ? ` · ${ago(projects.find((m) => m.id === project!.id)!.updatedAt)}` : ''}
-          </small>
-        </button>
-      )}
-
-      <button type="button" className="tpl tpl-own" onClick={newArea}>
-        <b>{t('+ Új terület létrehozása', '+ Create a new area')}</b>
-        <small>
-          {t(
-            'Üres területtel kezdesz: megadod a nevét, méretét, fekvését és napsütését; téglalap, kör vagy a rajzon körberajzolt szabad alak.',
-            'Start with an empty area: give its name, size, facing and sun; a rectangle, a circle or a free shape drawn on the plan.',
-          )}
-        </small>
-      </button>
-
-      {projects.length > 0 && <ProjectList list={projects} currentId={project?.id} onOpen={() => ui.setHome(false)} />}
-
-      {project && project.areas.length > 0 && (
+      {homeView !== 'project' && (
         <>
-          <h2 className="sub-h">{t('Területeid', 'Your areas')}</h2>
-          <Suspense fallback={<p className="mono muted">{t('Területek betöltése…', 'Loading areas…')}</p>}>
-            <AreaCards project={project} onOpen={open} />
-          </Suspense>
+          <h1>{t('Tervezzük meg a kertet', "Let's plan the garden")}</h1>
+          <p className="lead">
+            {t(
+              'Rajzold meg a területet, húzd rá a növényeket, és az app összeállítja a listát. Minden adat ezen a készüléken marad.',
+              'Draw the area, drag the plants onto it, and the app puts the list together. All data stays on this device.',
+            )}
+          </p>
         </>
       )}
 
-      <h2 className="sub-h">{t('Példatervek', 'Example plans')}</h2>
-      <p className="muted example-lead">
-        {t(
-          'Kész, beültetett tervek ötletnek. Koppints egyre: új területként kerül a projektedbe, és szabadon átalakíthatod.',
-          'Finished, planted plans for inspiration. Tap one: it is added to your project as a new area, and you can change anything.',
-        )}
-      </p>
-      <Suspense fallback={<p className="mono muted">{t('Példatervek betöltése…', 'Loading examples…')}</p>}>
-        <ExamplePlans
-          strip={returning && !allExamples}
-          onPick={(key) => {
-            if (project && !roomForArea()) return;
-            setPickExample(key);
-          }}
-        />
-        <ExampleSizeSheet
-          exampleKey={pickExample}
-          onClose={() => setPickExample(null)}
-          onAdd={async (key, size) => {
-            const { addExampleArea } = await import('../store/exampleActions');
-            const id = addExampleArea(key, size);
-            if (id) open(id);
-          }}
-        />
-      </Suspense>
-      {returning && (
-        <button type="button" className="btn btn-small example-all" onClick={() => setAllExamples((v) => !v)}>
-          {allExamples ? t('Kevesebb példa', 'Fewer examples') : t('Összes példa ›', 'All examples ›')}
-        </button>
-      )}
+      <ConsentBanner />
 
-      <h2 className="sub-h">{project ? t('Kezdés mintából (üres sablon)', 'Start from a template (empty)') : t('Vagy kezdj kész sablonokkal', 'Or start with ready templates')}</h2>
-      {project ? (
-        <div className="tpl-list">
-          {AREA_TEMPLATES.map((tp) => (
-            <button
-              key={tp.key}
-              type="button"
-              className="tpl"
-              onClick={() => {
-                if (!roomForArea()) return;
-                const id = st.addTemplateArea(tp.key);
-                if (id) open(id);
-              }}
-            >
-              <b>+ {tp.title}</b>
-              <small>{tp.summary}</small>
-            </button>
-          ))}
-        </div>
+      {homeView === 'project' && project ? (
+        <ProjectPage onOpenArea={open} />
       ) : (
         <>
-          <div className="tpl-list">
-            {AREA_TEMPLATES.map((tp) => (
-              <label key={tp.key} className={`tpl tpl-check${picked.includes(tp.key) ? ' is-on' : ''}`}>
-                <input type="checkbox" checked={picked.includes(tp.key)} onChange={() => toggle(tp.key)} />
-                <b>{tp.title}</b>
-                <small>{tp.summary}</small>
-              </label>
-            ))}
-          </div>
-          <div className="form-actions">
-            <button
-              type="button"
-              className="btn btn-primary btn-wide"
-              disabled={!picked.length}
-              onClick={() => {
-                st.createProject(picked);
-                ui.setHome(false);
-              }}
-            >
-              {t('Kezdés a kiválasztott sablonokkal', 'Start with the chosen templates')}
+          <section className="home-block home-block-projects" aria-labelledby="home-projects-h">
+            <h2 className="sub-h" id="home-projects-h">
+              {t('Projektjeid', 'Your projects')}
+            </h2>
+            {returning && currentArea && (
+              <button type="button" className="tpl home-continue" onClick={() => open(currentArea.id)}>
+                <b>
+                  {t('Folytatás', 'Continue')}: {localName(currentArea.name)} ›
+                </b>
+                <small>
+                  {localName(project!.name)} · {localName(activeVariant(currentArea).name)} ·{' '}
+                  {plants(activeVariant(currentArea).items.reduce((n, it) => n + (it.kind === 'plant' ? 1 : it.count), 0))}
+                  {projects.find((m) => m.id === project!.id) ? ` · ${ago(projects.find((m) => m.id === project!.id)!.updatedAt)}` : ''}
+                </small>
+              </button>
+            )}
+            {projects.length > 0 ? (
+              <ProjectList list={projects} currentId={project?.id} onOpen={() => ui.showProjectPage()} />
+            ) : (
+              <p className="muted">
+                {t(
+                  'Még nincs projekted. Egy projekt a kerted: benne hozod létre a területeit (ágyások, sávok, előkert).',
+                  'You have no project yet. A project is your garden: you create its areas (beds, strips, front garden) inside it.',
+                )}
+              </p>
+            )}
+            <button type="button" className="btn btn-primary btn-small home-new-project" onClick={() => void startProject()}>
+              {t('+ Új projekt', '+ New project')}
             </button>
-          </div>
+          </section>
+
+          <section className="home-block home-block-examples" aria-labelledby="home-examples-h">
+            <h2 className="sub-h" id="home-examples-h">
+              {t('Példatervek', 'Example plans')}
+            </h2>
+            <p className="muted example-lead">
+              {t(
+                'Kész, beültetett tervek ötletnek. Koppints egyre: új projekt lesz belőle, és szabadon átalakíthatod.',
+                'Finished, planted plans for inspiration. Tap one: it becomes a new project, and you can change anything.',
+              )}
+            </p>
+            <Suspense fallback={<p className="mono muted">{t('Példatervek betöltése…', 'Loading examples…')}</p>}>
+              <ExamplePlans
+                strip={returning && !allExamples}
+                onPick={(key) => {
+                  if (!roomForProject(projects.length)) return;
+                  setPickExample(key);
+                }}
+              />
+              <ExampleSizeSheet
+                exampleKey={pickExample}
+                onClose={() => setPickExample(null)}
+                onAdd={async (key, size) => {
+                  const { addExampleArea } = await import('../store/exampleActions');
+                  await newProject([]);
+                  const id = addExampleArea(key, size);
+                  const area = useProject.getState().project?.areas.find((a) => a.id === id);
+                  if (area) useProject.getState().renameProject(localName(area.name));
+                  if (id) open(id);
+                }}
+              />
+            </Suspense>
+            {returning && (
+              <button type="button" className="btn btn-small example-all" onClick={() => setAllExamples((v) => !v)}>
+                {allExamples ? t('Kevesebb példa', 'Fewer examples') : t('Összes példa ›', 'All examples ›')}
+              </button>
+            )}
+          </section>
+
+          <section className="home-block home-block-templates" aria-labelledby="home-templates-h">
+            <h2 className="sub-h" id="home-templates-h">
+              {t('Minták, sablonok', 'Templates')}
+            </h2>
+            <p className="muted example-lead">
+              {t(
+                'Üres területek kész méretekkel és elemekkel, növények nélkül. Koppints egyre: új projekt indul vele. Saját sablont a tervezőben, a Területek ablakban menthetsz.',
+                'Empty areas with ready sizes and elements, no plants. Tap one to start a new project with it. Save your own templates in the planner, in the Areas window.',
+              )}
+            </p>
+            {project ? (
+              <TemplateCards target="newProject" onDone={open} />
+            ) : (
+              <>
+                <div className="tpl-list">
+                  {AREA_TEMPLATES.map((tp) => (
+                    <label key={tp.key} className={`tpl tpl-check${picked.includes(tp.key) ? ' is-on' : ''}`}>
+                      <input type="checkbox" checked={picked.includes(tp.key)} onChange={() => toggle(tp.key)} />
+                      <b>{tp.title}</b>
+                      <small>{tp.summary}</small>
+                    </label>
+                  ))}
+                </div>
+                <div className="form-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-wide"
+                    disabled={!picked.length}
+                    onClick={() => {
+                      st.createProject(picked);
+                      ui.setHome(false);
+                    }}
+                  >
+                    {t('Kezdés a kiválasztott sablonokkal', 'Start with the chosen templates')}
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
         </>
       )}
 
@@ -231,13 +241,12 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
   );
 }
 
-/** The projects on this device: open, rename, copy, delete; and a new empty project. */
+/** The projects on this device: open (its page), rename, copy, delete. */
 function ProjectList({ list, currentId, onOpen }: { list: ProjectMeta[]; currentId?: string; onOpen: () => void }) {
   const [menu, setMenu] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   return (
     <>
-      <h2 className="sub-h">{t('Projektjeid', 'Your projects')}</h2>
       <ul className="tpl-list home-projects">
         {list.map((m) => (
           <li key={m.id} className="home-project-row">
@@ -327,18 +336,6 @@ function ProjectList({ list, currentId, onOpen }: { list: ProjectMeta[]; current
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        className="btn btn-small home-new-project"
-        onClick={async () => {
-          if (!roomForProject(list.length)) return;
-          await newProject([]);
-          useUi.getState().setStartWithNewArea(true);
-          onOpen();
-        }}
-      >
-        {t('+ Új projekt', '+ New project')}
-      </button>
     </>
   );
 }

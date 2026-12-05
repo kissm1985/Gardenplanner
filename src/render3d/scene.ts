@@ -172,11 +172,12 @@ const FIXTURE_COLOR: Partial<Record<Fixture['type'], string>> = {
   well: '#9aa3a8',
   compost: '#6e5238',
   rainBarrel: '#5f88a0',
+  mulch: '#6b4f3a',
 };
 const FIXTURE_HEIGHT: Partial<Record<Fixture['type'], number>> = { wall: 1.2, shed: 2.2, bench: 0.45, raisedBed: 0.35, well: 0.6, compost: 0.9, rainBarrel: 0.9, fence: 1 };
 
 function fixtureObject(f: Fixture): THREE.Object3D | null {
-  const color = FIXTURE_COLOR[f.type] ?? '#b9b2a4';
+  const color = f.color ?? FIXTURE_COLOR[f.type] ?? '#b9b2a4';
   if (f.polygon && f.polygon.length >= 3) return flat(f.polygon, color, SLAB + 0.004, `fx-${f.id}`);
   if (f.type === 'tree' || f.type === 'walnut') return null; // neighbours' trees are context, not plants of the plan
   const w = f.w ?? 40;
@@ -193,7 +194,7 @@ function fixtureObject(f: Fixture): THREE.Object3D | null {
             [f.x + w / 2, f.y],
             [f.x + w / 2, f.y + d],
           ];
-    const g = fenceObject(line, false);
+    const g = fenceObject(line, false, f.color);
     g.name = `fx-${f.id}`;
     return g;
   }
@@ -218,10 +219,10 @@ function fixtureObject(f: Fixture): THREE.Object3D | null {
 }
 
 /** A light, low fence along the outline: two thin rails and a post about every 1.5 m (and at every corner). */
-function fenceObject(outline: Pt[], closed = true): THREE.Group {
+function fenceObject(outline: Pt[], closed = true, color = '#7d6248'): THREE.Group {
   const g = new THREE.Group();
   g.name = 'fence';
-  const wood = mat('#7d6248');
+  const wood = mat(color);
   const n = outline.length;
   let sinceLast = Infinity;
   for (let i = 0; i < (closed ? n : n - 1); i++) {

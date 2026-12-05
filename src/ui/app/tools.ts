@@ -13,12 +13,23 @@ export const TOOL_LABEL = labels<Tool>({
   season: ['Évszak', 'Season'],
   list: ['Lista', 'List'],
 });
-export const TOOLS: { id: Tool; icon: string; ready: boolean }[] = [
+/** The two element tools share the 'fixtures' tool and differ by group (spec #8: Felületek / Objektumok). */
+export const GROUP_LABEL = labels<'surfaces' | 'objects'>({
+  surfaces: ['Felületek', 'Surfaces'],
+  objects: ['Objektumok', 'Objects'],
+});
+/** Short names for narrow screens, where eight tools share the bar. */
+export const GROUP_SHORT_LABEL = labels<'surfaces' | 'objects'>({
+  surfaces: ['Felület', 'Surface'],
+  objects: ['Objektum', 'Object'],
+});
+export const TOOLS: { id: Tool; icon: string; ready: boolean; group?: 'surfaces' | 'objects' }[] = [
   { id: 'select', icon: '↖', ready: true },
   { id: 'plant', icon: '✿', ready: true },
   { id: 'drift', icon: '⬭', ready: true },
   { id: 'row', icon: '⋯', ready: true },
-  { id: 'fixtures', icon: '▦', ready: true },
+  { id: 'fixtures', icon: '▦', ready: true, group: 'surfaces' },
+  { id: 'fixtures', icon: '⌂', ready: true, group: 'objects' },
   { id: 'season', icon: '◐', ready: true },
   { id: 'list', icon: '☰', ready: true },
 ];

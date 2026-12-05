@@ -238,6 +238,7 @@ function fixtureLines(area: Area, lang: Lang): string[] {
               rainBarrel: 'esővízgyűjtő hordó',
               bench: 'kerti pad (fa)',
               raisedBed: 'magaságyás (fa keret)',
+              mulch: 'mulcsozott felület (fakéreg)',
               other: label,
             }[f.type as string] ?? label)
           : ({
@@ -256,6 +257,7 @@ function fixtureLines(area: Area, lang: Lang): string[] {
               rainBarrel: 'rain barrel',
               bench: 'garden bench (wooden)',
               raisedBed: 'raised bed (timber frame)',
+              mulch: 'mulched surface (bark)',
               other: label,
             }[f.type as string] ?? label);
       out.push(`${what[0].toUpperCase() + what.slice(1)}${fl && !what.toLowerCase().includes(fl.toLowerCase()) ? ` („${fl}”)` : ''}: ${where}.`);

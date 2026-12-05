@@ -1,10 +1,12 @@
 // Names the app gives by default (element labels, template areas, "Plan A", "Idea 2"…) are stored as text in
 // the language of the moment. On screen they follow the current language; names the user typed stay as they are.
-import { FIXTURE_LABEL_PAIRS } from '../model/fixtures';
+import { FIXTURE_LABEL_PAIRS, LEGACY_FIXTURE_LABEL_PAIRS } from '../model/fixtures';
 import { EXAMPLE_NAME_PAIRS } from '../data/exampleNames';
 import { getLang, type Lang } from './index';
 
 const PAIRS: [hu: string, en: string][] = [
+  // Legacy first: where an English name is shared, the current Hungarian label wins.
+  ...LEGACY_FIXTURE_LABEL_PAIRS,
   ...Object.values(FIXTURE_LABEL_PAIRS),
   ['Ház', 'House'],
   ['Járda', 'Pavement'],

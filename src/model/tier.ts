@@ -41,7 +41,7 @@ export const FEATURE_TIER: Record<Feature, Tier> = {
   background: 'halado',
   variants: 'halado',
   compare: 'halado',
-  concept: 'halado',
+  concept: 'alap',
   visual: 'halado',
   fullRules: 'halado',
   ideaAdvanced: 'halado',

@@ -183,7 +183,8 @@ html[data-save-error] .topbar {
 
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   border-top: 1px solid var(--line);
   background: var(--panel);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -211,6 +212,24 @@ html[data-save-error] .topbar {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  max-width: 100%;
+  white-space: nowrap;
+}
+/* Eight tools on a phone: tighter labels, and the two element tools use their short names. */
+.tool-label-short {
+  display: none;
+}
+@media (max-width: 560px) {
+  .tool-label {
+    font-size: min(11px, 2.45vw);
+    letter-spacing: 0;
+  }
+  .tool-label-long {
+    display: none;
+  }
+  .tool-label-short {
+    display: inline;
+  }
 }
 .tool[aria-pressed='true'] {
   color: var(--accent);
@@ -1273,6 +1292,14 @@ button.warn-badge {
   fill: #c39a6b;
   stroke: #8a6a45;
 }
+.fx-mulch .fx-body {
+  fill: #6b4f3a;
+  stroke: #4a3627;
+  stroke-dasharray: 1 3;
+}
+.fx-mulch .fx-label {
+  fill: #fff;
+}
 .fx-raisedBed .fx-body {
   fill: color-mix(in srgb, var(--soil) 80%, #6b4f33);
   stroke: #8a6a45;
@@ -1308,7 +1335,8 @@ button.warn-badge {
 .fx-dot-shed,
 .fx-dot-compost,
 .fx-dot-bench,
-.fx-dot-raisedBed {
+.fx-dot-raisedBed,
+.fx-dot-mulch {
   background: #a58a6a;
   border-color: #6b5640;
   border-style: solid;
@@ -2443,6 +2471,10 @@ polyline.shape-line {
 .fx-tool-rainBarrel {
   color: #3f7fa3;
 }
+.fx-tool-mulch {
+  background: #6b4f3a;
+  color: #f3e7d6;
+}
 .fx-tool-shed,
 .fx-tool-compost,
 .fx-tool-bench,
@@ -3343,4 +3375,67 @@ html[data-text='large'] :is(small, .mono, .muted, .tool-label, .area-meta, .lbl,
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: #fff;
+}
+
+/* Start page and project page blocks (spec "Több követelmény" #11): each block is its own card, with an accent
+   stripe and space between them, so projects, examples and templates read as separate parts on phones and desktops. */
+.home-block {
+  display: grid;
+  gap: 8px;
+  padding: 14px 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+  margin-top: 10px;
+}
+.home-block > .sub-h:first-child {
+  margin-top: 0;
+  font-size: 18px;
+}
+.home-block-examples {
+  border-top-color: #b5843c;
+}
+.home-block-templates {
+  border-top-color: #6f8f6a;
+}
+.home-block .example-lead {
+  margin: -4px 0 4px;
+}
+.home-block .tpl {
+  background: var(--bg);
+}
+.project-page {
+  display: grid;
+  gap: 4px;
+}
+.project-back {
+  justify-self: start;
+}
+.project-title {
+  margin: 0;
+  font-size: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.template-own .tag {
+  font-size: 12px;
+}
+
+/* Element colour (spec #6) */
+.fx-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fx-color-row input[type='color'] {
+  width: 48px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
 }

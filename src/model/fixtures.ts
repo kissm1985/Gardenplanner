@@ -9,12 +9,12 @@ export const FIXTURE_LABEL_PAIRS: Record<FixtureType, [hu: string, en: string]> 
   window: ['Ablak', 'Window'],
   tap: ['Csap', 'Tap'],
   manhole: ['Akna', 'Manhole'],
-  paving: ['Burkolat', 'Paving'],
+  paving: ['Térkő, burkolat', 'Paving'],
   fence: ['Kerítés', 'Fence'],
   lawn: ['Gyep', 'Lawn'],
   wall: ['Fal', 'Wall'],
   gravel: ['Kavicságy', 'Gravel bed'],
-  path: ['Ösvény', 'Path'],
+  path: ['Járda, ösvény', 'Path'],
   pond: ['Kerti tó', 'Pond'],
   well: ['Kút', 'Well'],
   shed: ['Tároló', 'Shed'],
@@ -22,21 +22,49 @@ export const FIXTURE_LABEL_PAIRS: Record<FixtureType, [hu: string, en: string]> 
   rainBarrel: ['Esővízgyűjtő', 'Rain barrel'],
   bench: ['Pad', 'Bench'],
   raisedBed: ['Magaságyás', 'Raised bed'],
+  mulch: ['Mulcs', 'Mulch'],
   other: ['Egyéb', 'Other'],
 };
 
 export const FIXTURE_LABEL: Record<FixtureType, string> = labels(FIXTURE_LABEL_PAIRS);
+/** Earlier default labels, still translated when found in saved plans. */
+export const LEGACY_FIXTURE_LABEL_PAIRS: [hu: string, en: string][] = [
+  ['Burkolat', 'Paving'],
+  ['Ösvény', 'Path'],
+];
+
+/** The two element groups (spec #8): surfaces are flat covers, objects are things standing on the plot. */
+export type FixtureGroup = 'surfaces' | 'objects';
+export const SURFACE_TYPES: FixtureType[] = ['lawn', 'paving', 'path', 'gravel', 'mulch'];
+export const OBJECT_TYPES: FixtureType[] = [
+  'wall',
+  'fence',
+  'window',
+  'tap',
+  'manhole',
+  'well',
+  'pond',
+  'shed',
+  'compost',
+  'rainBarrel',
+  'raisedBed',
+  'tree',
+  'walnut',
+  'bench',
+  'other',
+];
+export const groupOf = (type: FixtureType): FixtureGroup => (SURFACE_TYPES.includes(type) ? 'surfaces' : 'objects');
 
 /** Round (drawn as an ellipse in their box). */
 export const ROUND = new Set<FixtureType>(['pond', 'well', 'rainBarrel']);
 /** No plants on these: the rules warn, the idea generator and zone fill leave them free. Gravel and raised beds can be planted. */
 export const KEEP_CLEAR = new Set<FixtureType>(['tap', 'manhole', 'paving', 'path', 'pond', 'well', 'shed', 'compost', 'rainBarrel', 'bench']);
 /** Long or large elements: they only move once selected, so dragging the plan does not shift them by accident. */
-export const MOVE_WHEN_SELECTED = new Set<FixtureType>(['wall', 'fence', 'paving', 'lawn', 'gravel', 'path', 'pond', 'shed', 'raisedBed']);
+export const MOVE_WHEN_SELECTED = new Set<FixtureType>(['wall', 'fence', 'paving', 'lawn', 'gravel', 'path', 'pond', 'shed', 'raisedBed', 'mulch']);
 
 /** Strip-like elements drawn by dragging on the plan; thickness for the walls/fences. */
 export const STRIP_THICKNESS: Partial<Record<FixtureType, number>> = { wall: 16, fence: 6, path: 80 };
-export const DRAG_DRAWN = new Set<FixtureType>(['paving', 'wall', 'fence', 'gravel', 'path', 'pond', 'shed', 'raisedBed']);
+export const DRAG_DRAWN = new Set<FixtureType>(['paving', 'wall', 'fence', 'gravel', 'path', 'pond', 'shed', 'raisedBed', 'mulch']);
 
 /** Default box (w × h, cm) of the box-shaped elements, placed centred on a tap. */
 const BOX: Partial<Record<FixtureType, [number, number]>> = {
@@ -53,6 +81,7 @@ const BOX: Partial<Record<FixtureType, [number, number]>> = {
   rainBarrel: [60, 60],
   bench: [150, 50],
   raisedBed: [120, 240],
+  mulch: [150, 100],
 };
 
 /** Defaults for a new fixture, centred on (x, y). */
@@ -89,3 +118,27 @@ export function dragFixture(type: FixtureType, a: [number, number], b: [number, 
   if (x1 - x0 >= y1 - y0) return { type, label, x: x0, y: Math.round(a[1] - t / 2), w: Math.max(t, x1 - x0), h: t };
   return { type, label, x: Math.round(a[0] - t / 2), y: y0, w: t, h: Math.max(t, y1 - y0) };
 }
+
+/** The light-theme default colour of each element type (the colour picker starts from it; matches app.css). */
+export const FIXTURE_DEFAULT_COLOR: Record<FixtureType, string> = {
+  walnut: '#c9d6c4',
+  tree: '#c9d6c4',
+  window: '#ffffff',
+  tap: '#ffffff',
+  manhole: '#ffffff',
+  paving: '#ecebdf',
+  fence: '#4a524d',
+  lawn: '#a3bf84',
+  wall: '#4a524d',
+  gravel: '#d8d1c2',
+  path: '#cfc4b1',
+  pond: '#a9cfe0',
+  well: '#c4bdb1',
+  shed: '#a58a6a',
+  compost: '#7c5f43',
+  rainBarrel: '#7ea9bf',
+  bench: '#c39a6b',
+  raisedBed: '#7b5b3d',
+  mulch: '#6b4f3a',
+  other: '#ffffff',
+};

@@ -62,6 +62,12 @@ export interface UiState {
   /** The start page is showing (on every launch, and from the logo). */
   home: boolean;
   setHome: (v: boolean) => void;
+  /** Which start screen shows while home is on: the projects, or the open project's page (its areas). */
+  homeView: 'projects' | 'project';
+  /** Shows the open project's page (areas, new area, templates, examples). */
+  showProjectPage: () => void;
+  /** Shows the project list (the house icon, the back link of the project page). */
+  showProjects: () => void;
   /** A locked feature the user tried: explained in a small window. */
   locked: Feature | null;
   setLocked: (f: Feature | null) => void;
@@ -78,6 +84,9 @@ export interface UiState {
   plantFilter: PlantFilter;
   /** Fixture type armed in the Elemek tool (tap or drag on the plan to add one). */
   fixtureTool: FixtureType | null;
+  /** Which group the docked element toolbar shows: Felületek (surfaces) or Objektumok (objects). */
+  fixtureGroup: 'surfaces' | 'objects';
+  setFixtureGroup: (g: 'surfaces' | 'objects') => void;
   setFixtureTool: (t: FixtureType | null) => void;
   /** Zone fill: settings kept while the region is drawn, the region just drawn, and the last fill (for "Újra"). */
   zoneConfig: ZoneConfig;
@@ -108,6 +117,8 @@ export interface UiState {
   setDriftPattern: (p: 'grid' | 'staggered') => void;
   setRowMode: (m: 'line' | 'curve') => void;
   setTool: (t: Tool) => void;
+  /** After something was drawn (element, lawn, drift, row): back to the Select tool (spec "Több követelmény" #5). */
+  backToSelect: () => void;
   setActivePlant: (code: string | null) => void;
   select: (ids: string[]) => void;
   selectFixture: (id: string | null) => void;
@@ -136,9 +147,12 @@ export const useUi = create<UiState>()((set) => ({
   setVisualOpen: (visualOpen) => set({ visualOpen }),
   startWithNewArea: false,
   home: true,
+  homeView: 'projects',
   ideaPrefer: [],
   setIdeaPrefer: (ideaPrefer) => set({ ideaPrefer }),
   setHome: (home) => set({ home, compare: false, page: null }),
+  showProjectPage: () => set({ home: true, homeView: 'project', compare: false, page: null }),
+  showProjects: () => set({ home: true, homeView: 'projects', compare: false, page: null }),
   locked: null,
   setLocked: (locked) => set({ locked }),
   setStartWithNewArea: (startWithNewArea) => set({ startWithNewArea }),
@@ -147,6 +161,8 @@ export const useUi = create<UiState>()((set) => ({
   setCameraEdit: (cameraEdit) => set({ cameraEdit, selected: [], selectedFixture: null }),
   plantFilter: NO_FILTER,
   fixtureTool: null,
+  fixtureGroup: 'surfaces',
+  setFixtureGroup: (fixtureGroup) => set({ fixtureGroup, tool: 'fixtures', fixtureTool: null, lasso: false, compare: false, page: null }),
   setFixtureTool: (fixtureTool) => set({ fixtureTool }),
   zoneConfig: { parts: [], mode: 'mix', density: 0.95, clear: false },
   setZoneConfig: (zoneConfig) => set({ zoneConfig }),
@@ -168,6 +184,7 @@ export const useUi = create<UiState>()((set) => ({
   setRowMode: (rowMode) => set({ rowMode }),
   layers: { background: true, warnings: true, plants: true, spacing: false, grid: true, fixtures: true, zones: true, dimensions: true, camera: false },
   setTool: (tool) => set((s) => ({ tool, lasso: tool === 'select' ? s.lasso : false, compare: false, page: null })),
+  backToSelect: () => set({ tool: 'select', fixtureTool: null, lasso: false }),
   setActivePlant: (activePlant) => set({ activePlant }),
   select: (selected) => set((s) => ({ selected, selectedFixture: selected.length ? null : s.selectedFixture })),
   selectFixture: (selectedFixture) => set((s) => ({ selectedFixture, selected: selectedFixture ? [] : s.selected })),

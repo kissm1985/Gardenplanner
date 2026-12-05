@@ -118,6 +118,7 @@ export type FixtureType =
   | 'rainBarrel'
   | 'bench'
   | 'raisedBed'
+  | 'mulch'
   | 'other';
 
 export interface Fixture {
@@ -131,6 +132,8 @@ export interface Fixture {
   radius?: number;
   /** Free shape (e.g. curved lawn strip); coordinates are absolute in the area. */
   polygon?: Pt[];
+  /** Own colour (#rrggbb) on the plan, in exports and in 3D; missing = the type's default colour. */
+  color?: string;
 }
 
 export type PlacedItem =
