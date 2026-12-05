@@ -39,7 +39,7 @@ test('fixtures: add a tap, drag it under a plant, get a warning', async ({ page 
   await page.mouse.click(b.x + 60 * cm, b.y + 200 * cm);
   await expect(page.locator('.warn-badge')).toHaveText('0');
 
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await menuItem(page, 'Nézet és rétegek');
   await page.getByRole('button', { name: 'Rögzített elemek' }).click();
   await page.getByRole('button', { name: '+ Csap' }).click();

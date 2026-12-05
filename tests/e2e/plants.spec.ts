@@ -1,9 +1,11 @@
+import { symbolView } from './helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 async function start(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
   await expect(page.getByRole('application')).toBeVisible();
+  await symbolView(page);
 }
 const outline = (page: Page) => page.locator('.area-outline').boundingBox();
 
@@ -22,7 +24,7 @@ test('place a plant from the palette, move it, delete it, undo', async ({ page }
   await expect(page.locator('g.plant text').first()).toHaveText('LA');
 
   // Select tool: tap selects, drag moves.
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   const plant = page.locator('g.plant').first();
   const pb = (await plant.boundingBox())!;
   await page.mouse.click(pb.x + pb.width / 2, pb.y + pb.height / 2);

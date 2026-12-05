@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { menuItem, openArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('switch to English and back: interface, plant names, warnings, help', async ({ page }) => {
@@ -32,7 +32,7 @@ test('switch to English and back: interface, plant names, warnings, help', async
   await expect(page.getByRole('button', { name: 'Kijelölés', exact: true })).toBeVisible();
   await page.reload();
   // Default names follow the language: the template area and its elements are Hungarian again.
-  await page.locator('.home-area', { hasText: 'Házoldali sáv' }).click();
+  await openArea(page, 'Házoldali sáv');
   await expect(page.getByRole('button', { name: 'Kijelölés', exact: true })).toBeVisible();
   await expect(page.locator('.area-name')).toHaveText('Házoldali sáv');
   await expect(page.locator('.variant-pill')).toContainText('A terv');

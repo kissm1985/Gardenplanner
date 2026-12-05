@@ -10,7 +10,7 @@ test('a selected plant gets its own spread: drag the handle, or type it; the spa
   const cm = b.width / 120;
   await page.mouse.click(b.x + 60 * cm, b.y + 300 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 360 * cm); // 60 cm apart: fine for 40 cm lavender
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await expect(page.locator('.warn-badge')).toHaveText('0');
 
   await page.locator('g.plant').first().click();

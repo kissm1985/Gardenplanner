@@ -9,19 +9,32 @@ test('several projects: continue, new project, switch, rename, duplicate, delete
   await page.locator('button.topbar-brand').click();
   await expect(page.locator('.home-continue')).toContainText('Folytatás');
   await expect(page.locator('.home-project')).toHaveCount(1);
-  // A second project starts with the new-area form.
+  // A second project opens on its own page; the area is made inside it.
   await page.getByRole('button', { name: '+ Új projekt' }).click();
+  await expect(page.locator('.project-page')).toBeVisible();
+  await expect(page.locator('.project-page')).toContainText('Ebben a projektben még nincs terület');
+  await page.locator('.project-page .tpl-own').click();
   const dlg = page.locator('dialog[open]');
   await dlg.getByLabel('Név').fill('Hátsó kert');
   await dlg.getByRole('button', { name: 'Terület létrehozása' }).click();
+  await expect(page.locator('.area-name')).toHaveText('Hátsó kert');
+  // The house icon leads to the projects.
   await page.locator('button.topbar-brand').click();
   await expect(page.locator('.home-project')).toHaveCount(2);
-  await expect(page.locator('.home-area')).toHaveText(/Hátsó kert/);
-  // Switch back to the first project: its areas come back.
-  await expect(page.locator('.home-project', { hasText: 'Kertem 2' })).toHaveCount(1);
-  await page.locator('.home-project', { hasText: /^Kertem\d/ }).click();
+  await page.locator('.home-project', { hasText: 'Kertem 2' }).click();
+  await expect(page.locator('.project-page .home-area')).toHaveText(/Hátsó kert/);
+  // A second area in the same project.
+  await page.locator('.project-page .tpl-own').click();
+  await dlg.getByLabel('Név').fill('Előkert');
+  await dlg.getByRole('button', { name: 'Terület létrehozása' }).click();
   await page.locator('button.topbar-brand').click();
-  await expect(page.locator('.home-area').first()).toContainText('Házoldali sáv');
+  await page.locator('.home-project', { hasText: 'Kertem 2' }).click();
+  await expect(page.locator('.project-page .home-area')).toHaveCount(2);
+  // Switch back to the first project: its areas come back.
+  await page.getByRole('button', { name: '‹ Projektek' }).click();
+  await page.locator('.home-project', { hasText: /^Kertem\d/ }).click();
+  await expect(page.locator('.project-page .home-area').first()).toContainText('Házoldali sáv');
+  await page.getByRole('button', { name: '‹ Projektek' }).click();
   // Rename, duplicate, delete via the ⋯ menu.
   await page
     .getByRole('button', { name: /Műveletek: Kertem/ })

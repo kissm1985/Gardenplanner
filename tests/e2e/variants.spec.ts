@@ -15,7 +15,7 @@ test('variants: copy, edit B, choose, compare', async ({ page }) => {
   await expect(pill).toContainText('A terv');
   await pill.click();
   await page.getByRole('button', { name: 'A terv: műveletek' }).click();
-  await page.getByRole('button', { name: 'Másolás', exact: true }).click();
+  await page.locator('dialog[open]').getByRole('button', { name: 'Másolás', exact: true }).click();
   await expect(page.locator('.variant-card')).toHaveCount(2);
   await page.getByRole('button', { name: 'Bezárás' }).last().click();
   await expect(pill).toContainText('B terv');
@@ -32,7 +32,7 @@ test('variants: copy, edit B, choose, compare', async ({ page }) => {
   await expect(page.locator('.lv-head .eyebrow')).toContainText('látható terv: B terv');
   await expect(page.locator('.lv-sum')).toContainText('12 tő');
 
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await pill.click();
   await page.getByRole('button', { name: 'Összehasonlítás' }).click();
   const cols = page.locator('.cmp-col');

@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { menuItem, openArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('one-tap language and dark mode in the top bar; author and rights notice', async ({ page }) => {
@@ -10,7 +10,7 @@ test('one-tap language and dark mode in the top bar; author and rights notice', 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.locator('.home-area').first().click();
+  await openArea(page);
   await menuItem(page, 'Világos mód');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 

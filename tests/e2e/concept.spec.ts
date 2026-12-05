@@ -1,9 +1,9 @@
-import { menuItem } from './helpers';
+import { menuItem, newProjectArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('round area, concept plan with pictograms, idea from preferred plants', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /Új terület létrehozása/ }).click();
+  await newProjectArea(page);
   const dlg = page.locator('dialog[open]');
   await dlg.getByLabel('Név').fill('Kör ágyás');
   await dlg.getByLabel('kör / ellipszis').check();
@@ -18,16 +18,18 @@ test('round area, concept plan with pictograms, idea from preferred plants', asy
   await page.locator('.palette-item').first().click();
   const b = (await page.locator('.area-outline').boundingBox())!;
   await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-  // Standard plan: a coloured disc with the code.
-  await expect(page.locator('.plants .plant-code')).toHaveText('EC');
-  await expect(page.locator('.plants image.plant-picto')).toHaveCount(0);
-
-  // Concept plan: the top-view drawing instead.
-  await menuItem(page, 'Nézet és rétegek');
-  await dlg.getByLabel(/Koncepcióterv/).check();
-  await dlg.locator('.sheet-head button[aria-label="Bezárás"]').click();
+  // A new project opens in the concept view: the top-view drawing (spec #10), in every tier.
   await expect(page.locator('.plants image.plant-picto')).toHaveCount(1);
   await expect(page.locator('.plants .plant-code')).toHaveCount(0);
+  await menuItem(page, 'Nézet és rétegek');
+  await expect(dlg.getByLabel(/Koncepcióterv/)).toBeChecked();
+  await expect(dlg.getByText(/🔒/)).toHaveCount(0);
+
+  // Standard plan: a coloured disc with the code.
+  await dlg.getByLabel(/Alap: színes jel/).check();
+  await dlg.locator('.sheet-head button[aria-label="Bezárás"]').click();
+  await expect(page.locator('.plants .plant-code')).toHaveText('EC');
+  await expect(page.locator('.plants image.plant-picto')).toHaveCount(0);
 
   // Idea from the chosen plants only.
   await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();

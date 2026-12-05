@@ -13,7 +13,7 @@ async function setup(page: Page) {
   await page.mouse.click(b.x + 60 * cm, b.y + 100 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 500 * cm); // 11 LA
   await expect(page.locator('.meta-count')).toHaveText('11 tő');
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   return { b, cm };
 }
 const menu = (page: Page) => menuItem(page, /Projekt: mentés/);
