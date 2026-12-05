@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { menuItem, openArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('planting schedule: window, checklist ticks persist; care calendar and mulch', async ({ page }) => {
@@ -34,7 +34,7 @@ test('planting schedule: window, checklist ticks persist; care calendar and mulc
 
   await page.waitForTimeout(600);
   await page.reload();
-  await page.locator('.home-area').first().click();
+  await openArea(page);
   await menuItem(page, 'Nézet és rétegek');
   await page.getByRole('button', { name: 'Menetrend és gondozás' }).click();
   await expect(page.locator('.task').first().locator('input')).toBeChecked();

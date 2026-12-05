@@ -35,7 +35,7 @@ test('fill a drift on the 120 × 1200 cm strip and see the count', async ({ page
   expect(Date.now() - t0).toBeLessThan(20_000);
 
   // Change the count via properties → spacing is solved.
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await page.mouse.click(b.x + 60 * cm, b.y + 150 * cm);
   await page.getByRole('button', { name: 'Tulajdonságok' }).click();
   await page.getByLabel('Darabszám').fill('12');
@@ -70,7 +70,7 @@ test('split a drift into single plants (Bontás); they stay in place; undo merge
   const cm = b.width / 120;
   await page.mouse.click(b.x + 60 * cm, b.y + 100 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 500 * cm); // 11 LA
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await page.locator('g.group').first().click();
   const bar = page.getByRole('toolbar', { name: 'Kijelölés', exact: true });
   await bar.getByRole('button', { name: 'Bontás' }).click();

@@ -1,14 +1,16 @@
+import { symbolView } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('plant info card on mouse hover and on long press', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
+  await symbolView(page);
   await page.getByRole('button', { name: 'Növény', exact: true }).click();
   await page.getByLabel('Növény keresése').fill('levendula');
   await page.locator('.palette-item').first().click();
   const b = (await page.locator('.area-outline').boundingBox())!;
   await page.mouse.click(b.x + b.width / 2, b.y + b.height / 3);
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
 
   const plant = (await page.locator('g.plant').first().boundingBox())!;
   const cx = plant.x + plant.width / 2;

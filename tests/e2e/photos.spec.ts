@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { menuItem, symbolView } from './helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 // Wikipedia / Commons are mocked: the card must show the photo with author and licence.
@@ -53,6 +53,7 @@ test('photo in the palette card (hover) and in the plan card; cached after the f
   const lookups = await mockWiki(page);
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
+  await symbolView(page);
   await photosOn(page);
   await page.getByRole('button', { name: 'Növény', exact: true }).click();
   await page.getByLabel('Növény keresése').fill('levendula');
@@ -72,7 +73,7 @@ test('photo in the palette card (hover) and in the plan card; cached after the f
   await item.click();
   const b = (await page.locator('.area-outline').boundingBox())!;
   await page.mouse.click(b.x + b.width / 2, b.y + b.height / 3);
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   const pl = (await page.locator('g.plant').first().boundingBox())!;
   await page.mouse.move(pl.x + pl.width / 2, pl.y + pl.height / 2, { steps: 4 });
   await expect(page.getByRole('tooltip').locator('.plant-tip-photo img')).toBeVisible();
@@ -83,6 +84,7 @@ test('own photo overrides Wikipedia and can be switched off again', async ({ pag
   await mockWiki(page);
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
+  await symbolView(page);
   await photosOn(page);
   await page.getByRole('button', { name: 'Növény', exact: true }).click();
   await page.getByRole('button', { name: 'Adatbázis' }).click();

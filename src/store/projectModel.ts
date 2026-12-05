@@ -8,9 +8,10 @@ import { t } from '../i18n';
 
 import type { ProjectState } from './projectState';
 
+/** A new project; new projects open in the concept view (spec #10), older ones keep what they had. */
 export function newProject(templateKeys: string[]): Project {
   const areas = AREA_TEMPLATES.filter((t) => templateKeys.includes(t.key)).map((t) => t.build());
-  return { schemaVersion: 1, id: uid('p'), name: t('Kertem', 'My garden'), areas, plantDb: seedPlants(), settings: { ...DEFAULT_SETTINGS } };
+  return { schemaVersion: 1, id: uid('p'), name: t('Kertem', 'My garden'), areas, plantDb: seedPlants(), settings: { ...DEFAULT_SETTINGS, planStyle: 'concept' } };
 }
 
 /** Fields that are not plant data: they never make a copy count as edited. */

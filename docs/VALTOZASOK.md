@@ -2,6 +2,18 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.0 – 2026-12-05
+
+- **Projekt-központú kezdőoldal**: a kezdőoldalon csak a projektek vannak; a területek a projekt oldalán látszanak, és ott hozhatók létre (üresen, sablonból vagy példatervből). Egy projektben több terület is lehet.
+- A kezdőoldal három jól elkülönülő blokkja: **Projektjeid**, **Példatervek**, **Minták, sablonok**. Példaterv a kezdőoldalról új projektként, a projektoldalról új területként kerül be.
+- **Saját sablonok**: a Területek ablakban egy terület elmenthető sablonként (méret, alak, égtáj, talaj, korlátok, elemek; növények nélkül). Új területnél és új projektnél is választható, átnevezhető, törölhető.
+- **Felületek és Objektumok**: az Elemek eszköz két csoportra vált. Felületek: gyep, térkő/burkolat, járda/ösvény, kavicságy és új elemként a **mulcs**. Objektumok: fal, kerítés, ablak, csap, akna, kút, kerti tó, tároló, komposztáló, esővízgyűjtő, magaságyás, fa, diófa, pad, egyéb.
+- **Elemszín**: minden elemnek saját szín adható az Adatok ablakban; a terv elmenti, és a rajzon, a képeken és a 3D látványtervben is látszik.
+- Elem, folt, sor, ív vagy gyepsáv megrajzolása után az alkalmazás magától a **Kijelölés** eszközre vált.
+- **Házikó** ikon a bal felső sarokban: vissza a projektekhez.
+- Új projekt a **koncepcióterv** nézetben (növényábrákkal) nyílik; a koncepcióterv minden csomagban elérhető.
+- A gyepsáv súgószövege javítva: növény is kerülhet rá.
+
 ## 0.8.1 – 2026-12-04
 
 - A kezdőoldal alján, a felhasználási feltételek alatt látszik az aktuális verziószám, és egy kattintással megnyílik ez a verziótörténet.

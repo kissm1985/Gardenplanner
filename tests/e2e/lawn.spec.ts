@@ -6,7 +6,7 @@ test('draw a lawn strip in an area; plants on it are fine (no warning); reshape 
   await page.getByRole('button', { name: /Kezdés/ }).click();
   await page.locator('.area-switch').click();
   await page.locator('.area-card.is-current').getByRole('button', { name: '+ Gyepsáv' }).click();
-  await expect(page.locator('.shape-hint')).toContainText('gyep első sarkára');
+  await expect(page.locator('.shape-hint')).toContainText('Gyepsáv: koppints a sarkaira. Növény is kerülhet rá');
 
   const b = (await page.locator('.area-outline').boundingBox())!;
   const cm = b.width / 120;
@@ -23,7 +23,7 @@ test('draw a lawn strip in an area; plants on it are fine (no warning); reshape 
   await page.getByLabel('Növény keresése').fill('levendula');
   await page.locator('.palette-item').first().click();
   await at(60, 700);
-  await expect(page.locator('.plants .plant-code')).toHaveCount(1);
+  await expect(page.locator('.plants .plant')).toHaveCount(1);
   await expect(page.locator('.warn-badge')).toHaveClass(/is-ok/);
 
   // The fixture list shows its size and lets me reshape it on the plan.

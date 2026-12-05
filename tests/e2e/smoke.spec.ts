@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { menuItem, newProjectArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('first launch → templates → canvas → new area persists after reload', async ({ page }) => {
@@ -32,14 +32,16 @@ test('first launch → templates → canvas → new area persists after reload',
   // Autosave → survives a reload.
   await page.waitForTimeout(600);
   await page.reload();
-  // The start page comes first: a new area at the top, then the areas already planned.
-  await expect(page.locator('.tpl-own')).toContainText('Új terület létrehozása');
+  // The start page comes first: the projects; the project page holds its areas.
+  await expect(page.locator('.home-project')).toHaveCount(1);
+  await page.locator('.home-project').first().click();
   await expect(page.locator('.home-area')).toHaveCount(3);
   await page.locator('.home-area', { hasText: 'Teszt ágyás' }).click();
   await expect(page.locator('.area-name')).toHaveText('Teszt ágyás');
-  // The logo leads back to the start page.
+  // The house icon leads back to the start page.
   await page.getByRole('button', { name: /Kezdőoldal/ }).click();
-  await expect(page.locator('.home-area')).toHaveCount(3);
+  await expect(page.locator('.home-project')).toHaveCount(1);
+  await page.locator('.home-project').first().click();
   await page.locator('.home-area', { hasText: 'Teszt ágyás' }).click();
   await page.locator('.area-switch').click();
   const list = page.locator('.area-list');
@@ -47,9 +49,9 @@ test('first launch → templates → canvas → new area persists after reload',
   await expect(list.getByRole('button', { name: /Gyepsávos kert/ })).toBeVisible();
 });
 
-test('start screen: create my own area instead of the templates', async ({ page }) => {
+test('start screen: a new project, then my own area inside it instead of the templates', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /Új terület létrehozása/ }).click();
+  await newProjectArea(page);
   const dlg = page.locator('dialog[open]');
   await expect(dlg.locator('.sheet-head')).toContainText('Területek');
   await dlg.getByLabel('Név').fill('Előkert');

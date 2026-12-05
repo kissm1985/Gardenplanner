@@ -38,16 +38,20 @@ Minden adat a saját készülékeden marad, nincs regisztráció, és első megn
 
 <img src="img/01-kezdo.png" width="280" align="right" alt="Kezdőképernyő">
 
-Az alkalmazás minden indításkor a **kezdőoldallal** nyílik, és a felső sáv bal szélén lévő **Planterra-logóval** bármikor ide jutsz vissza. Fentről lefelé:
+Az alkalmazás minden indításkor a **kezdőoldallal** nyílik, és a felső sáv bal szélén lévő **házikó** ikonnal bármikor ide jutsz vissza. A kezdőoldal három, egymástól jól elkülönülő blokkból áll:
 
-1. **+ Új terület létrehozása**: üres területtel kezdesz; azonnal megnyílik az űrlap (név, méret, fekvés, napsütés; téglalap, kör vagy a rajzon körberajzolt szabad alak, lásd [3. fejezet](#3-területek)).
-2. **Területeid** (a projektlista alatt): a már megtervezett területek kártyákon, a rajzon lévő terv kis képével, mérettel és tőszámmal, vízszintesen lapozható sávban. Koppintásra megnyílik.
-3. **Példatervek**: tizenegy kész, beültetett terv ötletnek, kis rajzzal: *Mediterrán kert, Kastélykert, Vidéki udvar, Alpesi sziklakert, Angolkert, Japánkert, Prérikert, Árnyékkert, Modern városi kert, Kerek pillangókert, Kanyargó előkerti ágyás* (ez utóbbi szabad alakú). Koppintásra új területként kerül a projektedbe a beültetett **A tervvel** és a tervezési jegyzettel; ezután szabadon átalakíthatod, lemásolhatod, ötletet generálhatsz hozzá. Csak a beépített fajokat használják, ajánlott tőtávval; ha egy fajt korábban törölted az adatbázisból, visszakerül.
-4. **Sablonok** (üres, csak a terület adataival és elemeivel):
+1. **Projektjeid**: a készüléken tárolt projektek (egy projekt = egy kert). Fölöttük a **Folytatás** gomb a legutóbb szerkesztett területet nyitja meg. Egy projektre koppintva megnyílik a **projektoldal** (lásd lent). A **+ Új projekt** gomb üres projektet indít, és rögtön a projektoldalára visz. A kezdőoldalon területet nem hozol létre, és területek sem listázódnak: ezek mindig egy projekthez tartoznak.
+2. **Példatervek**: tizenegy kész, beültetett terv ötletnek, kis rajzzal: *Mediterrán kert, Kastélykert, Vidéki udvar, Alpesi sziklakert, Angolkert, Japánkert, Prérikert, Árnyékkert, Modern városi kert, Kerek pillangókert, Kanyargó előkerti ágyás* (ez utóbbi szabad alakú). A kezdőoldalon koppintva **új projekt** lesz belőle a beültetett **A tervvel** és a tervezési jegyzettel; ezután szabadon átalakíthatod. Csak a beépített fajokat használják, ajánlott tőtávval; ha egy fajt korábban törölted az adatbázisból, visszakerül.
+3. **Minták, sablonok**: üres területek kész méretekkel és elemekkel, növények nélkül:
    - **Házoldali sáv**: 120 × 1200 cm-es kavicsos sáv a ház fala és a járda között, legfeljebb 50 cm magas növényekkel;
-   - **Gyepsávos kert**: 500 × 1200 cm, ívelt gyepsáv a közepén, ágyások két oldalt, diófával a szomszédban.
+   - **Gyepsávos kert**: 500 × 1200 cm, ívelt gyepsáv a közepén, ágyások két oldalt, diófával a szomszédban;
+   - és a **saját sablonjaid** (*saját* címkével, lásd a [3. fejezetet](#3-területek)).
 
-   Első indításkor kipipálhatod őket, és a **Kezdés a kiválasztott sablonokkal** gombbal indulsz; később egy koppintással új területként adod hozzá.
+   Első indításkor kipipálhatod a beépített sablonokat, és a **Kezdés a kiválasztott sablonokkal** gombbal indulsz. Később egy sablonra koppintva új projekt indul vele.
+
+<img src="img/01b-projektoldal.png" width="280" align="right" alt="Projektoldal területekkel">
+
+**Projektoldal**: a projekt neve (**Átnevezés**), a **Területek** kártyákon (a terv kis képével, mérettel és tőszámmal; koppintásra megnyílik), és alatta az új terület három útja: **+ Új terület** (üres; név, méret, fekvés, napsütés; téglalap, kör vagy szabad alak, lásd [3. fejezet](#3-területek)), **Új terület sablonból** és **Új terület példatervből** (itt a példaterv a projekt új területe lesz). A **‹ Projektek** gomb visz vissza a projektlistához.
 
 A kezdőoldal alján, a felhasználási feltételek alatt látszik az **aktuális verziószám**; rákoppintva megnyílik a **verziótörténet** (mi változott az egyes verziókban).
 
@@ -63,7 +67,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 
 **Felső sáv**
 
-- **Planterra-logó**: vissza a kezdőoldalra (új terület, területeid, példatervek, sablonok).
+- **Házikó**: vissza a kezdőoldalra (projektek, példatervek, sablonok).
 - **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta látszik a terület mérete, a tövek száma, az égtáj és a napsütés.
 - **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik.
 - **EN / HU**: egy koppintással vált angolra, illetve magyarra.
@@ -76,7 +80,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 **Tervező mód** (*Nézet → Tervező mód*, vagy a ⚡ gyors műveletek között):
 
 - **Alap**: minden tő színes kör a fajkóddal (pl. bíbor kúpvirág = rózsaszín kör „EC” felirattal). Ezzel számol a lista és a jelmagyarázat.
-- **Koncepcióterv**: a tövek helyén a faj felülnézeti rajza látszik, a kifejlett szélesség szerint méretezve; a foltok mellett továbbra is ott a „kód × darab” felirat. A képexport is így készül. Az évszaknézet mindkét módban a havi színeket mutatja.
+- **Koncepcióterv** (új projektnél ez az alapértelmezett, minden csomagban elérhető): a tövek helyén a faj felülnézeti rajza látszik, a kifejlett szélesség szerint méretezve; a foltok mellett továbbra is ott a „kód × darab” felirat. A képexport is így készül. Az évszaknézet mindkét módban a havi színeket mutatja.
 
 **Gyors műveletek (⚡)**: a rajz jobb oldalán, a nagyítógombok fölött. Kereshető lista minden funkcióról (pl. „csere”, „kép”, „mentés”), és az **első terv lépései** ellenőrzőlista: terület, rögzített elemek, növények, hibák javítása, változat, lista, mentés. A kész lépések maguktól kipipálódnak. Számítógépen **Ctrl+K** is megnyitja.
 
@@ -98,7 +102,8 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 | **Növény** | egyedi tövek elhelyezése |
 | **Folt** | egy terület kitöltése egy fajjal |
 | **Sor** | egyenes sor vagy ív mentén ültetés |
-| **Elemek** | gyep, burkolat, fal, kerítés, csap, fa stb. rajzolása |
+| **Felületek** | gyep, térkő/burkolat, járda/ösvény, kavicságy, mulcs |
+| **Objektumok** | fal, kerítés, ablak, csap, akna, kút, kerti tó, tároló, komposztáló, esővízgyűjtő, magaságyás, fa, diófa, pad, egyéb |
 | **Évszak** | a kert színei hónapról hónapra |
 | **Lista** | növénylista, rendelés, költség, menetrend |
 
@@ -108,14 +113,15 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 
 <img src="img/11-teruletek.png" width="280" align="right" alt="Területek">
 
-Egy projektben több terület is lehet (pl. előkert, oldalkert, hátsó kert). A **terület nevére** koppintva megnyílik a lista:
+Egy projektben több terület is lehet (pl. előkert, oldalkert, hátsó kert). Új területet mindig egy projekten belül hozol létre: a projektoldalon (lásd [1. fejezet](#1-első-indítás)) vagy a tervezőben. A **terület nevére** koppintva megnyílik a lista:
 
 - **A terület nevére koppintva** erre a területre váltasz.
 - **Szerkesztés**: név, méret, égtáj, napsütés, talaj és korlátok.
 - **Alak szerkesztése**: a terület sarkait húzhatod a rajzon.
 - **+ Gyepsáv**: gyepsáv rajzolása erre a területre (lásd [4. fejezet](#4-rögzített-elemek-gyep-burkolat-fal-fa)).
+- **Mentés sablonként**: a terület mérete, alakja, égtája, napsütése, talaja, korlátai és rögzített elemei (növények nélkül) saját sablonként mentődnek. A saját sablonok ezen a készüléken maradnak, minden projektben elérhetők, új területhez és új projekthez is; a ⋯ menüjükkel átnevezhetők és törölhetők (a belőlük készült területek megmaradnak).
 - **Törlés**: visszavonással visszahozható.
-- **+ Új terület** vagy **Sablonból**: új terület hozzáadása.
+- **+ Új terület** vagy **Sablonból** (beépített és saját): új terület hozzáadása ehhez a projekthez.
 
 **Új terület adatai**
 
@@ -141,30 +147,37 @@ Egy projektben több terület is lehet (pl. előkert, oldalkert, hátsó kert). 
 
 ## 4. Rögzített elemek: gyep, burkolat, fal, fa…
 
-<img src="img/10-elemek.png" width="280" align="right" alt="Elemek eszköztár, gyepsáv rajzolása">
+<img src="img/10-elemek.png" width="280" align="right" alt="Felületek eszköztár, gyepsáv rajzolása">
 
-A rögzített elemek nem növények, de a terv része: a szabályok és az ötletgenerátor figyelembe veszi őket. Az alsó eszköztár **Elemek** gombjával egy sor nyílik a rajz alatt.
+A rögzített elemek nem növények, de a terv része: a szabályok és az ötletgenerátor figyelembe veszi őket. Az alsó eszköztáron két csoportban vannak: a **Felületek** és az **Objektumok** gomb egy-egy sort nyit a rajz alatt. (Telefonon a gombok felirata *Felület* és *Objektum*.)
+
+**Felületek**
 
 | Elem | Hogyan rajzolod |
 |---|---|
-| **Gyepsáv** | Koppints a sarkaira, majd *Kész*. Növény is kerülhet rá (pl. fa vagy hagymások a gyepben), figyelmeztetés nélkül; az ágyás területébe nem számít bele. |
-| **Burkolat, Kavicságy, Kerti tó, Tároló, Magaságyás** | Húzd végig a téglalapot (a tó ovális lesz); egy koppintás alapméretű elemet tesz le. |
-| **Fal, Kerítés, Ösvény** | Húzd végig a vonalat; a hosszabb irányba áll be. |
-| **Ablak, Csap, Akna, Kút, Komposztáló, Esővízgyűjtő, Pad, Fa, Diófa, Egyéb** | Koppints a rajzra, ahová kerüljön. |
+| **Gyepsáv** | Koppints a sarkaira, majd *Kész*. Növény is kerülhet rá (pl. fa vagy hagymások a gyepben), figyelmeztetés nélkül; a gyep nem számít bele az ágyás területébe. |
+| **Térkő, burkolat, Kavicságy, Mulcs** | Húzd végig a téglalapot; egy koppintás alapméretű elemet tesz le. |
+| **Járda, ösvény** | Húzd végig a vonalat; a hosszabb irányba áll be. |
 
-A **kavicságyba** és a **magaságyásba** ültethetsz. A burkolatra, ösvényre, tóra, kútra, tárolóra, komposztálóra, esővízgyűjtőre, padra, csapra és aknára tett növényre a program figyelmeztet, az ötletgenerátor és a kitöltés pedig szabadon hagyja őket.
+**Objektumok**
+
+| Elem | Hogyan rajzolod |
+|---|---|
+| **Fal, Kerítés** | Húzd végig a vonalat; a hosszabb irányba áll be. |
+| **Kerti tó, Tároló, Magaságyás** | Húzd végig a téglalapot (a tó ovális lesz); egy koppintás alapméretű elemet tesz le. |
+| **Ablak, Csap, Akna, Kút, Komposztáló, Esővízgyűjtő, Fa, Diófa, Pad, Egyéb** | Koppints a rajzra, ahová kerüljön. |
+
+A **kavicságyba**, a **mulcsba** és a **magaságyásba** ültethetsz. A burkolatra, járdára, tóra, kútra, tárolóra, komposztálóra, esővízgyűjtőre, padra, csapra és aknára tett növényre a program figyelmeztet, az ötletgenerátor és a kitöltés pedig szabadon hagyja őket.
+
+**Lerakás után** az alkalmazás magától a **Kijelölés** eszközre vált, az új elem kijelölve marad: húzhatod, méretezheted, az **Adatok** gombbal szerkesztheted. Újabb elemhez koppints ismét a **Felületek** vagy az **Objektumok** gombra. (Ugyanígy a folt, a sor, az ív és a gyepsáv megrajzolása után is a Kijelölés lesz aktív; egyedi tövek után a Növény eszköz marad, hogy egymás után többet is letehess.)
 
 **Kijelölés és módosítás**
 
-- Bármely elemre koppintva kijelölöd (a **Kijelölés** eszközzel, vagy az **Elemek** eszközzel, ha éppen nincs elem kiválasztva). Alul megjelenik a neve, az **Adatok** és a **Törlés** gomb.
-- A pontszerű elemek (csap, akna, kút, pad, fa…) azonnal húzhatók. A nagy elemek (fal, kerítés, burkolat, gyep, tó, tároló, ösvény…) **csak kijelölés után** mozdulnak, így a rajz görgetésekor nem tolod el őket véletlenül.
+- Bármely elemre koppintva kijelölöd. Alul megjelenik a neve, az **Adatok** és a **Törlés** gomb.
+- A pontszerű elemek (csap, akna, kút, pad, fa…) azonnal húzhatók. A nagy elemek (fal, kerítés, burkolat, gyep, tó, tároló, ösvény, mulcs…) **csak kijelölés után** mozdulnak, így a rajz görgetésekor nem tolod el őket véletlenül.
 - A kijelölt elem sarkán lévő **fogantyúval** átméretezed (fánál a korona sugarát).
-- Az **Adatok** ablakban a típus, a felirat, a hely és a méret centiméterre megadható.
+- Az **Adatok** ablakban a típus, a felirat, a **szín**, a hely és a méret centiméterre megadható. A választott szín a tervben elmentődik, és a rajzon, a képexportban és a 3D látványtervben is látszik; az **Alapszín** gomb visszaállítja a típus saját színét.
 - A fáknak csak a törzsére koppintva jelölhetők ki, így a lombkorona alatti elemek is elérhetők.
-
-**Lerakás után**
-
-- Az új elem kijelölve marad: húzhatod, méretezheted, az **Adatok** gombbal szerkesztheted.
 - A gyep alakja később is módosítható: *Lista → gyepsáv → Alak szerkesztése a rajzon*.
 - A **Lista** gomb az összes elemet felsorolja; a gyepnél a területét is m²-ben, ami a fűmag vagy a gyepszőnyeg mennyiségéhez jól jön.
 
@@ -519,7 +532,7 @@ Foltokkal és sorokkal: egy mozdulat, és a darabszám automatikus. Egyedi töve
 
 **Hogyan tervezzek egy egészen új kertet?**
 1. Hozz létre egy területet (téglalap vagy rajzolt alak), és add meg az égtájat, a napsütést, a talajt és a korlátokat.
-2. Az **Elemek** eszközzel rajzold be a gyepet, a burkolatot, a falat, a kerítést és a meglévő fákat.
+2. A **Felületek** eszközzel rajzold be a gyepet és a burkolatot, az **Objektumok** eszközzel a falat, a kerítést és a meglévő fákat.
 3. Kérj egy-két ötletet az **ötletgenerátorral**, vagy ültess kézzel.
 4. A figyelmeztetéseket javítsd vagy némítsd el.
 5. A legjobb változatot jelöld **★ választottnak**.
@@ -552,7 +565,7 @@ A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (külö
 
 ## 19. Projektek, csomagok, egyszerű mód
 
-**Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** gomb a legutóbb szerkesztett tervet nyitja meg. Új projektet a listából indíthatsz; a neve „Kertem 2”, „Kertem 3”… lesz, amit utána átnevezhetsz. A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
+**Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** gomb a legutóbb szerkesztett tervet nyitja meg. Új projektet a **+ Új projekt** gombbal indíthatsz; a neve „Kertem 2”, „Kertem 3”… lesz, amit utána átnevezhetsz. Egy projektre koppintva a projektoldalára jutsz, ahol a területei vannak, és ahol újat hozhatsz létre (lásd az [1. fejezetet](#1-első-indítás)). A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
 
 **Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a **Gyors műveletek** és a **Visszajelzés**. A nyelvváltó (**EN / HU**) egy koppintással a felső sávban marad.
 

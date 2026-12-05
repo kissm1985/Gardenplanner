@@ -84,10 +84,12 @@ function FixtureShape({ f, fs, selected, interactive }: { f: Fixture; fs: number
   const label = localName(f.label);
   const cls = `fx fx-${f.type}${selected ? ' is-selected' : ''}${interactive ? ' is-interactive' : ''}${MOVE_WHEN_SELECTED.has(f.type) && !selected ? ' is-fixed' : ''}`;
   const hit = interactive ? { 'data-fixture': f.id } : { pointerEvents: 'none' as const };
+  // Own colour (spec #6): inline style beats the type's CSS fill.
+  const paint = f.color ? { fill: f.color } : undefined;
   if (f.polygon) {
     return (
       <g className={cls} {...hit}>
-        <polygon className="fx-lawn" points={pts(f.polygon)} vectorEffect="non-scaling-stroke" />
+        <polygon className="fx-lawn" style={paint} points={pts(f.polygon)} vectorEffect="non-scaling-stroke" />
       </g>
     );
   }
@@ -96,7 +98,7 @@ function FixtureShape({ f, fs, selected, interactive }: { f: Fixture; fs: number
     return (
       <g className={cls} {...hit}>
         {/* Only the trunk catches taps, so elements under the crown can still be selected. */}
-        <circle className="fx-crown" cx={f.x} cy={f.y} r={r} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+        <circle className="fx-crown" style={paint} cx={f.x} cy={f.y} r={r} vectorEffect="non-scaling-stroke" pointerEvents="none" />
         <circle className="fx-trunk" cx={f.x} cy={f.y} r={Math.max(15, r * 0.06)} />
         {interactive && <circle className="fx-trunk-hit" cx={f.x} cy={f.y} r={Math.max(15, r * 0.06, fs * 2.2)} />}
         <text x={f.x} y={f.y - r * 0.12} textAnchor="middle" fontSize={fs * 1.1} className="fx-label">
@@ -110,7 +112,7 @@ function FixtureShape({ f, fs, selected, interactive }: { f: Fixture; fs: number
   if (ROUND.has(f.type)) {
     return (
       <g className={cls} {...hit}>
-        <ellipse className="fx-body" cx={f.x + w / 2} cy={f.y + h / 2} rx={w / 2} ry={h / 2} vectorEffect="non-scaling-stroke" />
+        <ellipse className="fx-body" style={paint} cx={f.x + w / 2} cy={f.y + h / 2} rx={w / 2} ry={h / 2} vectorEffect="non-scaling-stroke" />
         <text x={f.x + w / 2} y={f.y + h / 2} textAnchor="middle" dominantBaseline="middle" fontSize={fs} className="fx-label">
           {label}
         </text>
@@ -122,7 +124,7 @@ function FixtureShape({ f, fs, selected, interactive }: { f: Fixture; fs: number
   const vertical = h >= w;
   return (
     <g className={cls} {...hit}>
-      <rect className="fx-body" x={f.x} y={f.y} width={w} height={h} vectorEffect="non-scaling-stroke" />
+      <rect className="fx-body" style={paint} x={f.x} y={f.y} width={w} height={h} vectorEffect="non-scaling-stroke" />
       {interactive && Math.min(w, h) < 30 && <rect className="fx-hit" x={f.x} y={f.y} width={w} height={h} vectorEffect="non-scaling-stroke" />}
       <text
         transform={`translate(${f.x + w / 2} ${f.y + h / 2})${strip && vertical ? ' rotate(-90)' : ''}`}

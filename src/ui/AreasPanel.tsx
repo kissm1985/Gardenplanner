@@ -1,7 +1,8 @@
+import { saveAreaAsTemplate } from '../model/userTemplates';
+import { TemplateCards } from './TemplateCards';
 import { useState } from 'react';
 import { track } from '../engine/analytics';
 import { roomForArea } from './Locked';
-import { AREA_TEMPLATES } from '../data/templates';
 import { SOIL_LABEL } from '../model/plants';
 import { AREA_KIND_LABEL, ORIENTATION_LABEL, type Area } from '../model/types';
 import { useProject } from '../store/projectStore';
@@ -19,6 +20,7 @@ export function AreasPanel({ onDone, startNew = false }: { onDone: () => void; s
   const currentAreaId = useProject((s) => s.currentAreaId);
   const { addArea, updateArea, deleteArea, selectArea } = useProject.getState();
   const [mode, setMode] = useState<Mode>(startNew ? { kind: 'new' } : { kind: 'list' });
+  const [saved, setSaved] = useState('');
 
   if (mode.kind === 'new') {
     return (
@@ -54,11 +56,6 @@ export function AreasPanel({ onDone, startNew = false }: { onDone: () => void; s
       );
   }
 
-  const addTemplate = (key: string) => {
-    if (roomForArea()) useProject.getState().addTemplateArea(key);
-    onDone();
-  };
-
   return (
     <div className="areas">
       {project.areas.length === 0 && (
@@ -85,6 +82,17 @@ export function AreasPanel({ onDone, startNew = false }: { onDone: () => void; s
               startLawnEdit(a);
               onDone();
             }}
+            onTemplate={() => {
+              const name = prompt(t('A sablon neve:', 'Template name:'), localName(a.name));
+              if (name == null) return;
+              const tpl = saveAreaAsTemplate(a, name);
+              setSaved(
+                t(
+                  `Sablon mentve: „${tpl.name}” (méret, alak, elemek, korlátok; növények nélkül). Új területnél és új projektnél is választható.`,
+                  `Template saved: “${tpl.name}” (size, shape, elements, limits; no plants). Available for new areas and new projects.`,
+                ),
+              );
+            }}
             onDelete={() => {
               if (
                 confirm(t(`Biztosan törlöd a(z) „${localName(a.name)}” területet? Visszavonással visszahozható.`, `Delete the area “${localName(a.name)}”? Undo brings it back.`))
@@ -99,15 +107,19 @@ export function AreasPanel({ onDone, startNew = false }: { onDone: () => void; s
           {t('+ Új terület', '+ New area')}
         </button>
       </div>
+      {saved && (
+        <p className="mono" role="status">
+          {saved}
+        </p>
+      )}
       <h3 className="sub-h">{t('Sablonból', 'From a template')}</h3>
-      <div className="tpl-list">
-        {AREA_TEMPLATES.map((tp) => (
-          <button key={tp.key} type="button" className="tpl" onClick={() => addTemplate(tp.key)}>
-            <b>{tp.title}</b>
-            <small>{tp.summary}</small>
-          </button>
-        ))}
-      </div>
+      <TemplateCards
+        target="project"
+        onDone={(id) => {
+          selectArea(id);
+          onDone();
+        }}
+      />
     </div>
   );
 }
@@ -119,6 +131,7 @@ function AreaCard({
   onEdit,
   onShape,
   onLawn,
+  onTemplate,
   onDelete,
 }: {
   a: Area;
@@ -127,6 +140,7 @@ function AreaCard({
   onEdit: () => void;
   onShape: () => void;
   onLawn: () => void;
+  onTemplate: () => void;
   onDelete: () => void;
 }) {
   const c = a.constraints;
@@ -167,6 +181,9 @@ function AreaCard({
         </button>
         <button type="button" className="btn btn-small" onClick={onLawn}>
           {t('+ Gyepsáv', '+ Lawn strip')}
+        </button>
+        <button type="button" className="btn btn-small" onClick={onTemplate}>
+          {t('Mentés sablonként', 'Save as template')}
         </button>
         <button type="button" className="btn btn-small btn-danger" onClick={onDelete}>
           {t('Törlés', 'Delete')}

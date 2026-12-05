@@ -11,7 +11,7 @@ export function startShapeEdit(area: Area) {
   useUi.getState().setShapeEdit({ areaId: area.id, mode: 'edit', points: areaPoints(area).map(([x, y]) => [x, y]), selected: null });
 }
 
-/** Draw a new lawn in the area (no plants go there), or reshape an existing one. */
+/** Draw a new lawn in the area (plants may go on it), or reshape an existing one. */
 export function startLawnEdit(area: Area, lawn?: Fixture) {
   useUi.getState().setTool('select');
   useUi.getState().setShapeEdit({
@@ -53,6 +53,7 @@ export function ShapeEditBar() {
     else if (lawn && area && se.target?.kind === 'lawn') saveLawn(area, se.target.fixtureId, se.points);
     else useProject.getState().setAreaShape(se.areaId, se.points);
     ui.setShapeEdit(null);
+    if (!zone) ui.backToSelect();
   };
   return (
     <div
@@ -68,7 +69,10 @@ export function ShapeEditBar() {
             ? zone
               ? t('Koppints a rész első sarkára; ide kerülnek a listádból a növények.', 'Tap the first corner of the region; plants from your list go here.')
               : lawn
-                ? t('Koppints a gyep első sarkára (ide nem kerül növény).', 'Tap the first corner of the lawn (no plants go here).')
+                ? t(
+                    'koppints a sarkaira. Növény is kerülhet rá (pl. fa vagy hagymások a gyepben); a gyep nem számít bele az ágyás területébe.',
+                    'tap its corners. Plants may go on it too (e.g. a tree or bulbs in the grass); the lawn does not count as bed area.',
+                  )
                 : t('Koppints a terület első sarkára.', 'Tap the first corner of the area.')
             : n < 3
               ? t(`Következő sarok… (${n} pont)`, `Next corner… (${n} points)`)

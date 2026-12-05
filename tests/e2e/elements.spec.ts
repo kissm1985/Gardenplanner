@@ -9,7 +9,7 @@ test('wall, fence and paving can be selected, moved, resized and edited', async 
   const bar = page.getByRole('toolbar', { name: 'Kijelölt elem' });
 
   // The house wall: a tap selects it (Select tool).
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   const wall = page.locator('.fx-wall');
   const wb = (await wall.locator('.fx-body').boundingBox())!;
   await page.mouse.click(wb.x + wb.width / 2, wb.y + wb.height / 2);
@@ -62,10 +62,9 @@ test('new elements: pond and raised bed from the toolbar; type change; plants on
   const cm = b.width / 120;
   const P = (x: number, y: number) => [b.x + x * cm, b.y + y * cm] as const;
 
-  await page.getByRole('button', { name: 'Elemek', exact: true }).click();
-  const tools = page.getByRole('toolbar', { name: 'Elemek' });
-  for (const name of ['Kavicságy', 'Ösvény', 'Kerti tó', 'Kút', 'Tároló', 'Komposztáló', 'Esővízgyűjtő', 'Pad', 'Magaságyás'])
-    await expect(tools.getByRole('button', { name })).toBeVisible();
+  await page.getByRole('button', { name: 'Objektumok', exact: true }).click();
+  const tools = page.getByRole('toolbar', { name: 'Objektumok' });
+  for (const name of ['Kerti tó', 'Kút', 'Tároló', 'Komposztáló', 'Esővízgyűjtő', 'Pad', 'Magaságyás']) await expect(tools.getByRole('button', { name })).toBeVisible();
 
   // Pond: drag a box; drawn as an ellipse.
   await tools.getByRole('button', { name: 'Kerti tó' }).click();
@@ -75,7 +74,8 @@ test('new elements: pond and raised bed from the toolbar; type change; plants on
   await page.mouse.up();
   await expect(page.locator('.fx-pond ellipse')).toHaveCount(1);
 
-  // Raised bed: a tap places the default size.
+  // Raised bed: a tap places the default size (after each element the Select tool is active again).
+  await page.getByRole('button', { name: 'Objektumok', exact: true }).click();
   await tools.getByRole('button', { name: 'Magaságyás' }).click();
   await page.mouse.click(...P(60, 800));
   await expect(page.locator('.fx-raisedBed')).toHaveCount(1);
@@ -90,7 +90,7 @@ test('new elements: pond and raised bed from the toolbar; type change; plants on
   await expect(page.locator('.warn-badge')).toHaveText('1');
 
   // Type change in Details: the raised bed becomes a shed.
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   const rb = (await page.locator('.fx-raisedBed .fx-body').boundingBox())!;
   await page.mouse.click(rb.x + rb.width / 2, rb.y + 10); // the middle holds the lavender
   await page.getByRole('toolbar', { name: 'Kijelölt elem' }).getByRole('button', { name: 'Adatok' }).click();

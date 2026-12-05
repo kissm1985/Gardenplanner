@@ -1,3 +1,4 @@
+import { openArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
 // A fresh device, only with Hungarian chosen (the default is English).
@@ -19,7 +20,7 @@ test('first start shows the 3-step intro once', async ({ page }) => {
   await coach.getByRole('button', { name: 'Kezdjük' }).click();
   await expect(coach).toHaveCount(0);
   await page.reload();
-  await page.locator('.home-area').first().click();
+  await openArea(page);
   await expect(page.locator('.area-switch')).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Bevezető' })).toHaveCount(0);
 });

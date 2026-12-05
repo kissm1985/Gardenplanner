@@ -1,4 +1,4 @@
-import { DRAG_DRAWN, FIXTURE_LABEL } from '../model/fixtures';
+import { DRAG_DRAWN, FIXTURE_LABEL, groupOf } from '../model/fixtures';
 import type { FixtureType } from '../model/types';
 import { selectCurrentArea, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
@@ -6,42 +6,48 @@ import { t } from '../i18n';
 import { startLawnEdit } from './ShapeEditBar';
 
 const ITEMS: { type: FixtureType | 'lawn-draw'; icon: string }[] = [
+  // Felületek (surfaces)
   { type: 'lawn-draw', icon: '▱' },
   { type: 'paving', icon: '▦' },
+  { type: 'path', icon: '⋮' },
+  { type: 'gravel', icon: '⁘' },
+  { type: 'mulch', icon: '⣿' },
+  // Objektumok (objects)
   { type: 'wall', icon: '▮' },
   { type: 'fence', icon: '┆' },
   { type: 'window', icon: '▭' },
   { type: 'tap', icon: '◉' },
   { type: 'manhole', icon: '◍' },
-  { type: 'tree', icon: '◯' },
-  { type: 'walnut', icon: '⬤' },
-  { type: 'gravel', icon: '⁘' },
-  { type: 'path', icon: '⋮' },
-  { type: 'pond', icon: '◒' },
   { type: 'well', icon: '◎' },
+  { type: 'pond', icon: '◒' },
   { type: 'shed', icon: '⌂' },
   { type: 'compost', icon: '▤' },
   { type: 'rainBarrel', icon: '◙' },
-  { type: 'bench', icon: '▬' },
   { type: 'raisedBed', icon: '▣' },
+  { type: 'tree', icon: '◯' },
+  { type: 'walnut', icon: '⬤' },
+  { type: 'bench', icon: '▬' },
   { type: 'other', icon: '□' },
 ];
 
-/** Docked toolbar of the "Elemek" (Elements) tool: pick a fixed element, then tap or drag on the plan. */
+/** Docked toolbar of the Felületek / Objektumok tools: pick a fixed element, then tap or drag on the plan. */
 export function FixtureTools({ onList }: { onList: () => void }) {
   const armed = useUi((s) => s.fixtureTool);
+  const group = useUi((s) => s.fixtureGroup);
+  const items = ITEMS.filter((it) => (it.type === 'lawn-draw' ? 'surfaces' : groupOf(it.type)) === group);
+  const groupName = group === 'surfaces' ? t('Felületek', 'Surfaces') : t('Objektumok', 'Objects');
   const area = useProject(selectCurrentArea);
   const ui = useUi.getState();
   const hint = !armed
     ? t(
-        'Válassz elemet, majd koppints vagy húzz a rajzon. Egy meglévő elemre koppintva kijelölöd: húzd, a sarkánál méretezd, az Adatok gombbal szerkeszd.',
-        'Pick an element, then tap or drag on the plan. Tap an existing element to select it: drag it, resize it at its corner, edit it with Details.',
+        'Válassz elemet, majd koppints vagy húzz a rajzon; utána a Kijelölés eszköz lesz aktív. Egy meglévő elemre koppintva kijelölöd: húzd, a sarkánál méretezd, az Adatok gombbal szerkeszd (színt is).',
+        'Pick an element, then tap or drag on the plan; afterwards the Select tool is active. Tap an existing element to select it: drag it, resize it at its corner, edit it with Details (colour too).',
       )
     : DRAG_DRAWN.has(armed)
       ? t(`${FIXTURE_LABEL[armed]}: húzd végig a rajzon (koppintásra alapméretű lesz).`, `${FIXTURE_LABEL[armed]}: drag it out on the plan (a tap gives the default size).`)
       : t(`${FIXTURE_LABEL[armed]}: koppints a rajzra, ahová kerüljön.`, `${FIXTURE_LABEL[armed]}: tap the plan where it should go.`);
   return (
-    <section className="palette fx-tools" aria-label={t('Rögzített elemek eszköztára', 'Fixed elements toolbar')}>
+    <section className="palette fx-tools" aria-label={t(`${groupName} eszköztára`, `${groupName} toolbar`)}>
       <div className="palette-head">
         <p className="palette-hint" role="status">
           {hint}
@@ -50,8 +56,8 @@ export function FixtureTools({ onList }: { onList: () => void }) {
           {t('Lista', 'List')}
         </button>
       </div>
-      <div className="palette-strip" role="toolbar" aria-label={t('Elemek', 'Elements')}>
-        {ITEMS.map((it) => (
+      <div className="palette-strip" role="toolbar" aria-label={groupName}>
+        {items.map((it) => (
           <button
             key={it.type}
             type="button"

@@ -13,7 +13,7 @@ import { Sheet } from './ui/Sheet';
 import { helpId, type HelpKey } from './ui/helpSections';
 import { getLang, setLang, t, type Lang } from './i18n';
 import { WarningsPanel } from './ui/WarningsPanel';
-import { LogoMark } from './ui/Logo';
+import { HomeIcon } from './ui/Logo';
 import { backupNow, lastBackupAt, requestPersistence } from './ui/backup';
 import { QuickPanel, type QuickAction, type Step } from './ui/QuickPanel';
 import { markSeen, seen } from './ui/seen';
@@ -65,7 +65,7 @@ const Loading = () => <p className="mono muted lazy-loading">{t('Betöltés…',
 const Lazy = ({ when, children }: { when: boolean; children: ReactNode }) => (when ? <Suspense fallback={<Loading />}>{children}</Suspense> : null);
 
 import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, QuickToggles, ThemeChoice, TopMenu } from './ui/app/bars';
-import { HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
+import { GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
 
 type SheetId =
@@ -148,6 +148,7 @@ export function App({ loading }: { loading: boolean }) {
   const items = useProject(selectItems);
   const selectedFixture = useUi((s) => s.selectedFixture);
   const fourUp = useUi((s) => s.tool === 'season' && s.fourUp);
+  const fixtureGroup = useUi((s) => s.fixtureGroup);
   const compare = useUi((s) => s.compare);
   const page = useUi((s) => s.page);
   const shapeEditing = useUi((s) => !!s.shapeEdit);
@@ -391,13 +392,13 @@ export function App({ loading }: { loading: boolean }) {
           type="button"
           className="topbar-brand"
           title={t('Kezdőoldal', 'Start page')}
-          aria-label={t('Kezdőoldal: területek és új terület', 'Start page: areas and new area')}
+          aria-label={t('Kezdőoldal: projektek', 'Start page: projects')}
           onClick={() => {
             setSheet(null);
-            useUi.getState().setHome(true);
+            useUi.getState().showProjects();
           }}
         >
-          <LogoMark size={26} />
+          <HomeIcon size={26} />
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
@@ -562,19 +563,27 @@ export function App({ loading }: { loading: boolean }) {
       <nav className={`toolbar${simple && !moreTools ? ' is-simple' : ''}`} aria-label={t('Eszközök', 'Tools')}>
         {TOOLS.filter((tb) => !simple || moreTools || SIMPLE_TOOLS.has(tb.id)).map((tb) => (
           <button
-            key={tb.id}
+            key={tb.group ?? tb.id}
             type="button"
             className={`tool${tb.id === 'row' && !rowOk ? ' is-locked' : ''}`}
-            data-tool={tb.id}
-            aria-pressed={tool === tb.id}
+            data-tool={tb.group ?? tb.id}
+            aria-pressed={tool === tb.id && (!tb.group || tb.group === fixtureGroup)}
             disabled={!tb.ready}
-            title={TOOL_LABEL[tb.id]}
-            onClick={() => (tb.id === 'row' ? requireFeature('rowTool', () => ui.setTool(tb.id)) : ui.setTool(tb.id))}
+            title={tb.group ? GROUP_LABEL[tb.group] : TOOL_LABEL[tb.id]}
+            aria-label={tb.group ? GROUP_LABEL[tb.group] : undefined}
+            onClick={() => (tb.group ? ui.setFixtureGroup(tb.group) : tb.id === 'row' ? requireFeature('rowTool', () => ui.setTool(tb.id)) : ui.setTool(tb.id))}
           >
             <span className="tool-icon" aria-hidden="true">
               {tb.id === 'row' && !rowOk ? '🔒' : tb.icon}
             </span>
-            <span className="tool-label">{TOOL_LABEL[tb.id]}</span>
+            {tb.group ? (
+              <span className="tool-label">
+                <span className="tool-label-long">{GROUP_LABEL[tb.group]}</span>
+                <span className="tool-label-short">{GROUP_SHORT_LABEL[tb.group]}</span>
+              </span>
+            ) : (
+              <span className="tool-label">{TOOL_LABEL[tb.id]}</span>
+            )}
           </button>
         ))}
         {simple && (

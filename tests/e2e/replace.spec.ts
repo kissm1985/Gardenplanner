@@ -11,10 +11,10 @@ test('replace every lavender with catmint from the selection bar; undo restores'
   await page.mouse.click(b.x + 60 * cm, b.y + 100 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 500 * cm); // 11 LA
   await page.getByRole('button', { name: 'Növény', exact: true }).click();
-  await page.mouse.click(b.x + 60 * cm, b.y + 800 * cm); // 12th LA, single plant
+  await page.mouse.click(b.x + 20 * cm, b.y + 300 * cm); // 12th LA, single plant (the palette covers the lower part)
   await expect(page.locator('.meta-count')).toHaveText('12 tő');
 
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await page.locator('g.group').first().click();
   await page.getByRole('toolbar', { name: 'Kijelölés' }).getByRole('button', { name: 'Csere' }).click();
   const dlg = page.locator('dialog[open]');
@@ -43,7 +43,7 @@ test('mixed replacement: lavender row → random mix of sage and catmint, per pl
   const cm = b.width / 120;
   await page.mouse.click(b.x + 60 * cm, b.y + 100 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 500 * cm); // 11 LA in one row
-  await page.getByRole('button', { name: 'Kijelölés' }).click();
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
   await page.locator('g.group').first().click();
   await page.getByRole('toolbar', { name: 'Kijelölés' }).getByRole('button', { name: 'Csere' }).click();
   const dlg = page.locator('dialog[open]');

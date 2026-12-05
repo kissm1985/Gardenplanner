@@ -114,6 +114,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     if (!items.length) track('plant_placed', { tool: 'plant' });
     const [x, y] = snapPt(w);
     const id = useProject.getState().placePlant(plantId, x, y);
+    // Single plants keep the Növény tool armed, so several can be placed one after another.
     if (id) useUi.getState().select([id]);
   };
 
@@ -472,7 +473,10 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
           pendingLineStart.current = null;
           setPendingStart(null);
           const id = st.addRow(plantId, [start, here]);
-          if (id) useUi.getState().select([id]);
+          if (id) {
+            useUi.getState().backToSelect();
+            useUi.getState().select([id]);
+          }
         } else {
           pendingLineStart.current = here;
           setPendingStart(here);
@@ -480,7 +484,10 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
         return;
       }
       const id = st.addRow(plantId, g.points);
-      if (id) useUi.getState().select([id]);
+      if (id) {
+        useUi.getState().backToSelect();
+        useUi.getState().select([id]);
+      }
       return;
     }
     if (!g.moved) {
@@ -492,11 +499,17 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     if (g.kind === 'drift') {
       if (pts.length < 3 || polygonArea(pts) < 100) return hint(t('Ez a folt túl kicsi. Rajzolj nagyobbat.', 'This drift is too small. Draw a bigger one.'));
       const id = st.addDrift(plantId, pts, useUi.getState().driftPattern);
-      if (id) useUi.getState().select([id]);
+      if (id) {
+        useUi.getState().backToSelect();
+        useUi.getState().select([id]);
+      }
     } else {
       if (pts.length < 2) return;
       const id = st.addRow(plantId, pts);
-      if (id) useUi.getState().select([id]);
+      if (id) {
+        useUi.getState().backToSelect();
+        useUi.getState().select([id]);
+      }
     }
   };
 
@@ -541,6 +554,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
   const addFixtureAt = (f: Omit<Fixture, 'id'>) => {
     const id = useProject.getState().addFixture(f);
     if (id) {
+      useUi.getState().backToSelect();
       useUi.getState().selectFixture(id);
       hint(
         t(
