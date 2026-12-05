@@ -2,6 +2,11 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.1 – 2026-12-05
+
+- **+ New project** asks for the project's name first (suggesting “My garden 2”, “My garden 3”…), so the name goes to the project, not to an area.
+- **Continue** moved above the project list as a smaller bar with its own style (“Continue: project › area”), so it is not mistaken for a project.
+
 ## 0.9.0 – 2026-12-05
 
 - **Project-centred start page**: the start page lists only projects; areas show on the project's own page and are created there (empty, from a template or from an example plan). A project can hold several areas.

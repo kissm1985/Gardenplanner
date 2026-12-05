@@ -1,6 +1,7 @@
 // Several projects on one device: the list for the start page, and opening, creating, copying and deleting them.
 import { create } from 'zustand';
 import { useProject } from './projectStore';
+import { t } from '../i18n';
 import { localName } from '../i18n/names';
 import {
   autosave,
@@ -37,19 +38,24 @@ export async function openProject(id: string): Promise<boolean> {
 }
 
 /** Start a new, empty project (optionally with templates); the open one is saved first. */
-export async function newProject(templateKeys: string[] = []): Promise<void> {
+/** The next free default name: "Kertem", "Kertem 2", … so the list can tell them apart. */
+export function nextProjectName(): string {
+  const names = new Set(useProjects.getState().list.map((m) => localName(m.name)));
+  const base = t('Kertem', 'My garden');
+  if (!names.has(base)) return base;
+  let n = 2;
+  while (names.has(`${base} ${n}`)) n++;
+  return `${base} ${n}`;
+}
+
+/** A new project; `name` is the one typed on the start page, otherwise the next free default name. */
+export async function newProject(templateKeys: string[] = [], name?: string): Promise<void> {
   await autosave.flush();
+  const next = name?.trim() || nextProjectName();
   useProject.getState().createProject(templateKeys);
   const p = useProject.getState().project;
   if (!p) return;
-  // "Kertem", "Kertem 2", … so the list can tell them apart.
-  const names = new Set(useProjects.getState().list.map((m) => localName(m.name)));
-  const base = localName(p.name);
-  if (names.has(base)) {
-    let n = 2;
-    while (names.has(`${base} ${n}`)) n++;
-    useProject.getState().renameProject(`${base} ${n}`);
-  }
+  if (localName(p.name) !== next) useProject.getState().renameProject(next);
   setCurrentProjectId(p.id);
 }
 
