@@ -2,6 +2,10 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.2 – 2026-12-05
+
+- **No more “Something went wrong” after an update**: when an old, still open app cannot find a part of itself after a new version was uploaded, it saves the plan and reloads once, and the new version starts. If that does not help, it says “A new version is available” or “No internet connection”, without offering to remove the plan.
+
 ## 0.9.1 – 2026-12-05
 
 - **+ New project** asks for the project's name first (suggesting “My garden 2”, “My garden 3”…), so the name goes to the project, not to an area.
