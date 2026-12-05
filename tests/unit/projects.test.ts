@@ -86,3 +86,22 @@ describe('images stored apart from the project', () => {
     expect(back?.plantDb[0].photoUrl).toBeUndefined();
   });
 });
+
+describe('new project name (0.9.1)', () => {
+  beforeEach(() => clear());
+
+  it('uses the typed name, else the next free default', async () => {
+    const m = await import('../../src/store/projects');
+    const { useProject } = await import('../../src/store/projectStore');
+    await m.useProjects.getState().refresh();
+    expect(m.nextProjectName()).toBe('Kertem');
+    await m.newProject([], '  Hátsó udvar ');
+    expect(useProject.getState().project!.name).toBe('Hátsó udvar');
+    m.useProjects.setState({
+      list: [{ id: 'x', name: 'Kertem', updatedAt: 0, areas: 0, plants: 0 } as never, { id: 'y', name: 'Kertem 2', updatedAt: 0, areas: 0, plants: 0 } as never],
+    });
+    expect(m.nextProjectName()).toBe('Kertem 3');
+    await m.newProject([]);
+    expect(useProject.getState().project!.name).toBe('Kertem 3');
+  });
+});

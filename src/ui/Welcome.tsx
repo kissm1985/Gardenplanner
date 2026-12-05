@@ -8,7 +8,7 @@ import { getLang, setLang, t } from '../i18n';
 import { localName } from '../i18n/names';
 import { activeVariant, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
-import { duplicateProject, newProject, openProject, removeProject, renameProject, useProjects } from '../store/projects';
+import { duplicateProject, newProject, nextProjectName, openProject, removeProject, renameProject, useProjects } from '../store/projects';
 import type { ProjectMeta } from '../store/persist';
 import { AUTHOR, copyrightLine } from './About';
 
@@ -52,10 +52,16 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
     ui.setHome(false);
   };
   const homeView = useUi((s) => s.homeView);
-  /** A new, empty project; its page opens, where the areas are created. */
-  const startProject = async () => {
+  /** "+ New project" first asks for the name (prefilled with the next free default); null = the form is closed. */
+  const [newName, setNewName] = useState<string | null>(null);
+  const askProjectName = () => {
     if (!roomForProject(useProjects.getState().list.length)) return;
-    await newProject([]);
+    setNewName(nextProjectName());
+  };
+  /** A new, empty project with that name; its page opens, where the areas are created. */
+  const startProject = async (name: string) => {
+    setNewName(null);
+    await newProject([], name);
     ui.showProjectPage();
   };
   const projects = useProjects((s) => s.list);
@@ -105,22 +111,27 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
         <ProjectPage onOpenArea={open} />
       ) : (
         <>
+          {returning && currentArea && (
+            // Not a project card: a shortcut back to the last area, above the blocks and styled apart (0.9.1).
+            <button type="button" className="home-continue" onClick={() => open(currentArea.id)}>
+              <span className="home-continue-icon" aria-hidden="true">
+                ↩
+              </span>
+              <span className="home-continue-text">
+                <b>
+                  {t('Folytatás', 'Continue')}: {localName(project!.name)} › {localName(currentArea.name)}
+                </b>
+                <small className="mono">
+                  {localName(activeVariant(currentArea).name)} · {plants(activeVariant(currentArea).items.reduce((n, it) => n + (it.kind === 'plant' ? 1 : it.count), 0))}
+                  {projects.find((m) => m.id === project!.id) ? ` · ${ago(projects.find((m) => m.id === project!.id)!.updatedAt)}` : ''}
+                </small>
+              </span>
+            </button>
+          )}
           <section className="home-block home-block-projects" aria-labelledby="home-projects-h">
             <h2 className="sub-h" id="home-projects-h">
               {t('Projektjeid', 'Your projects')}
             </h2>
-            {returning && currentArea && (
-              <button type="button" className="tpl home-continue" onClick={() => open(currentArea.id)}>
-                <b>
-                  {t('Folytatás', 'Continue')}: {localName(currentArea.name)} ›
-                </b>
-                <small>
-                  {localName(project!.name)} · {localName(activeVariant(currentArea).name)} ·{' '}
-                  {plants(activeVariant(currentArea).items.reduce((n, it) => n + (it.kind === 'plant' ? 1 : it.count), 0))}
-                  {projects.find((m) => m.id === project!.id) ? ` · ${ago(projects.find((m) => m.id === project!.id)!.updatedAt)}` : ''}
-                </small>
-              </button>
-            )}
             {projects.length > 0 ? (
               <ProjectList list={projects} currentId={project?.id} onOpen={() => ui.showProjectPage()} />
             ) : (
@@ -131,9 +142,32 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
                 )}
               </p>
             )}
-            <button type="button" className="btn btn-primary btn-small home-new-project" onClick={() => void startProject()}>
-              {t('+ Új projekt', '+ New project')}
-            </button>
+            {newName == null ? (
+              <button type="button" className="btn btn-primary btn-small home-new-project" onClick={askProjectName}>
+                {t('+ Új projekt', '+ New project')}
+              </button>
+            ) : (
+              <form
+                className="home-new-project-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void startProject(newName);
+                }}
+              >
+                <label className="field">
+                  <span>{t('Az új projekt neve', 'Name of the new project')}</span>
+                  <input value={newName} onChange={(e) => setNewName(e.target.value)} autoFocus onFocus={(e) => e.target.select()} />
+                </label>
+                <div className="form-actions">
+                  <button type="button" className="btn btn-small" onClick={() => setNewName(null)}>
+                    {t('Mégse', 'Cancel')}
+                  </button>
+                  <button type="submit" className="btn btn-small btn-primary">
+                    {t('Projekt létrehozása', 'Create project')}
+                  </button>
+                </div>
+              </form>
+            )}
           </section>
 
           <section className="home-block home-block-examples" aria-labelledby="home-examples-h">

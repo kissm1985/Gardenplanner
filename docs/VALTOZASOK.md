@@ -2,6 +2,11 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.1 – 2026-12-05
+
+- Az **+ Új projekt** először a projekt nevét kéri (az ajánlott név „Kertem 2”, „Kertem 3”…), így a név a projekté lesz, nem a területé.
+- A **Folytatás** gomb a projektlista fölé került, kisebb, eltérő stílusú sávként („Folytatás: projekt › terület”), így nem keverhető össze egy projekttel.
+
 ## 0.9.0 – 2026-12-05
 
 - **Projekt-központú kezdőoldal**: a kezdőoldalon csak a projektek vannak; a területek a projekt oldalán látszanak, és ott hozhatók létre (üresen, sablonból vagy példatervből). Egy projektben több terület is lehet.

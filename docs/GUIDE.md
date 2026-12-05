@@ -40,7 +40,7 @@ All data stays on your own device, there is no sign-up, and after the first visi
 
 The app opens with the **start page** every time, and the **house** icon at the left of the top bar brings you back to it at any time. The start page has three clearly separate blocks:
 
-1. **Your projects**: the projects stored on this device (one project = one garden). Above them, **Continue** opens the area you edited last. Tap a project to open its **project page** (see below). **+ New project** starts an empty project and takes you straight to its page. Areas are neither created nor listed on the start page: they always belong to a project.
+1. **Your projects**: the projects stored on this device (one project = one garden). The dashed **↩ Continue: project › area** bar above the block is not a project but a shortcut: it opens the area you edited last. Tap a project to open its **project page** (see below). **+ New project** first asks for the project's name (suggesting “My garden 2”, “My garden 3”…, which you can change), and **Create project** takes you to its page. Areas are neither created nor listed on the start page: they always belong to a project.
 2. **Example plans**: eleven finished, planted plans for inspiration, each with a small drawing: *Mediterranean garden, Château garden, Country yard, Alpine rock garden, English garden, Japanese garden, Prairie garden, Shade garden, Modern city garden, Round pollinator garden, Curving front-garden bed* (the last one has a free shape). On the start page a tap makes it a **new project** with its planted **Plan A** and design notes; then change it freely. They use built-in species only, at the recommended spacing; a species you deleted from the database comes back.
 3. **Templates**: empty areas with ready sizes and elements, no plants:
    - **House-side strip**: a 120 × 1200 cm gravel strip between the house wall and the pavement, for plants up to 50 cm;
@@ -565,7 +565,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 ## 19. Projects, tiers, simple mode
 
-**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). **Continue** opens the plan you edited last. Start a new project with **+ New project**; it is named “My garden 2”, “My garden 3”… and you can rename it. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
+**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** bar opens the area you edited last. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
 **Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, **Quick actions** and **Feedback**. The language switch (**EN / HU**) stays one tap away in the top bar.
 

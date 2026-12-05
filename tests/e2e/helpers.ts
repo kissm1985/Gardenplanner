@@ -26,5 +26,6 @@ export async function openArea(page: Page, name?: string) {
 /** From the start page: a new, empty project, then the new-area form inside it. */
 export async function newProjectArea(page: Page) {
   await page.getByRole('button', { name: '+ Új projekt' }).click();
+  await page.getByRole('button', { name: 'Projekt létrehozása' }).click();
   await page.locator('.project-page .tpl-own').click();
 }

@@ -200,7 +200,7 @@ await close();
 await shot('01-kezdo', async () => {
   await page.locator('button.topbar-brand').click();
   await page.locator('.home-block-projects').waitFor();
-  await page.locator('.home-block-projects').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.locator('.home-continue').evaluate((el) => el.scrollIntoView({ block: 'start' }));
 });
 await shot('01b-projektoldal', async () => {
   await page.locator('.home-project.is-current').click();
