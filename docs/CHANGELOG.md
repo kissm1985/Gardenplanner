@@ -2,6 +2,17 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.4 – 2026-12-06
+
+Usability fixes, second round:
+
+- **Info card on phones**: a long press shows it at the top of the plan, so your finger and the selection bar stay clear; on the plan it has no photo tip.
+- **Idea generator**: the preferred-plants list no longer scrolls on its own; the first 8 matches show, **More** loads further ones.
+- **Rulers**: the area’s extent is shaded, the marks outside it are faint. A narrow area no longer slides under the buttons on the right. The resize handle is see-through, so the plant under it shows.
+- **List**: a **Show prices** switch right in the list; copy as table, CSV, XLSX and Share sit under one **Export** button; on a phone each table row is a card; the fallback text box shows only after a failed copy.
+- **Project sheet**: **Save and restore** comes first, the **Tier** is folded; while the plan is at risk the backup status stands out with ⚠. The backup reminder shows on the start page too.
+- **Undo and redo**: after an undo an “Undone · Redo” bar appears (Ctrl+Z, Ctrl+Y and the menu too), with every tool.
+
 ## 0.9.3 – 2026-12-06
 
 Usability fixes from the review:

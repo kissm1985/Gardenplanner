@@ -69,7 +69,7 @@ The first time, a short three-step introduction shows the most important buttons
 
 - **House**: back to the start page (projects, example plans, templates).
 - **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
-- **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too.
+- **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too. After an undo, “*Undone* · **Redo**” shows for a few seconds, so one tap brings the step back.
 - **◫ View**: **plan style** (standard or concept plan, see below), layers, plant size (mature or at planting), photos, snap, **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
 - **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use.
 - **⋯ Project**: save, load, share, images, visualisation, print.
@@ -87,7 +87,7 @@ The first time, a short three-step introduction shows the most important buttons
 - **Zoom**: pinch with two fingers; on a computer use the mouse wheel or the **+ / −** buttons at the bottom right.
 - **Move**: drag with one finger on an empty spot, or with two fingers.
 - **Fit**: double-tap or the **⤢** button shows the whole area.
-- **Rulers**: along the edges, in metres.
+- **Rulers**: along the edges, in metres. The area’s extent is shaded on them; the marks outside the area are fainter.
 - **Variant button**: top right (e.g. “Plan A ★ ▾”), opens the variants.
 
 **Windows**: settings open in windows. Close one with the **×** in the header, by pulling the header down, or by tapping the dark background. The **?** in the header opens the help chapter for that window.
@@ -262,7 +262,7 @@ If you don’t like a species (e.g. the one chosen for the hedge), replace it wi
 
 <img src="img/en/04-infokartya.png" width="280" align="right" alt="Info card">
 
-Hover over a plant on the plan or in the palette, or hold your finger on it for half a second on a phone. The **info card** appears:
+Hover over a plant on the plan or in the palette, or hold your finger on it for half a second on a phone. The **info card** appears (on a phone at the top of the plan, so your finger does not cover it; the next tap closes it):
 
 - photo;
 - common and Latin name;
@@ -357,7 +357,7 @@ Not sure where to begin? Ask for an idea. Open it from the variants with **✦ G
 
 ### Whole area → new variant
 
-0. **Preferred plants** (optional): search and tap species from the catalogue. With a choice, the idea is made **from these only** (taller ones at the back, lower in front); the colour scheme and the kinds do not apply then. If a species is left out (e.g. not advised in the walnut’s juglone zone, or it does not fit), the idea’s notes name it.
+0. **Preferred plants** (optional): search and tap species from the catalogue. The list shows the first few matches; **More** loads further ones. With a choice, the idea is made **from these only** (taller ones at the back, lower in front); the colour scheme and the kinds do not apply then. If a species is left out (e.g. not advised in the walnut’s juglone zone, or it does not fit), the idea’s notes name it.
 1. **Colour scheme**: *Surprise me*, or purple–silver, warm yellow–burgundy, white–blue–green, pink–purple.
 2. **Which kinds of plants** (see the table), and the **Variety and density** part:
    - **Mixed planting**: species alternate plant by plant instead of drifts, and no two of the same plant go side by side;
@@ -429,12 +429,12 @@ The **List** tool totals **the plan on screen** (which is also the chosen varian
 
 - **Planting**: how many plants go in the ground.
 - **Order**: how many to order, with a **spare**. The spare % can be set; trees get none.
-- **Estimated cost**: hidden by default. Switch prices on in *Menu → View and layers → Show prices*; then the list, the totals, the exports and the print show them. Prices marked “est.” are estimates, “shop” ones come from real offers. The browser remembers the setting.
+- **Estimated cost**: hidden by default. Switch prices on with **Show prices** at the top of the list (or in *Menu → View and layers → Show prices*); then the list, the totals, the exports and the print show them. Prices marked “est.” are estimates, “shop” ones come from real offers. The browser remembers the setting.
 - **Filter**: *Combined* or per area; by status (*needed, ordered, have it, planted*).
 - **Status**: can be set for a whole species at once in the table.
 - **Copy as text**: for messages and e-mail.
-- **Copy as table (Excel)**: pastes into the right columns.
-- **CSV, XLSX**: download a file; **Share**: the share menu on phones.
+- **Export** button: it holds **Copy as table (Excel)** (pastes into the right columns), **CSV**, **XLSX** (download a file) and **Share** (the share menu on phones).
+- **On a phone** each row of the table shows as a card, so there is no sideways scrolling.
 
 <br clear="right">
 
@@ -463,7 +463,7 @@ The **⋯** (Menu) button in the top bar → **Project: save, share, print**:
 
 - **Project name**
 - **Full backup (JSON)**: the whole project in one file. Use it to move to another device; it is also your backup. On a computer (Chrome, Edge) you can pick the folder too. Above it you see when you last backed up and whether the browser keeps the plan permanently. **Load from JSON** restores it (it replaces the current plan); the file is checked first, and a broken or oversized backup is refused.
-- **Backup reminder**: once there is something to lose and you have not backed up for a week (or ever), a bar below the top bar says so. **Save to file** or **Later** (quiet for 3 days).
+- **Backup reminder**: once there is something to lose and you have not backed up for a week (or ever), a bar below the top bar and on the start page says so. **Save to file** or **Later** (quiet for 3 days). In the *Project* sheet **Save and restore** comes first; when the plan is at risk, the backup status is highlighted with ⚠.
 - **Location and climate**: which town the garden is near (or your own frost dates). The schedule’s frost notes and the visualisation brief use it.
 - **About**: version, author, **Legal information and privacy** (terms of use, privacy notice, data sources) and the **open-source licences**.
 - **Read-only link**: the plan travels encoded at the end of the link, no server. Whoever opens it sees the plan and the list but can’t change them. Tick **Without notes** to leave the notes out; background images, visualisations and own plant photos are never included.
@@ -570,7 +570,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 **Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions** and **Feedback**.
 
-**Tiers** (*Project* window → **Tier**): one app, three levels. There are no payments yet: choose freely; no plan is lost when you switch.
+**Tiers** (*Project* window → **Tier**, tap to open): one app, three levels. There are no payments yet: choose freely; no plan is lost when you switch.
 
 - **Basic**: about 40 common, easy species, 1 project, 2 areas, plants and drifts. Starts in simple mode.
 - **Advanced** (default): the full app with the whole plant list – variants, visualisation, exports, schedule.

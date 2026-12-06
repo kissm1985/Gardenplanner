@@ -24,8 +24,11 @@ export function TierPanel() {
   const tier = useTier();
   const features = Object.keys(FEATURE_TIER) as Feature[];
   return (
-    <fieldset className="field-group tier-panel">
-      <legend>{t('Csomag', 'Tier')}</legend>
+    // Rarely changed: collapsed under a summary that names the current tier.
+    <details className="field-group tier-panel">
+      <summary className="tier-summary">
+        {t('Csomag', 'Tier')}: <b>{TIER_LABEL[tier]}</b>
+      </summary>
       <div className="tier-choices" role="radiogroup" aria-label={t('Csomag', 'Tier')}>
         {TIERS.map((x) => (
           <label key={x} className={`tier-choice${x === tier ? ' is-on' : ''}`}>
@@ -66,6 +69,6 @@ export function TierPanel() {
           'No payments yet: choose freely; your plans are kept whatever tier you pick.',
         )}
       </p>
-    </fieldset>
+    </details>
   );
 }

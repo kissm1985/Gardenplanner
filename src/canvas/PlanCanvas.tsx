@@ -651,10 +651,11 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
       if (it?.kind !== 'plant' || !pl) return null;
       const r = plantRadius(effectivePlant(pl, it), settings.showMatureSize);
       const k = 9 / view!.s;
+      const hx = it.x + r;
       return (
         <g className="handles">
-          <line className="resize-line" x1={it.x} y1={it.y} x2={it.x + r} y2={it.y} vectorEffect="non-scaling-stroke" />
-          <circle className="handle resize-handle" data-resize={it.id} cx={it.x + r} cy={it.y} r={k} vectorEffect="non-scaling-stroke" />
+          <line className="resize-line" x1={it.x} y1={it.y} x2={hx} y2={it.y} vectorEffect="non-scaling-stroke" />
+          <circle className="handle resize-handle" data-resize={it.id} cx={hx} cy={it.y} r={k} vectorEffect="non-scaling-stroke" />
           {resize && <CountLabel x={it.x} y={it.y - r - 10 / view!.s} fs={11 / view!.s} text={`⌀ ${resize.spreadCm} cm`} />}
         </g>
       );
@@ -753,7 +754,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
             ))}
             {lassoPts && <polygon className="lasso" points={lassoPts.map((q) => q.join(',')).join(' ')} vectorEffect="non-scaling-stroke" />}
           </g>
-          <Rulers view={view} w={size.w} h={size.h} />
+          <Rulers view={view} w={size.w} h={size.h} spanW={area.widthCm} spanH={area.lengthCm} />
         </svg>
       )}
       {hover &&
@@ -761,7 +762,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
         (() => {
           const it = items.find((i) => i.id === hover.id);
           const pl = it && plants.get(it.plantId);
-          return it && pl ? <PlantTooltip plant={pl} item={it} x={hover.x} y={hover.y} boxW={size.w} boxH={size.h} /> : null;
+          return it && pl ? <PlantTooltip plant={pl} item={it} x={hover.x} y={hover.y} boxW={size.w} boxH={size.h} pinned={hover.pinned} /> : null;
         })()}
       {toast && (
         <p className="canvas-toast" role="status">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { band, track } from '../engine/analytics';
 import { FeatureButton } from './Locked';
-import { useShowPrices } from '../model/prices';
+import { setShowPrices, useShowPrices } from '../model/prices';
 import { bomTable, buildBom, fmtFt, fmtInt, STATUSES, toCsv, toHtmlTable, toText, toTsv } from '../engine/bom';
 import { buildXlsx } from '../engine/xlsx';
 import { JUGLONE_LABEL, plantName, WATER_LABEL, plantPrice, priceKind } from '../model/plants';
@@ -29,6 +29,8 @@ export function ListView() {
   const [status, setStatus] = useState<ItemStatus | null>(null);
   const [toast, setToast] = useState('');
   const [fallback, setFallback] = useState('');
+  // The fallback text box only shows once copying has failed (it stays in the page for the execCommand copy).
+  const [copyFailed, setCopyFailed] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
 
   const areaIds = scope === 'all' ? project.areas.map((a) => a.id) : [scope];
@@ -49,6 +51,7 @@ export function ListView() {
   const doCopy = async (text: string, label: string, html?: string) => {
     setFallback(text);
     const ok = await copy(text, taRef.current, html);
+    if (!ok) setCopyFailed(true);
     say(
       ok
         ? t(`${label} kimásolva.`, `${label} copied.`)
@@ -149,39 +152,44 @@ export function ListView() {
             {bom.unpriced > 0 && <small className="mono warn-text">{t(`${bom.unpriced} tételnek nincs ára`, `${bom.unpriced} items have no price`)}</small>}
           </div>
         )}
-        {!prices && (
-          <div>
-            <small className="mono muted prices-off">
-              {t('Az árak rejtve vannak; bekapcsolás: Menü → Nézet és rétegek → Árak megjelenítése.', 'Prices are hidden; to show them: Menu → View and layers → Show prices.')}
-            </small>
-          </div>
-        )}
+        <div>
+          {/* The switch sits where the prices show (also in View and layers). */}
+          <label className={`check prices-toggle${prices ? '' : ' prices-off'}`}>
+            <input type="checkbox" checked={prices} onChange={(e) => setShowPrices(e.target.checked)} />
+            <span>{t('Árak megjelenítése', 'Show prices')}</span>
+          </label>
+        </div>
       </div>
 
       <div className="lv-tools">
         <button type="button" className="btn btn-primary btn-small" onClick={() => doCopy(toText(bom, title, prices), t('A lista', 'The list'))}>
           {t('Másolás szövegként', 'Copy as text')}
         </button>
-        <button type="button" className="btn btn-small" onClick={() => doCopy(toTsv(table), t('A táblázat', 'The table'), toHtmlTable(table))}>
-          {t('Másolás táblázatként (Excel)', 'Copy as table (Excel)')}
-        </button>
-        <FeatureButton
-          feature="dataExport"
-          onClick={() => {
-            track('export', { format: 'csv' });
-            downloadText(`${fileBase}.csv`, toCsv(table), 'text/csv;charset=utf-8');
-          }}
-        >
-          CSV
-        </FeatureButton>
-        <FeatureButton feature="dataExport" onClick={xlsx}>
-          XLSX
-        </FeatureButton>
-        {canShare && (
-          <button type="button" className="btn btn-small" onClick={share}>
-            {t('Megosztás', 'Share')}
-          </button>
-        )}
+        <details className="lv-export">
+          <summary className="btn btn-small">{t('Exportálás', 'Export')}</summary>
+          <div className="lv-export-list">
+            <button type="button" className="btn btn-small" onClick={() => doCopy(toTsv(table), t('A táblázat', 'The table'), toHtmlTable(table))}>
+              {t('Másolás táblázatként (Excel)', 'Copy as table (Excel)')}
+            </button>
+            <FeatureButton
+              feature="dataExport"
+              onClick={() => {
+                track('export', { format: 'csv' });
+                downloadText(`${fileBase}.csv`, toCsv(table), 'text/csv;charset=utf-8');
+              }}
+            >
+              CSV
+            </FeatureButton>
+            <FeatureButton feature="dataExport" onClick={xlsx}>
+              XLSX
+            </FeatureButton>
+            {canShare && (
+              <button type="button" className="btn btn-small" onClick={share}>
+                {t('Megosztás', 'Share')}
+              </button>
+            )}
+          </div>
+        </details>
         <span className="toast" role="status">
           {toast}
         </span>
@@ -220,7 +228,7 @@ export function ListView() {
             <tbody>
               {bom.rows.map((r) => (
                 <tr key={r.plant.code}>
-                  <td>
+                  <td className="bom-plant">
                     <span className="bom-name">
                       <PlantChip p={r.plant} size={28} />
                       <span>
@@ -232,29 +240,41 @@ export function ListView() {
                   </td>
                   {perArea &&
                     bom.areas.map((a) => (
-                      <td key={a.id} className="m">
+                      <td key={a.id} className="m" data-label={localName(a.name)}>
                         {r.byArea[a.id] ?? '–'}
                       </td>
                     ))}
-                  <td className="m">{r.planted}</td>
-                  <td className="m">
+                  <td className="m" data-label={t('Ültetés', 'Plant')}>
+                    {r.planted}
+                  </td>
+                  <td className="m" data-label={t('Rendelés', 'Order')}>
                     <b>{r.order}</b>
                   </td>
-                  <td className="m">{r.plant.pot}</td>
-                  <td className="m">{r.plant.maxHeightCm} cm</td>
-                  <td className="m">{r.plant.spacingCm} cm</td>
-                  <td>{WATER_LABEL[r.plant.water]}</td>
-                  <td>{JUGLONE_LABEL[r.plant.juglone]}</td>
+                  <td className="m" data-label={t('Kiszerelés', 'Pot size')}>
+                    {r.plant.pot}
+                  </td>
+                  <td className="m" data-label="Max.">
+                    {r.plant.maxHeightCm} cm
+                  </td>
+                  <td className="m" data-label={t('Tőtáv', 'Spacing')}>
+                    {r.plant.spacingCm} cm
+                  </td>
+                  <td data-label={t('Víz', 'Water')}>{WATER_LABEL[r.plant.water]}</td>
+                  <td data-label="Juglone">{JUGLONE_LABEL[r.plant.juglone]}</td>
                   {prices && (
-                    <td className="m">
+                    <td className="m" data-label={t('Egységár', 'Unit price')}>
                       {plantPrice(r.plant) ? fmtInt(plantPrice(r.plant)) : '–'}
                       <span className={`tag${priceKind(r.plant) !== 'estimate' ? ' s' : ''}`}>
                         {{ nursery: t('kertészet', 'nursery'), shop: t('irányár', 'guide'), estimate: t('becsl.', 'est.') }[priceKind(r.plant)]}
                       </span>
                     </td>
                   )}
-                  {prices && <td className="m">{fmtInt(r.subtotal)}</td>}
-                  <td>
+                  {prices && (
+                    <td className="m" data-label={t('Részösszeg', 'Subtotal')}>
+                      {fmtInt(r.subtotal)}
+                    </td>
+                  )}
+                  <td data-label={t('Státusz', 'Status')}>
                     <StatusCell counts={r.byStatus} onSet={(s) => useProject.getState().setSpeciesStatus(r.plant.code, s, areaIds, status)} label={plantName(r.plant)} />
                   </td>
                 </tr>
@@ -267,11 +287,19 @@ export function ListView() {
                       {bom.rows.reduce((s, r) => s + (r.byArea[a.id] ?? 0), 0)}
                     </td>
                   ))}
-                <td className="m">{bom.planted}</td>
-                <td className="m">{bom.order}</td>
+                <td className="m" data-label={t('Ültetés', 'Plant')}>
+                  {bom.planted}
+                </td>
+                <td className="m" data-label={t('Rendelés', 'Order')}>
+                  {bom.order}
+                </td>
                 <td colSpan={5} />
                 {prices && <td />}
-                {prices && <td className="m">{fmtInt(bom.total)}</td>}
+                {prices && (
+                  <td className="m" data-label={t('Részösszeg', 'Subtotal')}>
+                    {fmtInt(bom.total)}
+                  </td>
+                )}
                 <td />
               </tr>
             </tbody>
@@ -279,7 +307,7 @@ export function ListView() {
         </div>
       )}
 
-      <label className="field lv-fallback">
+      <label className={`field lv-fallback${copyFailed ? '' : ' is-quiet'}`}>
         <span>
           {t('Tartalék szövegmező: ha a másolás gomb nem működik, jelöld ki és másold innen', 'Fallback text box: if the copy button does not work, select and copy from here')}
         </span>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { redoWithNote } from '../deleteWithUndo';
 // Small bars and choices around the plan: backup reminder, camera bar, quick toggles, plan style, theme, element bar.
 import { selectCurrentArea, useProject } from '../../store/projectStore';
 import { requireFeature } from '../Locked';
@@ -187,7 +188,7 @@ export function TopMenu({
           <button type="button" role="menuitem" onClick={run(onView)} aria-label={t('Nézet és rétegek', 'View and layers')}>
             ◫ {t('Nézet és rétegek', 'View and layers')}
           </button>
-          <button type="button" role="menuitem" disabled={!canRedo} onClick={run(() => useProject.getState().redo())} aria-label={t('Újra', 'Redo')}>
+          <button type="button" role="menuitem" disabled={!canRedo} onClick={run(redoWithNote)} aria-label={t('Újra', 'Redo')}>
             ↷ {t('Újra', 'Redo')}
           </button>
           <button type="button" role="menuitem" onClick={run(toggleTheme)} aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}>

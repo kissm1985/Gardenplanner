@@ -4,7 +4,7 @@ import { byPlantName, JUGLONE_LABEL, plantName, SUN_LABEL, TOXIC_LABEL, WATER_LA
 import type { ItemStatus, PlacedItem, Plant } from '../model/types';
 import { selectItems, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
-import { deleteWithUndo } from './deleteWithUndo';
+import { deleteWithUndo, redoWithNote, undoWithNote } from './deleteWithUndo';
 import { PlantIcon } from './PlantIcon';
 import { labels, t } from '../i18n';
 
@@ -65,7 +65,7 @@ export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onRe
   );
 }
 
-/** "N items deleted · Undo", shown after a deletion until the next action or 6 seconds. */
+/** "N items deleted · Undo" or "Undone · Redo", until the next selection or 6 seconds. */
 export function UndoNote() {
   const note = useUi((s) => s.undoNote);
   const selected = useUi((s) => s.selected.length);
@@ -77,16 +77,9 @@ export function UndoNote() {
   if (!note || selected) return null;
   return (
     <div className="undo-note" role="status">
-      <span>{note}</span>
-      <button
-        type="button"
-        className="btn btn-small"
-        onClick={() => {
-          useProject.getState().undo();
-          useUi.getState().setUndoNote(null);
-        }}
-      >
-        {t('Visszavonás', 'Undo')}
+      <span>{note.text}</span>
+      <button type="button" className="btn btn-small" onClick={() => (note.action === 'undo' ? undoWithNote() : redoWithNote())}>
+        {note.action === 'undo' ? t('Visszavonás', 'Undo') : t('Újra', 'Redo')}
       </button>
     </div>
   );

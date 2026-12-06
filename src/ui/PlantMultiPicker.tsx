@@ -51,12 +51,14 @@ export function PlantMultiPicker({
   weights?: boolean;
 }) {
   const [q, setQ] = useState('');
+  // No scroll box inside the sheet: the best few, then "More" (the sheet itself scrolls).
+  const [shown, setShown] = useState(STEP);
   const byCode = new Map(options.map((o) => [o.p.code, o.p]));
-  const list = options
+  const all = options
     .filter((o) => matchesQuery(o.p, q))
     .map((o) => ({ ...o, bad: misfit(area, o.p) }))
-    .sort((a, b) => a.score + (a.bad.length ? 1 : 0) - (b.score + (b.bad.length ? 1 : 0)))
-    .slice(0, 40);
+    .sort((a, b) => a.score + (a.bad.length ? 1 : 0) - (b.score + (b.bad.length ? 1 : 0)));
+  const list = all.slice(0, shown);
   const isPicked = (c: string) => picked.some((x) => x.code === c);
   const toggle = (c: string) => onChange(isPicked(c) ? picked.filter((x) => x.code !== c) : picked.length < max ? [...picked, { code: c, weight: 1 }] : picked);
 
@@ -67,7 +69,10 @@ export function PlantMultiPicker({
         <input
           type="search"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setShown(STEP);
+          }}
           placeholder={t('Keresés: név, latin név, kód', 'Search: name, Latin name, code')}
           aria-label={t('Növény keresése a listában', 'Search plants in the list')}
         />
@@ -123,6 +128,14 @@ export function PlantMultiPicker({
           </li>
         ))}
       </ul>
+      {all.length > list.length && (
+        <button type="button" className="btn btn-small picker-more" onClick={() => setShown((n) => n + STEP * 2)}>
+          {t(`Továbbiak (még ${all.length - list.length})`, `More (${all.length - list.length} left)`)}
+        </button>
+      )}
+      {all.length === 0 && <p className="mono muted">{t('Nincs találat.', 'No match.')}</p>}
     </div>
   );
 }
+
+const STEP = 8;

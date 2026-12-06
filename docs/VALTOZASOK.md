@@ -2,6 +2,17 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.4 – 2026-12-06
+
+Használhatósági javítások, második kör:
+
+- **Infókártya telefonon**: hosszú nyomásra a rajz tetején jelenik meg, így nem takarja az ujjad és a kijelölősávot; a rajzon nincs benne a fotókra vonatkozó tipp.
+- **Ötletgenerátor**: a preferált növények listája nem görget külön; az első 8 találat látszik, a **Továbbiak** gomb tölt be többet.
+- **Vonalzó**: a terület kiterjedése színezett sáv, a területen kívüli beosztás halvány. A keskeny terület nem csúszik a jobb oldali gombok alá. A méretező fogantyú áttetsző, így látszik alatta a növény.
+- **Lista**: **Árak megjelenítése** kapcsoló közvetlenül a listában; a táblázatos másolás, a CSV, az XLSX és a Megosztás egy **Exportálás** gomb alatt; telefonon a táblázat soronként kártya; a tartalék szövegmező csak sikertelen másolás után jelenik meg.
+- **Projekt ablak**: a **Mentés és visszatöltés** van legfelül, a **Csomag** összecsukva; ha a terv veszélyben van, a mentés állapota kiemelten, ⚠ jellel látszik. A mentés-emlékeztető a kezdőoldalon is megjelenik.
+- **Visszavonás és újra**: visszavonás után „Visszavonva · Újra” sáv jelenik meg (Ctrl+Z, Ctrl+Y és a menü is), minden eszköznél.
+
 ## 0.9.3 – 2026-12-06
 
 Használhatósági javítások a felmérés alapján:

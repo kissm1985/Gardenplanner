@@ -39,9 +39,9 @@ export interface UiState {
   activePlant: string | null;
   selected: string[];
   selectedFixture: string | null;
-  /** Short note after a deletion, offered with an Undo button ("3 plants deleted"). */
-  undoNote: string | null;
-  setUndoNote: (undoNote: string | null) => void;
+  /** Short note after a deletion (with Undo) or after an undo (with Redo). */
+  undoNote: { text: string; action: 'undo' | 'redo' } | null;
+  setUndoNote: (undoNote: { text: string; action: 'undo' | 'redo' } | null) => void;
   lasso: boolean;
   snap: boolean;
   layers: Layers;

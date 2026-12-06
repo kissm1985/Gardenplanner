@@ -7,7 +7,7 @@ import { PdfHeaderPanel } from './PdfHeaderPanel';
 import { About } from './About';
 import { embedTopViews } from './pictograms';
 import { LocationField } from './LocationField';
-import { backupNow, isInstalled, useBackupState } from './backup';
+import { backupNow, isInstalled, REMIND_AFTER_DAYS, useBackupState } from './backup';
 import { bomFromEntries } from '../engine/bom';
 import { parseProject } from '../engine/io';
 import { shareUrl } from '../engine/share';
@@ -135,10 +135,6 @@ export function ProjectPanel({
         <input defaultValue={localName(project.name)} onBlur={(e) => useProject.getState().renameProject(e.target.value)} />
       </label>
 
-      <TierPanel />
-
-      <NurseryPanel />
-
       <fieldset className="field-group">
         <legend>{t('Mentés és visszatöltés', 'Save and restore')}</legend>
         <BackupStatus />
@@ -165,6 +161,10 @@ export function ProjectPanel({
           {t('Minden adat ezen a készüléken van; a JSON-mentéssel viheted át másik eszközre.', 'All data is on this device; move it to another one with the JSON backup.')}
         </p>
       </fieldset>
+
+      <TierPanel />
+
+      <NurseryPanel />
 
       <fieldset className="field-group">
         <legend>{t('Megosztás', 'Sharing')}</legend>
@@ -285,8 +285,11 @@ export function ProjectPanel({
 function BackupStatus() {
   const { last, persisted } = useBackupState();
   const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
+  // Highlighted while there is no recent backup and the browser may clear the data.
+  const risk = !persisted && (days == null || days > REMIND_AFTER_DAYS);
   return (
-    <p className="mono muted backup-status">
+    <p className={`backup-status${risk ? ' is-risk' : ' mono muted'}`} role={risk ? 'note' : undefined}>
+      {risk && <b>⚠ </b>}
       {last
         ? days === 0
           ? t('Utolsó mentés: ma.', 'Last backup: today.')
