@@ -55,7 +55,7 @@ The app opens with the **start page** every time, and the **house** icon at the 
 
 At the bottom of the start page, below the terms of use, you see the **current version number**; tap it to open the **release notes** (what changed in each version).
 
-At the top right of the start page the **?** button opens this guide, and you can switch to Hungarian and to dark mode; later with the **EN / HU** and **☾ / ☀** buttons in the top bar. When you switch language, the names the app gave also switch (e.g. *Kerítés → Fence*, *Házoldali sáv → House-side strip*, *A terv → Plan A*); names you typed yourself stay as they are. The app starts in English by default; the device remembers the language you choose.
+At the top right of the start page the **?** button opens this guide, and you can switch to Hungarian and to dark mode; later in the **⋯** menu of the top bar (**English / Magyar**, **Dark mode**). When you switch language, the names the app gave also switch (e.g. *Kerítés → Fence*, *Házoldali sáv → House-side strip*, *A terv → Plan A*); names you typed yourself stay as they are. The app starts in English by default; the device remembers the language you choose.
 
 The first time, a short three-step introduction shows the most important buttons. You can see it again with **⋯ → Show the intro again**.
 
@@ -70,12 +70,10 @@ The first time, a short three-step introduction shows the most important buttons
 - **House**: back to the start page (projects, example plans, templates).
 - **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too.
-- **EN / HU**: switches to English or Hungarian with one tap.
-- **☾ / ☀**: dark or light mode with one tap.
 - **◫ View**: **plan style** (standard or concept plan, see below), layers, plant size (mature or at planting), photos, snap, **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
 - **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use.
 - **⋯ Project**: save, load, share, images, visualisation, print.
-- **Round number**: the number of warnings. Green when all is fine, red when there is an error.
+- **Round badge**: **⚠ and the number of warnings** (red when there is an error); a green **✓** when all is fine. Tap it for the list.
 
 **Plan style** (*View → Plan style*, or in ⚡ quick actions):
 
@@ -119,7 +117,7 @@ A project can have several areas (e.g. front garden, side strip, back garden). N
 - **Edit**: name, size, facing, sun, soil and limits.
 - **Edit shape**: drag the corners of the area on the plan.
 - **+ Lawn strip**: draw a lawn on this area (see [chapter 4](#4-fixed-elements-lawn-paving-wall-tree)).
-- **Save as template**: the area's size, shape, facing, sun, soil, limits and fixed elements (no plants) are saved as your own template. Own templates stay on this device, are offered in every project, for new areas and new projects; rename or delete them from their ⋯ menu (areas made from them stay).
+- **Save as template**: type the template's name in the field that opens on the card, then **Save template**. The area's size, shape, facing, sun, soil, limits and fixed elements (no plants) are saved as your own template. Own templates stay on this device, are offered in every project, for new areas and new projects; rename or delete them from their ⋯ menu (areas made from them stay).
 - **Delete**: undo brings it back.
 - **+ New area** or **From a template** (built-in and own): add an area to this project.
 
@@ -234,12 +232,12 @@ With the **Select** tool:
 
 The bar under the selection:
 
+- **×** (at the start of the bar): clear the selection.
 - **Details**: species, status (*needed, ordered, have it, planted*), note. For drifts and rows the **spacing** and the desired **count** can be set here too; from a count the app works out the spacing.
 - **Copy**: a slightly shifted copy of the selection.
 - **Split** (drifts and rows): splits the drift or row into single plants. They stay in place but can then be moved, deleted or replaced one by one. By default every drift and row stays in one piece; split only when you want to handle plants individually.
 - **Replace**: replace all of this species with another (see below).
-- **Delete**
-- **×**: clear the selection.
+- **Delete** (at the end, set apart from the others): after deleting, “*N items deleted* · **Undo**” shows for a few seconds; one tap brings them back. The **Delete** key works the same way.
 
 ### Replacing a species everywhere
 
@@ -570,7 +568,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 **Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** bar opens the area you edited last. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
-**Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, **Quick actions** and **Feedback**. The language switch (**EN / HU**) stays one tap away in the top bar.
+**Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions** and **Feedback**.
 
 **Tiers** (*Project* window → **Tier**): one app, three levels. There are no payments yet: choose freely; no plan is lost when you switch.
 

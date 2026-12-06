@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fillPath, fillPolygon, spacingForCount } from '../engine/fill';
 import { byPlantName, JUGLONE_LABEL, plantName, SUN_LABEL, TOXIC_LABEL, WATER_LABEL } from '../model/plants';
 import type { ItemStatus, PlacedItem, Plant } from '../model/types';
 import { selectItems, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
+import { deleteWithUndo } from './deleteWithUndo';
 import { PlantIcon } from './PlantIcon';
 import { labels, t } from '../i18n';
 
@@ -23,6 +24,9 @@ export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onRe
   const dup = () => useUi.getState().select(useProject.getState().duplicateItems(selected, 20, 20));
   return (
     <div className="selbar" role="toolbar" aria-label={t('Kijelölés', 'Selection')}>
+      <button type="button" className="icon-btn selbar-close" onClick={() => useUi.getState().select([])} aria-label={t('Kijelölés megszüntetése', 'Clear selection')}>
+        ×
+      </button>
       <span className="selbar-count mono" aria-label={t(`${selected.length} kijelölve`, `${selected.length} selected`)}>
         {t(`${selected.length} db`, `${selected.length} sel.`)}
       </span>
@@ -53,11 +57,36 @@ export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onRe
       >
         {t('Csere', 'Replace')}
       </button>
-      <button type="button" className="btn btn-small btn-danger" onClick={() => useProject.getState().deleteItems(selected)}>
+      {/* Set apart at the far end, away from the other actions and from the close button. */}
+      <button type="button" className="btn btn-small btn-danger selbar-delete" onClick={() => deleteWithUndo(selected)}>
         {t('Törlés', 'Delete')}
       </button>
-      <button type="button" className="icon-btn" onClick={() => useUi.getState().select([])} aria-label={t('Kijelölés megszüntetése', 'Clear selection')}>
-        ×
+    </div>
+  );
+}
+
+/** "N items deleted · Undo", shown after a deletion until the next action or 6 seconds. */
+export function UndoNote() {
+  const note = useUi((s) => s.undoNote);
+  const selected = useUi((s) => s.selected.length);
+  useEffect(() => {
+    if (!note) return;
+    const id = window.setTimeout(() => useUi.getState().setUndoNote(null), 6000);
+    return () => window.clearTimeout(id);
+  }, [note]);
+  if (!note || selected) return null;
+  return (
+    <div className="undo-note" role="status">
+      <span>{note}</span>
+      <button
+        type="button"
+        className="btn btn-small"
+        onClick={() => {
+          useProject.getState().undo();
+          useUi.getState().setUndoNote(null);
+        }}
+      >
+        {t('Visszavonás', 'Undo')}
       </button>
     </div>
   );

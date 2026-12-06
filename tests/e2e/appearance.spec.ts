@@ -1,7 +1,7 @@
 import { menuItem, openArea } from './helpers';
 import { expect, test } from '@playwright/test';
 
-test('one-tap language and dark mode in the top bar; author and rights notice', async ({ page }) => {
+test('language and dark mode in the top-bar menu; author and rights notice', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.welcome-credit')).toContainText('Kiss-Mihály István');
   await page.getByRole('button', { name: /Kezdés/ }).click();
@@ -14,9 +14,9 @@ test('one-tap language and dark mode in the top bar; author and rights notice', 
   await menuItem(page, 'Világos mód');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await menuItem(page, 'Switch to English');
   await expect(page.getByRole('button', { name: 'Select', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Váltás magyarra' }).click();
+  await menuItem(page, 'Váltás magyarra');
   await expect(page.getByRole('button', { name: 'Kijelölés', exact: true })).toBeVisible();
 
   await menuItem(page, /Projekt: mentés/);

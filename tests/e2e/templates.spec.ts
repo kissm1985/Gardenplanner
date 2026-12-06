@@ -7,8 +7,10 @@ test('own template: save an area, add it to a project and start a new project wi
 
   // Save the current area as a template (Areas window).
   await page.locator('.area-switch').click();
-  page.once('dialog', (d) => d.accept('Saját sáv'));
-  await page.locator('.area-card.is-current').getByRole('button', { name: 'Mentés sablonként' }).click();
+  const card = page.locator('.area-card.is-current');
+  await card.getByRole('button', { name: 'Mentés sablonként' }).click();
+  await card.getByLabel('A sablon neve').fill('Saját sáv');
+  await card.getByRole('button', { name: 'Sablon mentése' }).click();
   const dlg = page.locator('dialog[open]');
   await expect(dlg.getByRole('status')).toContainText('Sablon mentve: „Saját sáv”');
   // It is offered right away for a new area in this project.

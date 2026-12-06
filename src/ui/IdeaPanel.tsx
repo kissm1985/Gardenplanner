@@ -23,17 +23,10 @@ export function IdeaPanel({ onDone }: { onDone: () => void }) {
   return (
     <div className="form">
       <div className="idea-tabs seg" role="tablist" aria-label={t('Ötletgenerátor módja', 'Idea generator mode')}>
-        <button type="button" role="tab" className="chip-btn" aria-selected={tab === 'whole'} aria-pressed={tab === 'whole'} onClick={() => setTab('whole')}>
+        <button type="button" role="tab" className="chip-btn" aria-selected={tab === 'whole'} onClick={() => setTab('whole')}>
           {t('Egész terület → új változat', 'Whole area → new variant')}
         </button>
-        <button
-          type="button"
-          role="tab"
-          className="chip-btn"
-          aria-selected={tab === 'zone'}
-          aria-pressed={tab === 'zone'}
-          onClick={() => requireFeature('advancedPlanting', () => setTab('zone'))}
-        >
+        <button type="button" role="tab" className="chip-btn" aria-selected={tab === 'zone'} onClick={() => requireFeature('advancedPlanting', () => setTab('zone'))}>
           {!hasFeature('advancedPlanting') && '🔒 '}
           {t('Kijelölt rész, saját listából', 'Selected region, my own list')}
         </button>

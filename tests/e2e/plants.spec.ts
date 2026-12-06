@@ -44,7 +44,7 @@ test('place a plant from the palette, move it, delete it, undo', async ({ page }
 
   await page.getByRole('button', { name: 'Törlés' }).click();
   await expect(page.locator('g.plant')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Visszavonás' }).click();
+  await page.locator('.topbar').getByRole('button', { name: 'Visszavonás' }).click();
   await expect(page.locator('g.plant')).toHaveCount(2);
 });
 

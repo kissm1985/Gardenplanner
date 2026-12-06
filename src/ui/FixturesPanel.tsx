@@ -50,8 +50,8 @@ export function FixturesPanel({ onDone }: { onDone: () => void }) {
     <div className="form">
       <p className="mono muted">
         {t(
-          'Minden elem kijelölhető a rajzon egy koppintással (Kijelölés vagy Elemek eszköz): utána húzható, a sarkánál méretezhető. A nagy elemek (fal, kerítés, burkolat, gyep, tó…) csak kijelölés után mozdulnak.',
-          'Every element can be selected on the plan with a tap (Select or Elements tool): then drag it or resize it at its corner. Large elements (wall, fence, paving, lawn, pond…) only move once selected.',
+          'Minden elem kijelölhető a rajzon egy koppintással (Kijelölés, Felület vagy Objektum eszköz): utána húzható, a sarkánál méretezhető. A nagy elemek (fal, kerítés, burkolat, gyep, tó…) csak kijelölés után mozdulnak.',
+          'Every element can be selected on the plan with a tap (Select, Surfaces or Objects tool): then drag it or resize it at its corner. Large elements (wall, fence, paving, lawn, pond…) only move once selected.',
         )}
       </p>
       <ul className="fx-list">

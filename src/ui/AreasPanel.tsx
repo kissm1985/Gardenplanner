@@ -82,9 +82,7 @@ export function AreasPanel({ onDone, startNew = false }: { onDone: () => void; s
               startLawnEdit(a);
               onDone();
             }}
-            onTemplate={() => {
-              const name = prompt(t('A sablon neve:', 'Template name:'), localName(a.name));
-              if (name == null) return;
+            onTemplate={(name) => {
               const tpl = saveAreaAsTemplate(a, name);
               setSaved(
                 t(
@@ -140,9 +138,10 @@ function AreaCard({
   onEdit: () => void;
   onShape: () => void;
   onLawn: () => void;
-  onTemplate: () => void;
+  onTemplate: (name: string) => void;
   onDelete: () => void;
 }) {
+  const [naming, setNaming] = useState(false);
   const c = a.constraints;
   const tags = [
     c.maxHeightCm != null && `max. ${c.maxHeightCm} cm`,
@@ -182,13 +181,39 @@ function AreaCard({
         <button type="button" className="btn btn-small" onClick={onLawn}>
           {t('+ Gyepsáv', '+ Lawn strip')}
         </button>
-        <button type="button" className="btn btn-small" onClick={onTemplate}>
+        <button type="button" className="btn btn-small" aria-expanded={naming} onClick={() => setNaming((v) => !v)}>
           {t('Mentés sablonként', 'Save as template')}
         </button>
         <button type="button" className="btn btn-small btn-danger" onClick={onDelete}>
           {t('Törlés', 'Delete')}
         </button>
       </div>
+      {naming && (
+        <form
+          className="template-name-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const name = String(new FormData(e.currentTarget).get('name') ?? '').trim();
+            if (!name) return;
+            onTemplate(name);
+            setNaming(false);
+          }}
+        >
+          <label className="field">
+            <span>{t('A sablon neve', 'Template name')}</span>
+            <input name="name" defaultValue={localName(a.name)} required autoFocus />
+          </label>
+          <small className="muted">{t('Méret, alak, elemek és korlátok kerülnek bele, növények nem.', 'Size, shape, elements and limits go in; plants do not.')}</small>
+          <div className="form-actions form-actions-start">
+            <button type="submit" className="btn btn-small btn-primary">
+              {t('Sablon mentése', 'Save template')}
+            </button>
+            <button type="button" className="btn btn-small" onClick={() => setNaming(false)}>
+              {t('Mégse', 'Cancel')}
+            </button>
+          </div>
+        </form>
+      )}
     </li>
   );
 }

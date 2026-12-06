@@ -39,6 +39,9 @@ export interface UiState {
   activePlant: string | null;
   selected: string[];
   selectedFixture: string | null;
+  /** Short note after a deletion, offered with an Undo button ("3 plants deleted"). */
+  undoNote: string | null;
+  setUndoNote: (undoNote: string | null) => void;
   lasso: boolean;
   snap: boolean;
   layers: Layers;
@@ -132,6 +135,8 @@ export const useUi = create<UiState>()((set) => ({
   tool: 'select',
   activePlant: null,
   selected: [],
+  undoNote: null,
+  setUndoNote: (undoNote) => set({ undoNote }),
   selectedFixture: null,
   lasso: false,
   snap: false,
