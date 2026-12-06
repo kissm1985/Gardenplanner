@@ -54,6 +54,12 @@ export function AreaForm({ initial, submitLabel, onSubmit, onCancel }: { initial
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((p) => ({ ...p, [k]: v }));
   const setC = <K extends keyof Draft['constraints']>(k: K, v: Draft['constraints'][K]) => setD((p) => ({ ...p, constraints: { ...p.constraints, [k]: v } }));
 
+  /** How many of the folded settings differ from the defaults (shown on the fold's summary). */
+  const c = d.constraints;
+  const moreSet = [d.sunLevel != null, c.maxHeightCm != null, c.maxTrees != null, limits.trim() !== '', c.noThorns, c.nonToxic, c.drip, c.mulchCover, d.notes.trim() !== ''].filter(
+    Boolean,
+  ).length;
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!d.name.trim()) return setError(t('Adj nevet a területnek, például „Házoldali sáv”.', 'Give the area a name, e.g. “Back garden”.'));
@@ -176,31 +182,6 @@ export function AreaForm({ initial, submitLabel, onSubmit, onCancel }: { initial
       </div>
 
       <label className="field">
-        <span>{t('Napfény a szabályokhoz', 'Light for the rules')}</span>
-        <select value={d.sunLevel ?? ''} onChange={(e) => set('sunLevel', (e.target.value || undefined) as SunNeed | undefined)}>
-          <option value="">
-            {t('automatikus', 'automatic')} (
-            {
-              SUN_LABEL[
-                areaSunLevel({
-                  ...(initial ?? ({} as Area)),
-                  ...d,
-                  sunLevel: undefined,
-                  shape: { kind: 'rect' },
-                } as Area)
-              ]
-            }
-            )
-          </option>
-          {(Object.keys(SUN_LABEL) as SunNeed[]).map((k) => (
-            <option key={k} value={k}>
-              {SUN_LABEL[k]}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="field">
         <span>{t('Talaj', 'Soil')}</span>
         <select value={d.soil ?? ''} onChange={(e) => set('soil', (e.target.value || undefined) as Soil | undefined)}>
           <option value="">{t('nincs megadva', 'not set')}</option>
@@ -212,31 +193,67 @@ export function AreaForm({ initial, submitLabel, onSubmit, onCancel }: { initial
         </select>
       </label>
 
-      <fieldset className="field-group">
-        <legend>{t('Korlátok', 'Limits')}</legend>
+      {/* Rarely needed settings, folded (audit #38); the summary counts the ones set. */}
+      <details className="field-group form-more">
+        <summary className="tier-summary">
+          {t('Részletes feltételek', 'Detailed conditions')}
+          {moreSet > 0 && <b>{t(` · ${moreSet} beállítva`, ` · ${moreSet} set`)}</b>}
+        </summary>
         <label className="field">
-          <span>{t('Max. magasság (cm, üresen: nincs)', 'Max. height (cm, empty: none)')}</span>
-          <input type="number" inputMode="numeric" value={d.constraints.maxHeightCm ?? ''} onChange={(e) => setC('maxHeightCm', e.target.value === '' ? null : +e.target.value)} />
+          <span>{t('Napfény a szabályokhoz', 'Light for the rules')}</span>
+          <select value={d.sunLevel ?? ''} onChange={(e) => set('sunLevel', (e.target.value || undefined) as SunNeed | undefined)}>
+            <option value="">
+              {t('automatikus', 'automatic')} (
+              {
+                SUN_LABEL[
+                  areaSunLevel({
+                    ...(initial ?? ({} as Area)),
+                    ...d,
+                    sunLevel: undefined,
+                    shape: { kind: 'rect' },
+                  } as Area)
+                ]
+              }
+              )
+            </option>
+            {(Object.keys(SUN_LABEL) as SunNeed[]).map((k) => (
+              <option key={k} value={k}>
+                {SUN_LABEL[k]}
+              </option>
+            ))}
+          </select>
         </label>
-        <label className="field">
-          <span>{t('Max. fák száma (üresen: nincs)', 'Max. number of trees (empty: none)')}</span>
-          <input type="number" inputMode="numeric" value={d.constraints.maxTrees ?? ''} onChange={(e) => setC('maxTrees', e.target.value === '' ? null : +e.target.value)} />
-        </label>
-        <label className="field">
-          <span>{t('Fajonkénti korlát (pl. LA: 12, TH: 40)', 'Limit per species (e.g. LA: 12, TH: 40)')}</span>
-          <input value={limits} onChange={(e) => setLimits(e.target.value)} autoCapitalize="characters" />
-        </label>
-        <Check label={t('Tüskementes legyen', 'No thorns')} v={d.constraints.noThorns} on={(v) => setC('noThorns', v)} />
-        <Check label={t('Nem mérgező legyen', 'Non-toxic only')} v={d.constraints.nonToxic} on={(v) => setC('nonToxic', v)} />
-        {d.constraints.nonToxic && <ToxicNotice />}
-        <Check label={t('Csepegtető öntözés van', 'Has drip irrigation')} v={d.constraints.drip} on={(v) => setC('drip', v)} />
-        <Check label={t('Ágyásfedés (agrotextil + mulcs)', 'Bed cover (fabric + mulch)')} v={d.constraints.mulchCover} on={(v) => setC('mulchCover', v)} />
-      </fieldset>
+        <fieldset className="field-group">
+          <legend>{t('Korlátok', 'Limits')}</legend>
+          <label className="field">
+            <span>{t('Max. magasság (cm, üresen: nincs)', 'Max. height (cm, empty: none)')}</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              value={d.constraints.maxHeightCm ?? ''}
+              onChange={(e) => setC('maxHeightCm', e.target.value === '' ? null : +e.target.value)}
+            />
+          </label>
+          <label className="field">
+            <span>{t('Max. fák száma (üresen: nincs)', 'Max. number of trees (empty: none)')}</span>
+            <input type="number" inputMode="numeric" value={d.constraints.maxTrees ?? ''} onChange={(e) => setC('maxTrees', e.target.value === '' ? null : +e.target.value)} />
+          </label>
+          <label className="field">
+            <span>{t('Fajonkénti korlát (pl. LA: 12, TH: 40)', 'Limit per species (e.g. LA: 12, TH: 40)')}</span>
+            <input value={limits} onChange={(e) => setLimits(e.target.value)} autoCapitalize="characters" />
+          </label>
+          <Check label={t('Tüskementes legyen', 'No thorns')} v={d.constraints.noThorns} on={(v) => setC('noThorns', v)} />
+          <Check label={t('Nem mérgező legyen', 'Non-toxic only')} v={d.constraints.nonToxic} on={(v) => setC('nonToxic', v)} />
+          {d.constraints.nonToxic && <ToxicNotice />}
+          <Check label={t('Csepegtető öntözés van', 'Has drip irrigation')} v={d.constraints.drip} on={(v) => setC('drip', v)} />
+          <Check label={t('Ágyásfedés (agrotextil + mulcs)', 'Bed cover (fabric + mulch)')} v={d.constraints.mulchCover} on={(v) => setC('mulchCover', v)} />
+        </fieldset>
 
-      <label className="field">
-        <span>{t('Megjegyzés', 'Notes')}</span>
-        <textarea rows={3} value={d.notes} onChange={(e) => set('notes', e.target.value)} />
-      </label>
+        <label className="field">
+          <span>{t('Megjegyzés', 'Notes')}</span>
+          <textarea rows={3} value={d.notes} onChange={(e) => set('notes', e.target.value)} />
+        </label>
+      </details>
 
       {error && (
         <p className="form-error" role="alert">

@@ -105,6 +105,7 @@ test('idea generator: plant types to use; impossible ones are disabled', async (
   await page.locator('.variant-pill').click();
   await page.getByRole('button', { name: '✦ Ötlet generálása' }).click();
   const dlg = page.locator('dialog[open]');
+  await dlg.locator('.form-more summary').click(); // kinds and density are folded
   // House strip: max 50 cm → no hedges, shrubs or trees.
   await expect(dlg.getByLabel(/Sövény/)).toBeDisabled();
   await expect(dlg.getByLabel(/Fák/)).toBeDisabled();
@@ -123,6 +124,7 @@ test('idea generator: mixed planting without same neighbours, extra distance', a
   await page.locator('.variant-pill').click();
   await page.getByRole('button', { name: '✦ Ötlet generálása' }).click();
   const dlg = page.locator('dialog[open]');
+  await dlg.locator('.form-more summary').click();
   await dlg.getByLabel(/Vegyes ültetés/).check();
   await dlg.getByLabel('Plusz távolság a tövek között (cm)').fill('10');
   await dlg.getByRole('button', { name: 'Ötlet generálása' }).click();

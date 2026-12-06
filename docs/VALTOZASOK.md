@@ -2,6 +2,17 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.6 – 2026-12-06
+
+Használhatósági javítások, negyedik kör:
+
+- **Kijelölés módjai**: a *Lasszó* és a *Mágnes* helyett **Bekerítés** és **Rácsra igazítás**, magyarázó tippel; bekapcsolt bekerítésnél egy sor mondja, mit kell tenni.
+- **Új projekt**: a név mellett választható, hogy üresen vagy egy sablonnal induljon; sablonnal rögtön a tervező nyílik.
+- **Képernyőolvasó**: a tervhez szöveges összefoglaló tartozik (tövek és fajok száma, fajonként a darabszám).
+- **Súgó panelként**: a tervezőben a súgó telefonon a képernyő alsó felén, számítógépen jobb oldalt nyílik; a terv és az eszköztár közben használható. **Esc** bezárja.
+- **Rövidebb űrlapok**: a területnél a napfény-felülírás, a korlátok és a megjegyzés, az ötletgenerátorban a típusok és a sűrűség összecsukva; a fejléc kiírja, hány beállítás van megadva.
+- **Egységes gombok**: a választó gombok (évszak, szűrők, fülek, kapcsolók) egy közös, kerek stílust kaptak; a műveleti gombok maradtak.
+
 ## 0.9.5 – 2026-12-06
 
 Használhatósági javítások, harmadik kör:

@@ -421,6 +421,36 @@ html[data-save-error] .topbar {
     border-radius: 6px;
   }
 }
+/* Help as a panel: the plan stays visible above it (phone) or beside it (wide screens). */
+.sheet.sheet-panel {
+  position: fixed;
+  /* Above the bottom toolbar, so the tools stay usable while reading. */
+  inset: auto 0 calc(57px + env(safe-area-inset-bottom, 0px)) 0;
+  z-index: 60;
+  margin: 0;
+  height: 52vh;
+  height: calc(var(--visible-h, 100svh) * 0.52);
+  max-height: none;
+  max-width: 100%;
+  border-top: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 900px) {
+  /* Wide screens: the app makes room on the right instead of being covered. */
+  body:has(dialog.sheet-panel[open]) .app {
+    padding-right: min(460px, 40vw);
+  }
+  .sheet.sheet-panel {
+    inset: 0 0 0 auto;
+    width: min(460px, 40vw);
+    height: auto;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
+  }
+}
 .sheet-head {
   position: sticky;
   top: 0;
@@ -733,21 +763,41 @@ html[data-save-error] .topbar {
   left: 30px;
   top: 30px;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
-  max-width: calc(100% - 190px);
-  overflow-x: auto;
-  scrollbar-width: none;
+  max-width: calc(100% - 180px);
+  pointer-events: none;
 }
+.stage-tools > * {
+  pointer-events: auto;
+}
+/* While the lasso is on: one line on what to do. */
+.stage-hint {
+  max-width: 220px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+/* Three button kinds (audit #40): actions (.btn, .btn-primary: mono capitals), choices (.chip-btn and
+   .seg-item: one pill style, sentence case) and icon buttons. Choices share size, face and colours. */
 .chip-btn {
   min-height: var(--tap);
-  padding: 6px 10px;
+  padding: 6px 14px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  border-radius: 18px;
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--fg);
   cursor: pointer;
 }
 .chip-btn[aria-pressed='true'],
@@ -1051,11 +1101,14 @@ html[data-save-error] .topbar {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  padding: 6px 12px;
+  padding: 6px 14px;
   border: 1px solid var(--line);
   background: var(--panel);
-  border-radius: 20px;
+  border-radius: 999px;
+  font-family: var(--sans);
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
 }
 .seg-item input:checked + span {
   background: var(--accent);
@@ -3724,11 +3777,13 @@ h2.eyebrow {
   color: var(--fg);
 }
 .tier-panel,
-.view-advanced {
+.view-advanced,
+.form-more {
   gap: 0;
   padding-block: 4px;
 }
-.view-advanced[open] {
+.view-advanced[open],
+.form-more[open] {
   gap: 8px;
   padding-bottom: 12px;
 }

@@ -56,15 +56,19 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
   const homeView = useUi((s) => s.homeView);
   /** "+ New project" first asks for the name (prefilled with the next free default); null = the form is closed. */
   const [newName, setNewName] = useState<string | null>(null);
+  /** How the new project starts: '' = empty (its page opens), otherwise an area template (the planner opens on it). */
+  const [startFrom, setStartFrom] = useState('');
   const askProjectName = () => {
     if (!roomForProject(useProjects.getState().list.length)) return;
+    setStartFrom('');
     setNewName(nextProjectName());
   };
-  /** A new, empty project with that name; its page opens, where the areas are created. */
   const startProject = async (name: string) => {
     setNewName(null);
-    await newProject([], name);
-    ui.showProjectPage();
+    await newProject(startFrom ? [startFrom] : [], name);
+    const first = startFrom ? useProject.getState().project?.areas[0] : undefined;
+    if (first) open(first.id);
+    else ui.showProjectPage();
   };
   const projects = useProjects((s) => s.list);
   useEffect(() => {
@@ -167,6 +171,18 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
                 <label className="field">
                   <span>{t('Az új projekt neve', 'Name of the new project')}</span>
                   <input value={newName} onChange={(e) => setNewName(e.target.value)} autoFocus onFocus={(e) => e.target.select()} />
+                </label>
+                <label className="field">
+                  <span>{t('Indulás', 'Start with')}</span>
+                  <select value={startFrom} onChange={(e) => setStartFrom(e.target.value)}>
+                    <option value="">{t('Üres projekt (területet utána adsz hozzá)', 'An empty project (add areas next)')}</option>
+                    {AREA_TEMPLATES.map((tp) => (
+                      <option key={tp.key} value={tp.key}>
+                        {t('Sablon: ', 'Template: ')}
+                        {tp.title}
+                      </option>
+                    ))}
+                  </select>
                 </label>
                 <div className="form-actions">
                   <button type="button" className="btn btn-small" onClick={() => setNewName(null)}>

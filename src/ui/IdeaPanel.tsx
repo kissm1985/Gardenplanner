@@ -207,6 +207,7 @@ function WholeAreaIdea({ onDone }: { onDone: () => void }) {
   const [kinds, setKinds] = useState<PlantKind[]>(DEFAULT_KINDS);
   const [mixed, setMixed] = useState(false);
   const [gap, setGap] = useState(0);
+  const ideaChanged = [kinds.length !== DEFAULT_KINDS.length || kinds.some((k) => !DEFAULT_KINDS.includes(k)), mixed, gap > 0].filter(Boolean).length;
   const prefer = useUi((s) => s.ideaPrefer);
   const setPrefer = (parts: MixPart[]) => useUi.getState().setIdeaPrefer(parts);
   const [idea, setIdea] = useState<{ variantId: string; idea: Idea } | null>(null);
@@ -287,46 +288,53 @@ function WholeAreaIdea({ onDone }: { onDone: () => void }) {
               ))}
             </select>
           </label>
-          <fieldset className="field-group">
-            <legend>{t('Milyen növények kerüljenek a tervre?', 'Which kinds of plants?')}</legend>
-            <div className="seg kind-seg">
-              {(Object.keys(KIND_LABEL) as PlantKind[]).map((k) => {
-                const n = per(k);
-                return (
-                  <label key={k} className="seg-item">
-                    <input
-                      type="checkbox"
-                      checked={kinds.includes(k)}
-                      disabled={prefer.length > 0 || (!n && !kinds.includes(k))}
-                      onChange={(e) => setKinds(e.target.checked ? [...kinds, k] : kinds.filter((x) => x !== k))}
-                    />
-                    <span>
-                      {KIND_LABEL[k]} · {n}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            <p className="mono muted">
-              {t(
-                'Sövény a hátsó szélre kerül, a fák egyenletesen elosztva, szabad hellyel körülöttük; a cserjék ritmusban előttük, az évelők foltokban elöl.',
-                'A hedge goes along the back edge, trees evenly spread with room around them; shrubs in rhythm in front of them, perennials in drifts at the front.',
-              )}
-            </p>
-          </fieldset>
-          <fieldset className="field-group">
-            <legend>{t('Változatosság és sűrűség', 'Variety and density')}</legend>
-            <label className="check">
-              <input type="checkbox" checked={mixed} onChange={(e) => setMixed(e.target.checked)} />
-              <span>
+          {/* Kinds, variety and density are folded (audit #38); the summary counts the ones changed. */}
+          <details className="field-group form-more">
+            <summary className="tier-summary">
+              {t('Részletes feltételek: típusok, sűrűség', 'Detailed conditions: kinds, density')}
+              {ideaChanged > 0 && <b>{t(` · ${ideaChanged} módosítva`, ` · ${ideaChanged} changed`)}</b>}
+            </summary>
+            <fieldset className="field-group">
+              <legend>{t('Milyen növények kerüljenek a tervre?', 'Which kinds of plants?')}</legend>
+              <div className="seg kind-seg">
+                {(Object.keys(KIND_LABEL) as PlantKind[]).map((k) => {
+                  const n = per(k);
+                  return (
+                    <label key={k} className="seg-item">
+                      <input
+                        type="checkbox"
+                        checked={kinds.includes(k)}
+                        disabled={prefer.length > 0 || (!n && !kinds.includes(k))}
+                        onChange={(e) => setKinds(e.target.checked ? [...kinds, k] : kinds.filter((x) => x !== k))}
+                      />
+                      <span>
+                        {KIND_LABEL[k]} · {n}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="mono muted">
                 {t(
-                  'Vegyes ültetés: azonos növény ne kerüljön egymás mellé (foltok helyett tövenként váltakozva)',
-                  'Mixed planting: no two of the same plant side by side (alternating plant by plant instead of drifts)',
+                  'Sövény a hátsó szélre kerül, a fák egyenletesen elosztva, szabad hellyel körülöttük; a cserjék ritmusban előttük, az évelők foltokban elöl.',
+                  'A hedge goes along the back edge, trees evenly spread with room around them; shrubs in rhythm in front of them, perennials in drifts at the front.',
                 )}
-              </span>
-            </label>
-            <GapField value={gap} onChange={setGap} />
-          </fieldset>
+              </p>
+            </fieldset>
+            <fieldset className="field-group">
+              <legend>{t('Változatosság és sűrűség', 'Variety and density')}</legend>
+              <label className="check">
+                <input type="checkbox" checked={mixed} onChange={(e) => setMixed(e.target.checked)} />
+                <span>
+                  {t(
+                    'Vegyes ültetés: azonos növény ne kerüljön egymás mellé (foltok helyett tövenként váltakozva)',
+                    'Mixed planting: no two of the same plant side by side (alternating plant by plant instead of drifts)',
+                  )}
+                </span>
+              </label>
+              <GapField value={gap} onChange={setGap} />
+            </fieldset>
+          </details>
         </>
       ) : (
         <button type="button" className="btn btn-small is-locked" onClick={() => requireFeature('ideaAdvanced')}>

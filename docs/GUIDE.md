@@ -71,7 +71,7 @@ The first time, a short three-step introduction shows the most important buttons
 - **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too. After an undo, “*Undone* · **Redo**” shows for a few seconds, so one tap brings the step back.
 - **◫ View**: the **Common** switches first (plants, dimensions, grid, warnings, snap, photos, plant size), then, folded, **Advanced: more layers** (background, spacing circles, fixed elements, juglone zone, camera), then the **plan style** (standard or concept plan, see below), **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
-- **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use.
+- **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use, as a panel: the lower half of a phone screen, the right side on a computer, so the plan stays visible and usable while you read. **Esc** or **×** closes it.
 - **⋯ Project**: save, load, share, images, visualisation, print.
 - **Round badge**: **⚠ and the number of warnings** (red when there is an error); a green **✓** when all is fine. Tap it for the list.
 
@@ -83,6 +83,8 @@ The first time, a short three-step introduction shows the most important buttons
 **Quick actions (⚡)**: on the right of the plan, above the zoom buttons. A searchable list of every feature (e.g. “replace”, “image”, “backup”), and the **steps of a first plan** checklist: area, fixed elements, plants, fixing errors, a variant, the list, a backup. The search comes first; tap anywhere on a step’s row to start it. Done steps tick themselves. On a computer **Ctrl+K** opens it too.
 
 **Keyboard shortcuts**: *Menu → Keyboard shortcuts*, or the **?** key on a computer. Hovering over the zoom and undo buttons also shows their key.
+
+**With a screen reader**: the plan’s elements cannot be read one by one, so the app adds a text summary beside the plan (the area’s name, the number of plants and species, the count per species); the full list is in the *List* tool.
 
 **The plan**
 
@@ -133,6 +135,7 @@ A project can have several areas (e.g. front garden, side strip, back garden). N
 - **Facing and sun**: give the sun as text, e.g. “until 13:00”, “until noon”, “all day”. From this the app works out whether the spot is sunny, part shade or shade; you can override it with *Light for the rules*.
 - **Area type**: perennial bed, gravel/rock garden, shade bed, edging, patio with pots. It affects the mulch advice and the idea generator.
 - **Soil**: sandy, loam, clay, chalky, acidic, poor. If set, the app tells you when a plant prefers another soil.
+- **Detailed conditions** (folded; its header shows how many are set): the *Light for the rules* override, the limits and the notes.
 - **Limits**:
   - maximum height;
   - *No thorns*;
@@ -215,7 +218,7 @@ Every plant has a two-letter **code** and its own colour (e.g. LA = lavender). T
 
 Plants are placed at even spacing along the line; the count is automatic.
 
-**Snap**: aligns to a 10 cm grid. Its button is at the top, and it can also be switched in the *View* menu.
+**Snap to grid**: aligns to a 10 cm grid. Its button is at the top, and it can also be switched in the *View* menu.
 
 <br clear="right">
 
@@ -227,7 +230,7 @@ With the **Select** tool:
 
 - **Tap** a plant or drift to select it.
 - **Shift/Ctrl + click**: select several on a computer.
-- **Lasso**: switch it on and draw around the elements to select.
+- **Lasso**: switch it on at the top left of the plan and draw around the elements to select; while it is on, a line reminds you what to do.
 - **Drag**: moves the selection.
 - **Corners of a drift or row**: drag them to reshape it; the count updates as you go.
 - **Spread**: a selected single plant shows a dot on its right edge. Drag it to make the crown bigger or smaller (e.g. for an older, larger specimen); the plan shows the diameter while you drag. The size can also be typed in cm under *Details*, and **Back to species size** resets it. It only affects that one plant, not the species; the spacing rule uses the new size.
@@ -361,7 +364,7 @@ Not sure where to begin? Ask for an idea. Open it from the variants with **✦ G
 
 0. **Preferred plants** (optional): search and tap species from the catalogue. The list shows the first few matches; **More** loads further ones. With a choice, the idea is made **from these only** (taller ones at the back, lower in front); the colour scheme and the kinds do not apply then. If a species is left out (e.g. not advised in the walnut’s juglone zone, or it does not fit), the idea’s notes name it.
 1. **Colour scheme**: *Surprise me*, or purple–silver, warm yellow–burgundy, white–blue–green, pink–purple.
-2. **Which kinds of plants** (see the table), and the **Variety and density** part:
+2. **Detailed conditions: kinds, density** (folded; its header shows how many you changed): **Which kinds of plants** (see the table), and the **Variety and density** part:
    - **Mixed planting**: species alternate plant by plant instead of drifts, and no two of the same plant go side by side;
    - **Extra distance between plants (cm)**: added to the recommended spacing, so plants go further apart (0 = the recommended spacing).
 
@@ -568,7 +571,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 ## 19. Projects, tiers, simple mode
 
-**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** button (filled, as it is the main step) opens the area you edited last. After an update a short bar names the new version once; **What’s new?** shows the changes, **OK** hides it. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
+**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** button (filled, as it is the main step) opens the area you edited last. After an update a short bar names the new version once; **What’s new?** shows the changes, **OK** hides it. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed) and whether it starts **empty** or with a **template** (with a template you go straight to the planner); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
 **Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions**, **Keyboard shortcuts** and **Feedback**.
 

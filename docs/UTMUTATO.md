@@ -71,7 +71,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 - **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta látszik a terület mérete, a tövek száma, az égtáj és a napsütés.
 - **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik. Visszavonás után néhány másodpercig „*Visszavonva* · **Újra**” sáv jelenik meg, így a lépés egy koppintással visszahozható.
 - **◫ Nézet**: felül a **Gyakori** kapcsolók (növények, méretvonalak, rács, figyelmeztetések, mágnes, fotók, növényméret), alatta összecsukva a **Haladó: további rétegek** (háttérkép, tőtáv-körök, rögzített elemek, juglone-zóna, kamera), majd a **tervező mód** (alap vagy koncepcióterv, lásd lent), **megjelenés** (automatikus, világos, sötét), **nyelv**; innen nyílik a növényadatbázis, a rögzített elemek, az ötletgenerátor, valamint a menetrend és gondozás.
-- **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg.
+- **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg, panelként: telefonon a képernyő alsó felén, számítógépen jobb oldalt, így olvasás közben a terv látszik és használható. **Esc** vagy **×** zárja be.
 - **⋯ Projekt**: mentés, betöltés, megosztás, képek, látványterv, nyomtatás.
 - **Kerek jelvény**: **⚠ és a figyelmeztetések száma** (piros, ha hiba van); ha nincs gond, zöld **✓**. Koppintásra nyílik a lista.
 
@@ -83,6 +83,8 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 **Gyors műveletek (⚡)**: a rajz jobb oldalán, a nagyítógombok fölött. Kereshető lista minden funkcióról (pl. „csere”, „kép”, „mentés”), és az **első terv lépései** ellenőrzőlista: terület, rögzített elemek, növények, hibák javítása, változat, lista, mentés. A kereső van legfelül; egy lépés sorára bárhol koppintva elindul. A kész lépések maguktól kipipálódnak. Számítógépen **Ctrl+K** is megnyitja.
 
 **Billentyűparancsok**: *Menü → Billentyűparancsok*, vagy számítógépen a **?** billentyű. A nagyító- és visszavonás-gombok fölé víve az egeret a tipp is kiírja a billentyűt.
+
+**Képernyőolvasóval**: a rajz elemei egyenként nem olvashatók fel, ezért a program a terv mellé szöveges összefoglalót ad (a terület neve, a tövek és fajok száma, fajonként a darabszám); a teljes lista a *Lista* eszközben van.
 
 **A rajz**
 
@@ -133,6 +135,7 @@ Egy projektben több terület is lehet (pl. előkert, oldalkert, hátsó kert). 
 - **Égtáj és napsütés**: a napsütést szövegesen adod meg, pl. „13:00-ig”, „délig”, „egész nap”. Ebből számolja a program, hogy a hely napos, félárnyékos vagy árnyékos; a *Napfény a szabályokhoz* mezőben felülírhatod.
 - **Területtípus**: évelőágyás, kavicsos/kőkert, árnyékkert, szegély, edényes. A mulcsajánlást és az ötletgenerátort befolyásolja.
 - **Talaj**: homokos, vályog, agyagos, meszes, savanyú, tápanyagszegény. Ha megadod, a program jelzi, ha egy növény más talajt kedvel.
+- **Részletes feltételek** (összecsukva; a fejléce kiírja, hány van megadva): a *Napfény a szabályokhoz* felülírás, a korlátok és a megjegyzés.
 - **Korlátok**:
   - legnagyobb megengedett magasság;
   - *Tüskementes legyen*;
@@ -215,7 +218,7 @@ Minden növénynek két betűs **kódja** és saját színe van (pl. LA = levend
 
 A tövek egyenletes tőtávval kerülnek a vonalra, a darabszám automatikus.
 
-**Mágnes**: a 10 cm-es rácsra igazít. A gombja fent van, és a *Nézet* menüben is kapcsolható.
+**Rácsra igazítás** (régebben *Mágnes*): a 10 cm-es rácsra igazít. A gombja fent van, és a *Nézet* menüben is kapcsolható.
 
 <br clear="right">
 
@@ -227,7 +230,7 @@ A tövek egyenletes tőtávval kerülnek a vonalra, a darabszám automatikus.
 
 - **Koppintás** egy növényre vagy foltra: kijelöli.
 - **Shift/Ctrl + kattintás**: több elem kijelölése számítógépen.
-- **Lasszó**: kapcsold be, és húzd körbe a kijelölendő elemeket.
+- **Bekerítés** (lasszó): kapcsold be a rajz bal felső sarkában, és húzd körbe a kijelölendő elemeket; amíg be van kapcsolva, egy sor emlékeztet, mit kell tenni.
 - **Húzás**: a kijelölt elemek mozgatása.
 - **Folt vagy sor sarkai**: egy kijelölt folt vagy sor sarkpontjait húzva alakítod; a darabszám közben frissül.
 - **Kiterjedés**: egy kijelölt egyedi tő jobb szélén pötty jelenik meg. Húzással a tő koronáját nagyobbra vagy kisebbre veheted (pl. egy idősebb, nagyobb példánynál); közben a rajz kiírja az átmérőt. A méret az *Adatok* lapon cm-ben is megadható, a **Vissza az alapméretre** gomb pedig visszaállítja. Ez csak arra az egy tőre vonatkozik, a fajt nem változtatja; a tőtáv-szabály az új mérettel számol.
@@ -365,7 +368,7 @@ Ha nem tudod, hol kezdd, kérj ötletet. Megnyitása: változatok → **✦ Ötl
 
 0. **Preferált növények** (nem kötelező): keress rá és koppints a katalógus fajaira. A lista az első néhány találatot mutatja, a **Továbbiak** gomb tölt be többet. Ha választasz, az ötlet **csak ezekből** készül (a magasabbak hátra, az alacsonyabbak előre); a színvilág és a típusok ilyenkor nem számítanak. Ha egy faj kimarad (pl. a diófa juglone-zónájában nem ajánlott, vagy nem fér el), az ötlet leírása megnevezi.
 1. **Színvilág**: *Meglepetés*, vagy lila–ezüst, meleg sárga–bordó, fehér–kék–zöld, rózsaszín–lila.
-2. **Milyen növények kerüljenek a tervre** (lásd a táblázatot), és a **Változatosság és sűrűség** rész:
+2. **Részletes feltételek: típusok, sűrűség** (összecsukva; a fejléce kiírja, hány beállítást módosítottál): **Milyen növények kerüljenek a tervre** (lásd a táblázatot), és a **Változatosság és sűrűség** rész:
    - **Vegyes ültetés**: foltok helyett tövenként váltakoznak a fajok, és azonos növény nem kerül egymás mellé;
    - **Plusz távolság a tövek között (cm)**: a javasolt tőtávhoz ennyit ad hozzá, így ritkábban ülteti a töveket (0 = a javasolt tőtáv).
 
@@ -568,7 +571,7 @@ A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (külö
 
 ## 19. Projektek, csomagok, egyszerű mód
 
-**Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** gomb (kitöltött, mert ez a fő lépés) a legutóbb szerkesztett területet nyitja meg. Frissítés után egyszer egy rövid sáv jelzi az új verziót; a **Mi változott?** megmutatja az újdonságokat, a **Rendben** elrejti. Új projektet a **+ Új projekt** gombbal indíthatsz: először a nevét adod meg (az ajánlott „Kertem 2”, „Kertem 3”… átírható); később a ⋯ menü **Átnevezés** pontjával módosíthatod. Egy projektre koppintva a projektoldalára jutsz, ahol a területei vannak, és ahol újat hozhatsz létre (lásd az [1. fejezetet](#1-első-indítás)). A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
+**Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** gomb (kitöltött, mert ez a fő lépés) a legutóbb szerkesztett területet nyitja meg. Frissítés után egyszer egy rövid sáv jelzi az új verziót; a **Mi változott?** megmutatja az újdonságokat, a **Rendben** elrejti. Új projektet a **+ Új projekt** gombbal indíthatsz: először a nevét adod meg (az ajánlott „Kertem 2”, „Kertem 3”… átírható), és azt, hogy **üresen** vagy egy **sablonnal** induljon (sablonnal rögtön a tervezőbe jutsz); később a ⋯ menü **Átnevezés** pontjával módosíthatod. Egy projektre koppintva a projektoldalára jutsz, ahol a területei vannak, és ahol újat hozhatsz létre (lásd az [1. fejezetet](#1-első-indítás)). A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
 
 **Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a nyelvváltó (**English / Magyar**), a **Gyors műveletek**, a **Billentyűparancsok** és a **Visszajelzés**.
 
