@@ -5,6 +5,8 @@ import { fitView, type View } from './viewport';
 
 /** Height of the floating tool row over the top of the plan; fitting keeps the area below it. */
 export const OVERLAY_TOP = 52;
+/** Width of the floating column on the right (⚡, zoom buttons); fitting keeps the area clear of it. */
+export const OVERLAY_RIGHT = 60;
 
 /** The plan's viewport: element size, pan/zoom state, and fitting the area into view when it changes. */
 export function useViewport(area: Area) {
@@ -17,8 +19,11 @@ export function useViewport(area: Area) {
   const fit = useCallback(
     (w = size.w, h = size.h) => {
       if (!w || !h) return;
-      // Leave room for the rulers (top/left) and the floating tool row.
-      const v = fitView(area.widthCm, area.lengthCm, w - RULER, h - RULER - OVERLAY_TOP - 12, 18);
+      // Leave room for the rulers (top/left) and the floating tool row; a wide area also keeps clear of the
+      // button column on the right (a narrow one stays centred).
+      const availH = h - RULER - OVERLAY_TOP - 12;
+      let v = fitView(area.widthCm, area.lengthCm, w - RULER, availH, 18);
+      if (v.tx + area.widthCm * v.s > w - RULER - OVERLAY_RIGHT) v = fitView(area.widthCm, area.lengthCm, w - RULER - OVERLAY_RIGHT, availH, 18);
       setView({ ...v, tx: v.tx + RULER, ty: v.ty + RULER + OVERLAY_TOP });
     },
     [area.widthCm, area.lengthCm, size.w, size.h],
@@ -42,7 +47,8 @@ export function useViewport(area: Area) {
   const fittedFor = useRef('');
   useEffect(() => {
     const key = `${area.id}:${area.widthCm}x${area.lengthCm}`;
-    if (size.w && size.h && fittedFor.current !== key) {
+    if (!size.w || !size.h) return;
+    if (fittedFor.current !== key) {
       fittedFor.current = key;
       fit();
     }

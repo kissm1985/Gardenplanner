@@ -6,6 +6,7 @@ test('Basic tier: fewer plants, locked tools explain themselves, switching back 
   await page.getByRole('button', { name: /Kezdés/ }).click();
   await menuItem(page, 'Projekt: mentés, megosztás, nyomtatás');
   const dlg = page.locator('dialog[open]');
+  await dlg.locator('.tier-summary').click();
   await dlg.getByRole('radio', { name: /Alap/ }).check();
   await dlg.locator('.sheet-head button[aria-label="Bezárás"]').click();
   // Basic starts in simple mode; the row tool is under More, locked, and says where it is available.

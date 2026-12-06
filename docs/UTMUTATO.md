@@ -69,7 +69,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 
 - **Házikó**: vissza a kezdőoldalra (projektek, példatervek, sablonok).
 - **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta látszik a terület mérete, a tövek száma, az égtáj és a napsütés.
-- **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik.
+- **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik. Visszavonás után néhány másodpercig „*Visszavonva* · **Újra**” sáv jelenik meg, így a lépés egy koppintással visszahozható.
 - **◫ Nézet**: **tervező mód** (alap vagy koncepcióterv, lásd lent), rétegek, növényméret (kifejlett vagy ültetéskori), fotók, mágnes, **megjelenés** (automatikus, világos, sötét), **nyelv**; innen nyílik a növényadatbázis, a rögzített elemek, az ötletgenerátor, valamint a menetrend és gondozás.
 - **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg.
 - **⋯ Projekt**: mentés, betöltés, megosztás, képek, látványterv, nyomtatás.
@@ -87,7 +87,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 - **Nagyítás**: két ujjal széthúzva vagy összecsípve; számítógépen egérgörgővel vagy a jobb alsó **+ / −** gombokkal.
 - **Mozgatás**: egy ujjal húzva az üres részen, illetve két ujjal.
 - **Illesztés**: dupla koppintás vagy a **⤢** gomb, ez a teljes területet mutatja.
-- **Vonalzó**: a szélén méterben.
+- **Vonalzó**: a szélén méterben. A terület kiterjedése színezett sávként látszik rajta, a területen kívüli beosztás halványabb.
 - **Változatgomb**: jobb felül (pl. „A terv ★ ▾”), ez nyitja a változatokat.
 
 **Ablakok**: a beállítások ablakokban nyílnak meg. Bezárás: a fejléc **×** gombjával, a fejléc lehúzásával vagy a háttérre koppintva. A fejléc **?** gombja az ablakhoz tartozó súgófejezetet nyitja meg.
@@ -262,7 +262,7 @@ Ha egy faj nem tetszik (pl. a sövénynek választott növény), egy lépésben 
 
 <img src="img/04-infokartya.png" width="280" align="right" alt="Infókártya">
 
-Vidd az egeret egy növény fölé a rajzon vagy a palettán, telefonon tartsd rajta az ujjad fél másodpercig. Megjelenik az **infókártya**:
+Vidd az egeret egy növény fölé a rajzon vagy a palettán, telefonon tartsd rajta az ujjad fél másodpercig. Megjelenik az **infókártya** (telefonon a rajz tetején, így az ujjad nem takarja; a következő koppintás bezárja):
 
 - fotó;
 - magyar és latin név;
@@ -361,7 +361,7 @@ Ha nem tudod, hol kezdd, kérj ötletet. Megnyitása: változatok → **✦ Ötl
 
 ### Egész terület → új változat
 
-0. **Preferált növények** (nem kötelező): keress rá és koppints a katalógus fajaira. Ha választasz, az ötlet **csak ezekből** készül (a magasabbak hátra, az alacsonyabbak előre); a színvilág és a típusok ilyenkor nem számítanak. Ha egy faj kimarad (pl. a diófa juglone-zónájában nem ajánlott, vagy nem fér el), az ötlet leírása megnevezi.
+0. **Preferált növények** (nem kötelező): keress rá és koppints a katalógus fajaira. A lista az első néhány találatot mutatja, a **Továbbiak** gomb tölt be többet. Ha választasz, az ötlet **csak ezekből** készül (a magasabbak hátra, az alacsonyabbak előre); a színvilág és a típusok ilyenkor nem számítanak. Ha egy faj kimarad (pl. a diófa juglone-zónájában nem ajánlott, vagy nem fér el), az ötlet leírása megnevezi.
 1. **Színvilág**: *Meglepetés*, vagy lila–ezüst, meleg sárga–bordó, fehér–kék–zöld, rózsaszín–lila.
 2. **Milyen növények kerüljenek a tervre** (lásd a táblázatot), és a **Változatosság és sűrűség** rész:
    - **Vegyes ültetés**: foltok helyett tövenként váltakoznak a fajok, és azonos növény nem kerül egymás mellé;
@@ -433,12 +433,12 @@ A **Lista** eszköz azt a tervet összesíti, **amelyik a rajzon látszik** (ez 
 
 - **Ültetés**: hány tő kerül a földbe.
 - **Rendelés**: hány darabot rendelj, **tartalékkal**. A tartalék %-a állítható; a fák nem kapnak tartalékot.
-- **Becsült költség**: alapból rejtve. Az árakat a *Menü → Nézet és rétegek → Árak megjelenítése* kapcsolja be; ekkor a lista, az összesítés, az exportok és a nyomtatás is mutatja őket. A „becsl.” jelölésű árak becslések, a „bolt” jelölésűek valós ajánlatból származnak. A beállítást a böngésző megjegyzi.
+- **Becsült költség**: alapból rejtve. Az árakat a lista tetején lévő **Árak megjelenítése** kapcsoló (vagy a *Menü → Nézet és rétegek → Árak megjelenítése*) kapcsolja be; ekkor a lista, az összesítés, az exportok és a nyomtatás is mutatja őket. A „becsl.” jelölésű árak becslések, a „bolt” jelölésűek valós ajánlatból származnak. A beállítást a böngésző megjegyzi.
 - **Szűrés**: *Összesítve* vagy területenként; állapot szerint (*kell, megrendelve, megvan, beültetve*).
 - **Állapot**: a táblázatban fajonként egyszerre állítható.
 - **Másolás szövegként**: üzenetbe, e-mailbe.
-- **Másolás táblázatként (Excel)**: beillesztve helyes oszlopokat ad.
-- **CSV, XLSX**: fájl letöltése; **Megosztás**: telefonon a megosztó menüvel.
+- **Exportálás** gomb: alatta van a **Másolás táblázatként (Excel)** (beillesztve helyes oszlopokat ad), a **CSV**, az **XLSX** (fájl letöltése) és a **Megosztás** (telefonon a megosztó menüvel).
+- **Telefonon** a táblázat soronként kártyaként jelenik meg, így nem kell oldalra görgetni.
 
 <br clear="right">
 
@@ -467,7 +467,7 @@ A felső sáv **⋯** (Menü) gombja → **Projekt: mentés, megosztás, nyomtat
 
 - **Projekt neve**
 - **Teljes mentés (JSON)**: a teljes projekt egy fájlban. Ezzel viheted át másik eszközre, és ez a biztonsági mentés is. Számítógépen (Chrome, Edge) kiválaszthatod a mappát is. Fölötte látszik, mikor mentettél utoljára, és hogy a böngésző tartósan tárolja-e a tervet. **Betöltés JSON-ból**: visszatölti (a mostani terv helyére kerül); a program előbb ellenőrzi a fájlt, és a hibás vagy túl nagy mentést nem tölti be.
-- **Mentés-emlékeztető**: ha már van mit elveszíteni, és egy hete (vagy még soha) nem mentettél, a felső sáv alatt egy sáv szól. **Mentés fájlba** vagy **Később** (3 napig csendben marad).
+- **Mentés-emlékeztető**: ha már van mit elveszíteni, és egy hete (vagy még soha) nem mentettél, a felső sáv alatt és a kezdőoldalon egy sáv szól. **Mentés fájlba** vagy **Később** (3 napig csendben marad). A *Projekt* ablakban a **Mentés és visszatöltés** rész van legfelül; ha a terv veszélyben van, a mentés állapota ⚠ jellel, kiemelve látszik.
 - **Helyszín és éghajlat**: a kert melyik város közelében van (vagy saját fagydátumok). A menetrend fagyfigyelmeztetései és a látványterv-leírás ezt használják.
 - **Névjegy**: verzió, készítő, **Jogi információk és adatvédelem** (felhasználási feltételek, adatvédelmi tájékoztató, adatforrások) és a **nyílt forrású licencek**.
 - **Csak olvasható link**: a terv a link végében, kódolva utazik, szerver nélkül. Aki megnyitja, látja a rajzot és a listát, de nem tudja módosítani. A **Jegyzetek nélkül** jelölővel a jegyzetek kimaradnak; háttérkép, látványkép és saját növényfotó sosem kerül bele.
@@ -570,7 +570,7 @@ A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (külö
 
 **Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a nyelvváltó (**English / Magyar**), a **Gyors műveletek** és a **Visszajelzés**.
 
-**Csomagok** (*Projekt* ablak → **Csomag**): egy alkalmazás, három szint. Fizetés még nincs, a csomag szabadon választható, és csomagváltáskor egy terv sem vész el.
+**Csomagok** (*Projekt* ablak → **Csomag**, koppintásra nyílik le): egy alkalmazás, három szint. Fizetés még nincs, a csomag szabadon választható, és csomagváltáskor egy terv sem vész el.
 
 - **Alap**: kb. 40 gyakori, könnyen tartható faj, 1 projekt, 2 terület, tő és folt. Alapból egyszerű módban indul.
 - **Haladó** (alapértelmezett): a teljes alkalmazás a teljes növénylistával – változatok, látványterv, exportok, menetrend.

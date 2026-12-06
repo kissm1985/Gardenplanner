@@ -5,7 +5,7 @@ import { SEED_PLANTS } from '../../src/data/plants.seed';
 import { contrast, textOn } from '../../src/model/plants';
 import { useProject } from '../../src/store/projectStore';
 import { useUi } from '../../src/store/uiStore';
-import { deleteWithUndo } from '../../src/ui/deleteWithUndo';
+import { deleteWithUndo, redoWithNote, undoWithNote } from '../../src/ui/deleteWithUndo';
 
 describe('plant code colour', () => {
   it('reaches WCAG 4.5:1 on every built-in plant colour and on mid tones', () => {
@@ -34,9 +34,20 @@ describe('delete with undo', () => {
     const ids = st().project!.areas[0].variants[0].items.map((i) => i.id);
     deleteWithUndo(ids);
     expect(st().project!.areas[0].variants[0].items).toHaveLength(0);
-    expect(useUi.getState().undoNote).toBe('2 elem törölve');
-    st().undo();
+    expect(useUi.getState().undoNote).toEqual({ text: '2 elem törölve', action: 'undo' });
+    undoWithNote();
     expect(st().project!.areas[0].variants[0].items).toHaveLength(2);
+    expect(useUi.getState().undoNote).toEqual({ text: 'Visszavonva', action: 'redo' });
+    redoWithNote();
+    expect(st().project!.areas[0].variants[0].items).toHaveLength(0);
+    expect(useUi.getState().undoNote).toEqual({ text: 'Újra elvégezve', action: 'undo' });
+  });
+
+  it('undo and redo with nothing to do leave no note', () => {
+    useProject.setState({ past: [], future: [] });
+    undoWithNote();
+    redoWithNote();
+    expect(useUi.getState().undoNote).toBeNull();
   });
 
   it('does nothing for an empty selection', () => {

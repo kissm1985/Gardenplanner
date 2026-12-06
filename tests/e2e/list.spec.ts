@@ -26,6 +26,7 @@ test('plant list: counts, reserve, copy as table, CSV and XLSX download', async 
   await page.getByLabel('Rendelési tartalék százalékban').fill('20');
   await expect(page.locator('.lv-sum')).toContainText('14 db');
 
+  await page.locator('.lv-export summary').click();
   await page.getByRole('button', { name: 'Másolás táblázatként (Excel)' }).click();
   await expect(page.locator('.lv-tools .toast')).toContainText('kimásolva');
   const clip = await page.evaluate(() => navigator.clipboard.readText());

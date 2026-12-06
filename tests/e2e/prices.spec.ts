@@ -17,6 +17,8 @@ async function plantRowAndOpenList(page: Page) {
 }
 
 async function csvText(page: Page) {
+  const exp = page.locator('.lv-export');
+  if ((await exp.getAttribute('open')) === null) await exp.locator('summary').click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'CSV', exact: true }).click()]);
   return readFileSync((await dl.path())!, 'utf8');
 }

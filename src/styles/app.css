@@ -2281,6 +2281,9 @@ a.btn-primary {
   font-size: 13px;
   line-height: 1.3;
 }
+.plant-tip.is-pinned {
+  overflow: auto;
+}
 .plant-tip-head {
   display: flex;
   gap: 10px;
@@ -2557,10 +2560,9 @@ polyline.shape-line {
   padding: 0;
   display: grid;
   gap: 4px;
-  max-height: 46vh;
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  padding: 4px;
+}
+.picker-more {
+  justify-self: start;
 }
 .plant-row.is-picked {
   outline: 2px solid var(--accent);
@@ -2628,7 +2630,8 @@ polyline.shape-line {
 }
 .resize-handle {
   cursor: ew-resize;
-  fill: var(--accent);
+  /* A see-through ring: the plant drawing under it stays visible; the whole disc still takes the drag. */
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .spread-row .field .btn {
   justify-self: start;
@@ -3526,4 +3529,158 @@ details > summary {
   padding-block: 10px;
   box-sizing: border-box;
   cursor: pointer;
+}
+
+/* Rulers: the area's own extent is tinted; outside it the ticks are faint and unlabelled. */
+.ruler-span {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.rulers .is-out {
+  opacity: 0.35;
+}
+
+/* List: exports grouped under one button. */
+.lv-export {
+  position: relative;
+}
+.lv-export > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0;
+}
+.lv-export > summary::-webkit-details-marker {
+  display: none;
+}
+.lv-export > summary::after {
+  content: ' ▾';
+  white-space: pre;
+}
+.lv-export[open] > summary::after {
+  content: ' ▴';
+}
+.lv-export-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+/* The fallback text box stays in the page (the last copy fallback uses it) but only shows after a failed copy. */
+.lv-fallback.is-quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Phones: one card per plant instead of a wide table. */
+@media (max-width: 640px) {
+  .tw {
+    overflow: visible;
+    border: 0;
+  }
+  table.bom {
+    min-width: 0;
+  }
+  table.bom thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.bom,
+  table.bom tbody,
+  table.bom tr,
+  table.bom td {
+    display: block;
+  }
+  table.bom tr {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  .bom td,
+  .bom th {
+    border-bottom: 0;
+    padding: 3px 0;
+  }
+  .bom td:first-child {
+    position: static;
+    background: transparent;
+  }
+  .bom td.bom-plant,
+  .bom tr.tot td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+  }
+  .bom td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: normal;
+  }
+  .bom td[data-label]::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+  }
+  .bom td[data-label='Státusz'],
+  .bom td[data-label='Status'] {
+    grid-column: 1 / -1;
+  }
+  .bom td:empty {
+    display: none;
+  }
+  .bom tr.tot td {
+    border-top: 0;
+  }
+  .bom tr.tot {
+    border-top: 2px solid var(--fg);
+  }
+}
+
+/* Project sheet: the tier is collapsed; the backup state stands out while the plan is at risk. */
+.tier-summary {
+  line-height: 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mute);
+}
+.tier-summary b {
+  color: var(--fg);
+}
+.tier-panel {
+  gap: 0;
+  padding-block: 4px;
+}
+.tier-panel[open] > .tier-summary {
+  margin-bottom: 8px;
+}
+.backup-status.is-risk {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.welcome .backup-reminder {
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  padding: 8px 12px;
 }

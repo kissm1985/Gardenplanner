@@ -13,6 +13,7 @@ import type { ProjectMeta } from '../store/persist';
 import { AUTHOR, copyrightLine } from './About';
 
 import { Logo } from './Logo';
+import { BackupReminder } from './app/bars';
 import { toggleTheme, useTheme } from './theme';
 
 // The example plans (data and thumbnails) load right after the start page.
@@ -111,6 +112,8 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
         <ProjectPage onOpenArea={open} />
       ) : (
         <>
+          {/* The same gentle backup reminder as in the planner (only when the plan has no recent backup). */}
+          {returning && <BackupReminder />}
           {returning && currentArea && (
             // Not a project card: a shortcut back to the last area, above the blocks and styled apart (0.9.1).
             <button type="button" className="home-continue" onClick={() => open(currentArea.id)}>

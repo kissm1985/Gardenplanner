@@ -65,6 +65,7 @@ const Loading = () => <p className="mono muted lazy-loading">{t('Betöltés…',
 /** Mounted only while open, so its code is fetched on first use. */
 const Lazy = ({ when, children }: { when: boolean; children: ReactNode }) => (when ? <Suspense fallback={<Loading />}>{children}</Suspense> : null);
 
+import { redoWithNote, undoWithNote } from './ui/deleteWithUndo';
 import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ThemeChoice, TopMenu } from './ui/app/bars';
 import { GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
@@ -201,8 +202,8 @@ export function App({ loading }: { loading: boolean }) {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest('input,textarea,select,dialog')) return;
       const k = e.key.toLowerCase();
-      if (k === 'z' && !e.shiftKey) useProject.getState().undo();
-      else if (k === 'y' || (k === 'z' && e.shiftKey)) useProject.getState().redo();
+      if (k === 'z' && !e.shiftKey) undoWithNote();
+      else if (k === 'y' || (k === 'z' && e.shiftKey)) redoWithNote();
       else if (k === 'k') setSheet('quick');
       else return;
       e.preventDefault();
@@ -411,7 +412,7 @@ export function App({ loading }: { loading: boolean }) {
           )}
         </button>
         <div className="top-actions">
-          <button type="button" className="icon-btn" onClick={() => useProject.getState().undo()} disabled={!canUndo} aria-label={t('Visszavonás', 'Undo')}>
+          <button type="button" className="icon-btn" onClick={undoWithNote} disabled={!canUndo} aria-label={t('Visszavonás', 'Undo')}>
             ↶
           </button>
           <button type="button" className="icon-btn help-btn" onClick={() => openHelp(HELP_SECTION[tool])} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
@@ -531,7 +532,7 @@ export function App({ loading }: { loading: boolean }) {
                 </div>
               )}
               {tool === 'select' && <SelectionBar onProps={() => setSheet('props')} onReplace={openReplace} />}
-              {tool === 'select' && <UndoNote />}
+              <UndoNote />
               {(tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
                 <FixtureBar
                   id={selectedFixture}

@@ -3,7 +3,7 @@
   "private": true,
   "author": "Kiss-Mihály István",
   "license": "UNLICENSED",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "type": "module",
   "scripts": {
     "dev": "node scripts/licenses.mjs && vite",
