@@ -7,3 +7,6 @@ package-lock.json
 docs
 public/third-party-licenses.txt
 *.md
+src/assets/pictograms/katalogus.html
+src/assets/pictograms/manifest.json
+src/assets/pictograms/sprite.svg
