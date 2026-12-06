@@ -2,6 +2,21 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.5 – 2026-12-06
+
+Usability fixes, third round:
+
+- **Easier to read**: the bottom toolbar labels are at least 11 px on a phone and none is cut off; explanations of a sentence or more use the body font instead of monospace.
+- **View sheet**: the common switches first (plants, dimensions, grid, warnings, snap, photos, plant size), the rarer layers in a folded “Advanced” part.
+- **List**: a short note by the spare % (“+10% to replace plants that fail; trees excluded”).
+- **Season**: a “4 seasons side by side” button; in winter the line under the plan names the faded plants (no leaves, cut back).
+- **Start page**: **Continue** is a filled, primary button.
+- **Palette**: the row’s right edge fades while more plants follow; cards show a shorter size (↕ height, ↔ spacing, in metres for trees).
+- **Quick actions**: the search comes first, and each step of a first plan is a tappable row.
+- **Keyboard shortcuts**: a new list in the menu (the **?** key opens it on a computer); the zoom and undo buttons name their key in the tooltip.
+- **Screen readers**: one page heading in the planner and on the project page (project and area), with headings in order below it.
+- **What’s new**: after an update a short bar names the new version once, and **What’s new?** shows the changes (works from the next update on).
+
 ## 0.9.4 – 2026-12-06
 
 Usability fixes, second round:

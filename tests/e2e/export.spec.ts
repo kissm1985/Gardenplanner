@@ -165,6 +165,7 @@ test('Látványterv: camera on the plan, style and mood, send in one step, finis
   // Back on the plan the camera is hidden; the View layer can show it.
   await expect(page.locator('.camera')).toHaveCount(0);
   await menuItem(page, 'Nézet és rétegek');
+  await page.locator('dialog[open] .view-advanced summary').click(); // the camera layer is under Advanced
   await page
     .locator('dialog[open]')
     .getByLabel(/Látványterv nézőpontja/)

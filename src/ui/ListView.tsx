@@ -88,7 +88,7 @@ export function ListView() {
   return (
     <div className="listview">
       <header className="lv-head">
-        <div className="eyebrow">{eyebrow}</div>
+        <h2 className="eyebrow">{eyebrow}</h2>
         <FeatureButton feature="schedule" onClick={() => useUi.getState().setPage('schedule')}>
           {t('Ültetési menetrend és gondozás →', 'Planting schedule and care →')}
         </FeatureButton>
@@ -138,6 +138,9 @@ export function ListView() {
             />
             %
           </label>
+          <small className="reserve-hint">
+            {t(`+${project.settings.reservePct}% pótlásra, ha egy tő nem ered meg; a fák nélkül`, `+${project.settings.reservePct}% to replace plants that fail; trees excluded`)}
+          </small>
         </div>
         {prices && (
           <div>

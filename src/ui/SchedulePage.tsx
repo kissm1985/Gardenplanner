@@ -21,7 +21,7 @@ export function SchedulePage() {
   return (
     <div className="schedule">
       <header className="cmp-head">
-        <div className="eyebrow">{t('Menetrend és gondozás · a rajzon lévő tervekből', 'Schedule and care · from the plans on screen')}</div>
+        <h2 className="eyebrow">{t('Menetrend és gondozás · a rajzon lévő tervekből', 'Schedule and care · from the plans on screen')}</h2>
         <div className="seg" role="tablist" aria-label={t('Nézet', 'View')}>
           {(
             [

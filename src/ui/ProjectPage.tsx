@@ -47,14 +47,14 @@ export function ProjectPage({ onOpenArea }: { onOpenArea: (areaId: string) => vo
             </button>
           </form>
         ) : (
-          <h2 className="project-title">
+          <h1 className="project-title">
             {localName(project.name)}{' '}
             <button type="button" className="btn btn-small" onClick={() => setEditing(true)}>
               {t('Átnevezés', 'Rename')}
             </button>
-          </h2>
+          </h1>
         )}
-        <h3 className="sub-h">{t(`Területek (${project.areas.length})`, `Areas (${project.areas.length})`)}</h3>
+        <h2 className="sub-h">{t(`Területek (${project.areas.length})`, `Areas (${project.areas.length})`)}</h2>
         {project.areas.length ? (
           <Suspense fallback={<p className="mono muted">{t('Területek betöltése…', 'Loading areas…')}</p>}>
             <AreaCards project={project} onOpen={onOpenArea} />
@@ -79,12 +79,12 @@ export function ProjectPage({ onOpenArea }: { onOpenArea: (areaId: string) => vo
       </section>
 
       <section className="home-block">
-        <h3 className="sub-h">{t('Új terület sablonból', 'New area from a template')}</h3>
+        <h2 className="sub-h">{t('Új terület sablonból', 'New area from a template')}</h2>
         <TemplateCards target="project" onDone={onOpenArea} />
       </section>
 
       <section className="home-block">
-        <h3 className="sub-h">{t('Új terület példatervből', 'New area from an example plan')}</h3>
+        <h2 className="sub-h">{t('Új terület példatervből', 'New area from an example plan')}</h2>
         {showExamples ? (
           <Suspense fallback={<p className="mono muted">{t('Példatervek betöltése…', 'Loading examples…')}</p>}>
             <ExamplePlans

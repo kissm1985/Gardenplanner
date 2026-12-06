@@ -8,7 +8,7 @@ import { canvasBridge, useUi } from '../store/uiStore';
 import { PlantCard } from './PlantTooltip';
 import { byPlantName, plantName } from '../model/plants';
 import { PlantIcon } from './PlantIcon';
-import { labels, t } from '../i18n';
+import { labels, locale, t } from '../i18n';
 
 const DRAG_START_PX = 12;
 
@@ -23,6 +23,18 @@ const TOOL_HINT: Record<string, string> = labels({
  * Docked palette above the toolbar (plant tool). Tap a plant to arm it, then tap the plan;
  * or drag the plant upwards onto the plan.
  */
+/** Height and spacing on a 92 px card: cm while both are small, otherwise both in metres (trees). */
+export function paletteSize(heightCm: number, spacingCm: number): string {
+  if (heightCm < 100 && spacingCm < 100) return `↕${heightCm} ↔${spacingCm} cm`;
+  const m = (cm: number) => (cm / 100).toLocaleString(locale(), { maximumFractionDigits: 1 });
+  return `↕${m(heightCm)} ↔${m(spacingCm)} m`;
+}
+
+/** No fade when the strip does not scroll, or is scrolled to its end. */
+function markStripEnd(el: HTMLElement) {
+  el.classList.toggle('is-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+}
+
 export function PlantPalette({ onOpenDb, onOpenFilters }: { onOpenDb: () => void; onOpenFilters: () => void }) {
   const fullDb = useProject((s) => s.project!.plantDb);
   const allPlants = useFeature('allPlants');
@@ -139,7 +151,16 @@ export function PlantPalette({ onOpenDb, onOpenFilters }: { onOpenDb: () => void
               </button>
             )}
           </div>
-          <div className="palette-strip" role="listbox" aria-label={t('Növények', 'Plants')}>
+          <div
+            className="palette-strip"
+            role="listbox"
+            aria-label={t('Növények', 'Plants')}
+            // The right edge fades while more cards follow; at the end it is solid again.
+            ref={(el) => {
+              if (el) markStripEnd(el);
+            }}
+            onScroll={(e) => markStripEnd(e.currentTarget)}
+          >
             {list.length === 0 && (
               <p className="empty">
                 {nFilters
@@ -170,8 +191,8 @@ export function PlantPalette({ onOpenDb, onOpenFilters }: { onOpenDb: () => void
               >
                 <PlantIcon p={p} size={40} />
                 <span className="palette-name">{plantName(p)}</span>
-                <span className="palette-meta mono">
-                  {p.maxHeightCm} cm · {p.spacingCm} cm
+                <span className="palette-meta mono" title={t(`Magasság ${p.maxHeightCm} cm, tőtáv ${p.spacingCm} cm`, `Height ${p.maxHeightCm} cm, spacing ${p.spacingCm} cm`)}>
+                  {paletteSize(p.maxHeightCm, p.spacingCm)}
                 </span>
               </button>
             ))}

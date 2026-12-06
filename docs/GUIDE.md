@@ -70,7 +70,7 @@ The first time, a short three-step introduction shows the most important buttons
 - **House**: back to the start page (projects, example plans, templates).
 - **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too. After an undo, “*Undone* · **Redo**” shows for a few seconds, so one tap brings the step back.
-- **◫ View**: **plan style** (standard or concept plan, see below), layers, plant size (mature or at planting), photos, snap, **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
+- **◫ View**: the **Common** switches first (plants, dimensions, grid, warnings, snap, photos, plant size), then, folded, **Advanced: more layers** (background, spacing circles, fixed elements, juglone zone, camera), then the **plan style** (standard or concept plan, see below), **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
 - **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use.
 - **⋯ Project**: save, load, share, images, visualisation, print.
 - **Round badge**: **⚠ and the number of warnings** (red when there is an error); a green **✓** when all is fine. Tap it for the list.
@@ -80,7 +80,9 @@ The first time, a short three-step introduction shows the most important buttons
 - **Standard**: every plant is a coloured disc with its species code (e.g. purple coneflower = pink disc marked “EC”). The list and the legend use these.
 - **Concept plan** (the default for new projects, in every tier): each plant shows the species’ top-view drawing, sized by its mature spread; drifts keep their “code × count” label. Image exports follow it. The season view shows the monthly colours in both styles.
 
-**Quick actions (⚡)**: on the right of the plan, above the zoom buttons. A searchable list of every feature (e.g. “replace”, “image”, “backup”), and the **steps of a first plan** checklist: area, fixed elements, plants, fixing errors, a variant, the list, a backup. Done steps tick themselves. On a computer **Ctrl+K** opens it too.
+**Quick actions (⚡)**: on the right of the plan, above the zoom buttons. A searchable list of every feature (e.g. “replace”, “image”, “backup”), and the **steps of a first plan** checklist: area, fixed elements, plants, fixing errors, a variant, the list, a backup. The search comes first; tap anywhere on a step’s row to start it. Done steps tick themselves. On a computer **Ctrl+K** opens it too.
+
+**Keyboard shortcuts**: *Menu → Keyboard shortcuts*, or the **?** key on a computer. Hovering over the zoom and undo buttons also shows their key.
 
 **The plan**
 
@@ -202,7 +204,7 @@ With the **Plant**, **Drift** and **Row** tools the **plant palette** appears at
 
 Every plant has a two-letter **code** and its own colour (e.g. LA = lavender). That is how you recognise it on the plan and in the lists.
 
-**Single plant** (*Plant* tool): tap a plant in the palette, then the plan. You can also drag it up from the palette onto the plan.
+**Single plant** (*Plant* tool): tap a plant in the palette, then the plan. You can also drag it up from the palette onto the plan. A card shows the height (↕) and spacing (↔), in metres for trees; when the row’s right edge fades, more plants follow to the side.
 
 **Drift** (*Drift* tool): pick a plant, then draw around the area with your finger. The app fills the drift at the right spacing and shows the count. At the top choose a **staggered** (more natural) or **grid** layout.
 
@@ -414,8 +416,8 @@ Plants are placed keeping their spacing; they avoid the lawn, paving, taps and m
 
 With the **Season** tool the plan shows the plants’ real colours:
 
-- **Spring, Summer, Autumn, Winter** buttons or the month slider: see what flowers, what the foliage looks like, what stays in winter;
-- **4 side by side**: all four seasons at once, to compare.
+- **Spring, Summer, Autumn, Winter** buttons or the month slider: see what flowers, what the foliage looks like, what stays in winter. In winter the faded, smaller marks are plants with no leaves or cut back; the line under the plan names them;
+- **4 seasons side by side**: all four seasons at once, to compare.
 
 An image (PNG/SVG) made from the season view uses that month’s colours.
 
@@ -428,7 +430,7 @@ An image (PNG/SVG) made from the season view uses that month’s colours.
 The **List** tool totals **the plan on screen** (which is also the chosen variant; the header shows its name). *Combined* adds up the plan on screen of every area.
 
 - **Planting**: how many plants go in the ground.
-- **Order**: how many to order, with a **spare**. The spare % can be set; trees get none.
+- **Order**: how many to order, with a **spare**. The spare % can be set (that much more to replace plants that fail); trees get none.
 - **Estimated cost**: hidden by default. Switch prices on with **Show prices** at the top of the list (or in *Menu → View and layers → Show prices*); then the list, the totals, the exports and the print show them. Prices marked “est.” are estimates, “shop” ones come from real offers. The browser remembers the setting.
 - **Filter**: *Combined* or per area; by status (*needed, ordered, have it, planted*).
 - **Status**: can be set for a whole species at once in the table.
@@ -566,9 +568,9 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 ## 19. Projects, tiers, simple mode
 
-**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** bar opens the area you edited last. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
+**Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** button (filled, as it is the main step) opens the area you edited last. After an update a short bar names the new version once; **What’s new?** shows the changes, **OK** hides it. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
-**Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions** and **Feedback**.
+**Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions**, **Keyboard shortcuts** and **Feedback**.
 
 **Tiers** (*Project* window → **Tier**, tap to open): one app, three levels. There are no payments yet: choose freely; no plan is lost when you switch.
 

@@ -44,4 +44,12 @@ describe('season view', () => {
     expect(s.winter.map((p) => p.code)).toContain('FE');
     expect(seasonSummary(SEED_PLANTS, 7).blooming.map((p) => p.code)).toContain('LA');
   });
+
+  it('winter summary names the species shown faded (no winter interest), and only in winter', () => {
+    const s = seasonSummary(SEED_PLANTS, 1);
+    expect(s.dormant.length).toBeGreaterThan(0);
+    expect(s.dormant.every((p) => !p.winterInterest)).toBe(true);
+    expect(s.dormant.length + s.winter.length).toBe(SEED_PLANTS.length);
+    expect(seasonSummary(SEED_PLANTS, 7).dormant).toEqual([]);
+  });
 });

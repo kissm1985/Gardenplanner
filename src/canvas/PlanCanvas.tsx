@@ -796,13 +796,13 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
         </p>
       )}
       <div className="zoom-ctl" aria-label={t('Nagyítás', 'Zoom')}>
-        <button type="button" onClick={() => zoomBtn(1.25)} aria-label={t('Nagyítás', 'Zoom in')}>
+        <button type="button" onClick={() => zoomBtn(1.25)} aria-label={t('Nagyítás', 'Zoom in')} title={t('Nagyítás (+)', 'Zoom in (+)')}>
           +
         </button>
-        <button type="button" onClick={() => zoomBtn(0.8)} aria-label={t('Kicsinyítés', 'Zoom out')}>
+        <button type="button" onClick={() => zoomBtn(0.8)} aria-label={t('Kicsinyítés', 'Zoom out')} title={t('Kicsinyítés (−)', 'Zoom out (−)')}>
           −
         </button>
-        <button type="button" onClick={() => fit()} aria-label={t('Illesztés a képernyőhöz', 'Fit to screen')}>
+        <button type="button" onClick={() => fit()} aria-label={t('Illesztés a képernyőhöz', 'Fit to screen')} title={t('Illesztés a képernyőhöz (0)', 'Fit to screen (0)')}>
           ⤢
         </button>
       </div>

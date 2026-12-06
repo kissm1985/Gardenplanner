@@ -6,6 +6,7 @@ import { requireFeature } from '../Locked';
 import { hasFeature } from '../../model/tier';
 import { useUi } from '../../store/uiStore';
 import { getLang, setLang, t, type Lang } from '../../i18n';
+import { shortcuts } from './shortcuts';
 import { backupNow, needsReminder, snoozeReminder, useBackupState } from '../backup';
 import { setTheme, toggleTheme, useTheme, type Theme } from '../theme';
 
@@ -150,9 +151,11 @@ export function TopMenu({
   onProject,
   onQuick,
   onFeedback,
+  onKeys,
 }: {
   canRedo: boolean;
   onView: () => void;
+  onKeys: () => void;
   onProject: () => void;
   onQuick: () => void;
   onFeedback: () => void;
@@ -200,11 +203,40 @@ export function TopMenu({
           <button type="button" role="menuitem" onClick={run(onQuick)} aria-label={t('Gyors műveletek', 'Quick actions')}>
             ⚡ {t('Gyors műveletek', 'Quick actions')}
           </button>
+          <button type="button" role="menuitem" onClick={run(onKeys)} aria-label={t('Billentyűparancsok', 'Keyboard shortcuts')}>
+            ⌨ {t('Billentyűparancsok', 'Keyboard shortcuts')}
+          </button>
           <button type="button" role="menuitem" onClick={run(onFeedback)} aria-label={t('Visszajelzés', 'Feedback')}>
             ✉ {t('Visszajelzés', 'Feedback')}
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The keyboard shortcuts, grouped (Menu → Keyboard shortcuts, or the ? key). */
+export function ShortcutList() {
+  return (
+    <div className="form shortcut-list">
+      {shortcuts().map((g) => (
+        <section key={g.group}>
+          <h3 className="sub-h">{g.group}</h3>
+          <dl>
+            {g.items.map((s) => (
+              <div key={s.keys}>
+                <dt>
+                  <kbd>{s.keys}</kbd>
+                </dt>
+                <dd>{s.what}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <p className="mono muted">
+        {t('Telefonon: két ujjal nagyítás és mozgatás, hosszú nyomás a növény adataihoz.', 'On a phone: two fingers zoom and pan, a long press shows a plant’s details.')}
+      </p>
     </div>
   );
 }

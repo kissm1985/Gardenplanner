@@ -2,6 +2,21 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.5 – 2026-12-06
+
+Használhatósági javítások, harmadik kör:
+
+- **Olvashatóbb szövegek**: az alsó eszköztár felirata telefonon is legalább 11 px, és egyik sem lóg ki; a több mondatos magyarázatok a monospace helyett normál betűvel jelennek meg.
+- **Nézet lap**: felül a gyakori kapcsolók (növények, méretvonalak, rács, figyelmeztetések, mágnes, fotók, növényméret), a ritkább rétegek egy összecsukott „Haladó” részben.
+- **Lista**: a tartalék % mellett rövid magyarázat („+10% pótlásra…; a fák nélkül”).
+- **Évszak**: „4 évszak egymás mellett” gomb; télen a rajz alatti sor megnevezi a halvány (lombtalan, visszavágott) növényeket.
+- **Kezdőoldal**: a **Folytatás** kitöltött, elsődleges gomb.
+- **Paletta**: a sor jobb széle halványul, ha oldalra további növények jönnek; a kártyán rövidebb méret (↕ magasság, ↔ tőtáv, fáknál méterben).
+- **Gyors műveletek**: a kereső van legfelül, és az első terv lépéseinél az egész sor koppintható.
+- **Billentyűparancsok**: új lista a menüben (számítógépen a **?** billentyű is megnyitja); a nagyító- és visszavonás-gombok tippje kiírja a billentyűt.
+- **Képernyőolvasó**: a tervezőben és a projektoldalon egy főcím (projekt és terület), alatta helyes címsorrend.
+- **Újdonságok**: frissítés után egyszer egy rövid sáv jelzi az új verziót, a **Mi változott?** megmutatja az újdonságokat (ez a következő frissítéstől működik).
+
 ## 0.9.4 – 2026-12-06
 
 Használhatósági javítások, második kör:

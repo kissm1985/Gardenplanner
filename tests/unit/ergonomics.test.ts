@@ -55,3 +55,13 @@ describe('delete with undo', () => {
     expect(useUi.getState().undoNote).toBeNull();
   });
 });
+
+describe('palette card sizes (0.9.5)', () => {
+  it('cm for small plants, metres for trees, always short', async () => {
+    const { paletteSize } = await import('../../src/ui/PlantPalette');
+    expect(paletteSize(60, 40)).toBe('↕60 ↔40 cm');
+    expect(paletteSize(1500, 800)).toMatch(/^↕15 ↔8 m$/);
+    expect(paletteSize(120, 50)).toMatch(/^↕1[,.]2 ↔0[,.]5 m$/);
+    expect(paletteSize(2000, 1200).length).toBeLessThanOrEqual(12);
+  });
+});

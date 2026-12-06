@@ -66,13 +66,16 @@ const Loading = () => <p className="mono muted lazy-loading">{t('Betöltés…',
 const Lazy = ({ when, children }: { when: boolean; children: ReactNode }) => (when ? <Suspense fallback={<Loading />}>{children}</Suspense> : null);
 
 import { redoWithNote, undoWithNote } from './ui/deleteWithUndo';
-import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ThemeChoice, TopMenu } from './ui/app/bars';
-import { GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
+import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ShortcutList, ThemeChoice, TopMenu } from './ui/app/bars';
+import { MOD } from './ui/app/shortcuts';
+import { WhatsNew } from './ui/WhatsNew';
+import { COMMON_LAYERS, GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
 
 type SheetId =
   | null
   | 'quick'
+  | 'keys'
   | 'feedback'
   | 'legal'
   | 'visual'
@@ -197,10 +200,17 @@ export function App({ loading }: { loading: boolean }) {
   }, [area, items, project, fullRules]);
   const errors = warnings.filter((w) => w.severity === 'error').length;
 
-  // Desktop keyboard shortcuts for undo/redo.
+  // Desktop keyboard shortcuts: undo/redo, quick actions, the shortcut list (all listed in ui/app/shortcuts.ts).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).closest('input,textarea,select,dialog')) return;
+      if ((e.target as HTMLElement).closest('input,textarea,select,dialog')) return;
+      // "?" lists the shortcuts.
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setSheet('keys');
+        return;
+      }
+      if (!(e.ctrlKey || e.metaKey)) return;
       const k = e.key.toLowerCase();
       if (k === 'z' && !e.shiftKey) undoWithNote();
       else if (k === 'y' || (k === 'z' && e.shiftKey)) redoWithNote();
@@ -363,6 +373,13 @@ export function App({ loading }: { loading: boolean }) {
     },
     { id: 'help', label: t('Súgó', 'Help'), hint: t('Felhasználói útmutató', 'User guide'), words: 'útmutató', run: () => openHelp() },
     {
+      id: 'keys',
+      label: t('Billentyűparancsok', 'Keyboard shortcuts'),
+      hint: t('Gyorsbillentyűk számítógépen (a ? billentyű is megnyitja)', 'Keys on a computer (the ? key opens it too)'),
+      words: 'billentyű gyorsbillentyű ctrl keyboard',
+      run: () => setSheet('keys'),
+    },
+    {
       id: 'legal',
       label: t('Jogi információk és adatvédelem', 'Legal information and privacy'),
       hint: t('Feltételek, adatvédelem, adatforrások, licencek', 'Terms, privacy, data sources, licences'),
@@ -389,6 +406,11 @@ export function App({ loading }: { loading: boolean }) {
 
   return (
     <div className="app">
+      {/* One page heading for screen readers: the project and the area being planned; sheets use h2. */}
+      <h1 className="sr-only">
+        {localName(project.name)}
+        {area ? ` – ${localName(area.name)}` : ''}
+      </h1>
       <header className="topbar">
         <button
           type="button"
@@ -412,7 +434,14 @@ export function App({ loading }: { loading: boolean }) {
           )}
         </button>
         <div className="top-actions">
-          <button type="button" className="icon-btn" onClick={undoWithNote} disabled={!canUndo} aria-label={t('Visszavonás', 'Undo')}>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={undoWithNote}
+            disabled={!canUndo}
+            aria-label={t('Visszavonás', 'Undo')}
+            title={t(`Visszavonás (${MOD}+Z)`, `Undo (${MOD}+Z)`)}
+          >
             ↶
           </button>
           <button type="button" className="icon-btn help-btn" onClick={() => openHelp(HELP_SECTION[tool])} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
@@ -421,6 +450,7 @@ export function App({ loading }: { loading: boolean }) {
           <TopMenu
             canRedo={canRedo}
             onView={() => setSheet('view')}
+            onKeys={() => setSheet('keys')}
             onProject={() => setSheet('project')}
             onQuick={() => setSheet('quick')}
             onFeedback={() => setSheet('feedback')}
@@ -438,6 +468,7 @@ export function App({ loading }: { loading: boolean }) {
       </header>
 
       <BackupReminder />
+      <WhatsNew />
       <main className={`stage${page || tool === 'list' || fourUp || (compare && area) ? ' stage-scroll' : ''}`}>
         <Suspense fallback={<Loading />}>
           {page === 'schedule' ? (
@@ -726,16 +757,25 @@ export function App({ loading }: { loading: boolean }) {
       <Sheet open={sheet === 'view'} onHelp={() => openHelp('screen')} title={t('Nézet', 'View')} onClose={() => setSheet(null)}>
         <div className="form">
           <fieldset className="field-group">
-            <legend>{t('Rétegek', 'Layers')}</legend>
-            {(Object.keys(LAYER_LABELS) as (keyof Layers)[]).map((k) => (
+            <legend>{t('Gyakori', 'Common')}</legend>
+            {COMMON_LAYERS.map((k) => (
               <label key={k} className="check">
                 <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
                 <span>{LAYER_LABELS[k]}</span>
               </label>
             ))}
-          </fieldset>
-          <fieldset className="field-group">
-            <legend>{t('Növények mérete', 'Plant size')}</legend>
+            <label className="check">
+              <input type="checkbox" checked={snapOn} onChange={(e) => ui.setSnap(e.target.checked)} />
+              <span>{t(`Mágnesezés ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}</span>
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={project.settings.wikiPhotos === true} onChange={(e) => useProject.getState().updateSettings({ wikiPhotos: e.target.checked })} />
+              <span>{t('Növényfotók a Wikipédiáról', 'Plant photos from Wikipedia')}</span>
+            </label>
+            <p className="mono muted view-note">
+              {t('A fotókhoz első alkalommal internet kell, és a Wikimedia látja az IP-címedet.', 'Photos need internet the first time, and Wikimedia sees your IP address.')}
+            </p>
+            <div className="lbl">{t('Növények mérete', 'Plant size')}</div>
             <div className="seg">
               <label className="seg-item">
                 <input type="radio" name="size" checked={project.settings.showMatureSize} onChange={() => useProject.getState().updateSettings({ showMatureSize: true })} />
@@ -747,19 +787,22 @@ export function App({ loading }: { loading: boolean }) {
               </label>
             </div>
           </fieldset>
-          <label className="check">
-            <input type="checkbox" checked={project.settings.wikiPhotos === true} onChange={(e) => useProject.getState().updateSettings({ wikiPhotos: e.target.checked })} />
-            <span>
-              {t(
-                'Növényfotók a Wikipédiáról (első alkalommal internet kell; a Wikimedia látja az IP-címedet)',
-                'Plant photos from Wikipedia (needs internet the first time; Wikimedia sees your IP address)',
-              )}
-            </span>
-          </label>
-          <label className="check">
-            <input type="checkbox" checked={snapOn} onChange={(e) => ui.setSnap(e.target.checked)} />
-            <span>{t(`Mágnesezés ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}</span>
-          </label>
+          <details className="field-group view-advanced">
+            <summary className="tier-summary">{t('Haladó: további rétegek', 'Advanced: more layers')}</summary>
+            {(Object.keys(LAYER_LABELS) as (keyof Layers)[])
+              .filter((k) => !COMMON_LAYERS.includes(k))
+              .map((k) => (
+                <label key={k} className="check">
+                  <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
+                  <span>{LAYER_LABELS[k]}</span>
+                </label>
+              ))}
+          </details>
+          <fieldset className="field-group">
+            <legend>{t('Tervező mód', 'Plan style')}</legend>
+            <PlanStyleChoice />
+            <CanopyChoice />
+          </fieldset>
           <div className="form-actions form-actions-start">
             <button type="button" className="btn" onClick={() => setSheet('plantdb')}>
               {t('Növényadatbázis', 'Plant database')}
@@ -782,11 +825,6 @@ export function App({ loading }: { loading: boolean }) {
             </button>
           </div>
           <fieldset className="field-group">
-            <legend>{t('Tervező mód', 'Plan style')}</legend>
-            <PlanStyleChoice />
-            <CanopyChoice />
-          </fieldset>
-          <fieldset className="field-group">
             <legend>{t('Megjelenés', 'Appearance')}</legend>
             <ThemeChoice />
             <ReadingChoices />
@@ -803,6 +841,9 @@ export function App({ loading }: { loading: boolean }) {
             </div>
           </fieldset>
         </div>
+      </Sheet>
+      <Sheet open={sheet === 'keys'} title={t('Billentyűparancsok', 'Keyboard shortcuts')} onClose={() => setSheet(null)}>
+        <ShortcutList />
       </Sheet>
       <Sheet open={sheet === 'feedback'} title={t('Visszajelzés', 'Feedback')} onClose={() => setSheet(null)}>
         <Lazy when={sheet === 'feedback'}>
