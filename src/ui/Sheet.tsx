@@ -3,13 +3,16 @@ import { t } from '../i18n';
 
 const SWIPE_CLOSE_PX = 80;
 
-/** Bottom sheet on phones, centred dialog on wider screens. Uses <dialog> for focus trapping and Esc. */
+/** Bottom sheet on phones, centred dialog on wider screens. Uses <dialog> for focus trapping and Esc.
+ *  `panel`: not modal; the lower half of a phone screen or a column on the right of a wide one, so the plan
+ *  stays visible and usable behind it (the help). */
 export function Sheet({
   open,
   title,
   onClose,
   children,
   wide,
+  panel,
   onHelp,
 }: {
   open: boolean;
@@ -17,6 +20,7 @@ export function Sheet({
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
+  panel?: boolean;
   /** Shows a "?" that opens the guide at this window's chapter. */
   onHelp?: () => void;
 }) {
@@ -25,13 +29,23 @@ export function Sheet({
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      if (panel) d.show();
+      else d.showModal();
+    }
     if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, panel]);
+  // A panel is not modal, so the browser does not close it on Esc; do it here.
+  useEffect(() => {
+    if (!open || !panel) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open, panel, onClose]);
   return (
     <dialog
       ref={ref}
-      className={`sheet${wide ? ' sheet-wide' : ''}`}
+      className={`sheet${wide ? ' sheet-wide' : ''}${panel ? ' sheet-panel' : ''}`}
       aria-label={title}
       onCancel={(e) => {
         e.preventDefault();

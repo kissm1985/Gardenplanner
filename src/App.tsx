@@ -69,6 +69,7 @@ import { redoWithNote, undoWithNote } from './ui/deleteWithUndo';
 import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ShortcutList, ThemeChoice, TopMenu } from './ui/app/bars';
 import { MOD } from './ui/app/shortcuts';
 import { WhatsNew } from './ui/WhatsNew';
+import { PlanSummary } from './ui/PlanSummary';
 import { COMMON_LAYERS, GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
 
@@ -411,6 +412,7 @@ export function App({ loading }: { loading: boolean }) {
         {localName(project.name)}
         {area ? ` – ${localName(area.name)}` : ''}
       </h1>
+      <PlanSummary />
       <header className="topbar">
         <button
           type="button"
@@ -512,18 +514,26 @@ export function App({ loading }: { loading: boolean }) {
               )}
               {tool === 'select' && !shapeEditing && (
                 <div className="stage-tools" role="toolbar" aria-label={t('Kijelölés módja', 'Selection mode')}>
-                  <button type="button" className="chip-btn" aria-pressed={lasso} onClick={() => ui.setLasso(!lasso)}>
-                    {t('Lasszó', 'Lasso')}
+                  {/* Selection modes say what they do (spec: audit #16); the lasso explains itself while it is on. */}
+                  <button
+                    type="button"
+                    className="chip-btn"
+                    aria-pressed={lasso}
+                    onClick={() => ui.setLasso(!lasso)}
+                    title={t('Több elem kijelölése körberajzolással', 'Select several elements by drawing around them')}
+                  >
+                    ◌ {t('Bekerítés', 'Lasso')}
                   </button>
                   <button
                     type="button"
                     className="chip-btn"
                     aria-pressed={snapOn}
                     onClick={() => ui.setSnap(!snapOn)}
-                    title={t(`Igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}
+                    title={t(`Mozgatáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while moving`)}
                   >
-                    {t('Mágnes', 'Snap')}
+                    ⌗ {t('Rácsra igazítás', 'Snap to grid')}
                   </button>
+                  {lasso && <p className="stage-hint">{t('Rajzolj kört az elemek köré.', 'Draw around the elements.')}</p>}
                 </div>
               )}
               {tool === 'plant' && (
@@ -533,9 +543,9 @@ export function App({ loading }: { loading: boolean }) {
                     className="chip-btn"
                     aria-pressed={snapOn}
                     onClick={() => ui.setSnap(!snapOn)}
-                    title={t(`Igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}
+                    title={t(`Lerakáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while placing`)}
                   >
-                    {t('Mágnes', 'Snap')}
+                    ⌗ {t('Rácsra igazítás', 'Snap to grid')}
                   </button>
                 </div>
               )}
@@ -726,7 +736,8 @@ export function App({ loading }: { loading: boolean }) {
           <VariantsPanel onDone={() => setSheet(null)} onIdeas={() => setSheet('ideas')} onReplace={() => openReplace()} onVisual={() => setSheet('visual')} />
         </Lazy>
       </Sheet>
-      <Sheet open={sheet === 'help'} title={t('Súgó', 'Help')} onClose={() => setSheet(null)} wide>
+      {/* In the planner the help is a panel: the plan stays visible while reading (audit #35). */}
+      <Sheet open={sheet === 'help'} title={t('Súgó', 'Help')} onClose={() => setSheet(null)} panel>
         <Lazy when={sheet === 'help'}>
           <HelpPanel section={helpAt} />
         </Lazy>

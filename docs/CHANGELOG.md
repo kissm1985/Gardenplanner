@@ -2,6 +2,17 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.6 – 2026-12-06
+
+Usability fixes, fourth round:
+
+- **Selection modes**: *Lasso* and *Snap to grid* explain themselves in a tooltip; with the lasso on, a line says what to do.
+- **New project**: next to the name, choose to start empty or with a template; with a template the planner opens straight away.
+- **Screen readers**: the plan comes with a text summary (number of plants and species, the count per species).
+- **Help as a panel**: in the planner the help opens in the lower half of a phone screen or on the right of a computer screen; the plan and the toolbar stay usable. **Esc** closes it.
+- **Shorter forms**: the area’s light override, limits and notes, and the idea generator’s kinds and density, are folded; the header shows how many are set.
+- **Consistent buttons**: choice buttons (seasons, filters, tabs, switches) share one rounded style; action buttons stay as they were.
+
 ## 0.9.5 – 2026-12-06
 
 Usability fixes, third round:
