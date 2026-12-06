@@ -7,6 +7,8 @@ import { useUi } from '../store/uiStore';
 import { deleteWithUndo, redoWithNote, undoWithNote } from './deleteWithUndo';
 import { PlantIcon } from './PlantIcon';
 import { labels, t } from '../i18n';
+import type { Warning } from '../engine/rules';
+import { WarningsPanel } from './WarningsPanel';
 
 export const STATUS_LABEL: Record<ItemStatus, string> = labels({
   needed: ['kell', 'needed'],
@@ -16,7 +18,7 @@ export const STATUS_LABEL: Record<ItemStatus, string> = labels({
 });
 
 /** Floating action bar for the current selection. */
-export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onReplace: (code: string) => void }) {
+export function SelectionBar({ onProps, onReplace, inline }: { onProps: () => void; onReplace: (code: string) => void; inline?: boolean }) {
   const selected = useUi((s) => s.selected);
   // Hooks before the early return (React needs the same hooks on every render).
   const groups = useProject((s) => selectItems(s).filter((i) => selected.includes(i.id) && i.kind !== 'plant').length);
@@ -30,9 +32,11 @@ export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onRe
       <span className="selbar-count mono" aria-label={t(`${selected.length} kijelölve`, `${selected.length} selected`)}>
         {t(`${selected.length} db`, `${selected.length} sel.`)}
       </span>
-      <button type="button" className="btn btn-small" onClick={onProps} aria-label={t('Tulajdonságok', 'Properties')}>
-        {t('Adatok', 'Details')}
-      </button>
+      {!inline && (
+        <button type="button" className="btn btn-small" onClick={onProps} aria-label={t('Tulajdonságok', 'Properties')}>
+          {t('Adatok', 'Details')}
+        </button>
+      )}
       <button type="button" className="btn btn-small" onClick={dup}>
         {t('Másolás', 'Copy')}
       </button>
@@ -62,6 +66,33 @@ export function SelectionBar({ onProps, onReplace }: { onProps: () => void; onRe
         {t('Törlés', 'Delete')}
       </button>
     </div>
+  );
+}
+
+/** The right-hand panel of the desktop planner with the selection tool (audit #32): the actions and the
+ *  details of the selection together, beside the plan; with nothing selected, what to do and the warnings. */
+export function SelectPanel({ plantDb, onReplace, warnings, muted }: { plantDb: Plant[]; onReplace: (code: string) => void; warnings: Warning[]; muted: Warning[] }) {
+  const count = useUi((s) => s.selected.length);
+  if (!count)
+    return (
+      <section className="side-section" aria-label={t('Kijelölés', 'Selection')}>
+        <h2 className="eyebrow">{t('Kijelölés', 'Selection')}</h2>
+        <p className="side-hint">
+          {t(
+            'Kattints egy növényre vagy foltra a terven: az adatai és a műveletei itt jelennek meg. Több elemhez használd a Bekerítést vagy a Shift+kattintást.',
+            'Click a plant or drift on the plan: its details and actions appear here. For several elements use the lasso or Shift+click.',
+          )}
+        </p>
+        <h3 className="side-sub">{warnings.length ? t(`Figyelmeztetések (${warnings.length})`, `Warnings (${warnings.length})`) : t('Nincs figyelmeztetés', 'No warnings')}</h3>
+        {(warnings.length > 0 || muted.length > 0) && <WarningsPanel active={warnings} muted={muted} onJump={() => {}} />}
+      </section>
+    );
+  return (
+    <section className="side-section" aria-label={t('Kijelölt elemek', 'Selected elements')}>
+      <h2 className="eyebrow">{t(`Kijelölés · ${count} elem`, `Selection · ${count} ${count === 1 ? 'element' : 'elements'}`)}</h2>
+      <SelectionBar inline onProps={() => {}} onReplace={onReplace} />
+      <ItemProps plantDb={plantDb} onDone={() => useUi.getState().select([])} onReplace={onReplace} />
+    </section>
   );
 }
 

@@ -111,6 +111,16 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 
 <br clear="right">
 
+**Számítógépen (1100 képpontnál szélesebb ablakban)** az elrendezés három oszlopos:
+
+- **bal oldalt** az eszköztár, függőlegesen, a nevekkel;
+- **középen** a terv;
+- **jobb oldalt** egy állandó panel, amely az eszközt követi: a **Növény**, **Folt** és **Sor** eszköznél a paletta (a növénykártyák sorokban), a **Felületek** és **Objektumok** eszköznél az elemek, az **Évszak** eszköznél az évszakgombok és a havi csúszka, a **Kijelölés** eszköznél pedig a kijelölt elem műveletei (Másolás, Bontás, Csere, Törlés) és az adatai egyben, felugró ablak nélkül. Ha nincs kijelölve semmi, a panel a figyelmeztetéseket mutatja.
+
+Az ablakok (Nézet, Projekt, Figyelmeztetések, Súgó…) ebben a jobb oldali oszlopban nyílnak meg, nem takarják a tervet, és mellettük a terv és az eszközök is használhatók; **Esc** vagy **×** zárja be őket. A **Lista** a teljes középső részt használja. Telefonon és keskenyebb ablakban (például álló tableten) minden a fent leírt módon marad.
+
+<img src="img/03b-asztali.png" width="640" alt="Asztali elrendezés: balra az eszközök, középen a terv, jobbra a kijelölt folt műveletei és adatai">
+
 ## 3. Területek
 
 <img src="img/11-teruletek.png" width="280" align="right" alt="Területek">

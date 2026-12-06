@@ -196,6 +196,18 @@ await shot('18-latvanyterv-3d', async () => {
 });
 await close();
 
+// The desktop layout (from 1100 px): tools on the left, the selection in the right-hand panel.
+await shot('03b-asztali', async () => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: L('Kijelölés', 'Select'), exact: true }).click();
+  await page.getByRole('button', { name: L('Illesztés a képernyőhöz', 'Fit to screen') }).click();
+  await page.waitForTimeout(300);
+  await page.locator('g.group').first().click();
+  await page.mouse.move(5, 5);
+});
+await page.setViewportSize({ width: 412, height: 839 });
+await page.getByRole('button', { name: L('Kijelölés', 'Select'), exact: true }).click();
+
 // Start page last, so it shows the projects and the examples; then the project page with its areas.
 await shot('01-kezdo', async () => {
   await page.locator('button.topbar-brand').click();

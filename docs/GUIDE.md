@@ -111,6 +111,16 @@ The first time, a short three-step introduction shows the most important buttons
 
 <br clear="right">
 
+**On a computer (a window wider than 1100 pixels)** the layout has three columns:
+
+- **on the left** the toolbar, upright, with the names;
+- **in the middle** the plan;
+- **on the right** a fixed panel that follows the tool: the palette for **Plant**, **Drift** and **Row** (the plant cards in rows), the elements for **Surfaces** and **Objects**, the season buttons and the month slider for **Season**, and for **Select** the selection’s actions (Copy, Split, Replace, Delete) together with its details, without a pop-up window. With nothing selected the panel shows the warnings.
+
+Windows (View, Project, Warnings, Help…) open in this right-hand column, so they do not cover the plan, and the plan and the tools stay usable beside them; **Esc** or **×** closes them. The **List** uses the whole middle. On a phone and in narrower windows (a tablet held upright, for example) everything stays as described above.
+
+<img src="img/en/03b-asztali.png" width="640" alt="Desktop layout: the tools on the left, the plan in the middle, the selected drift’s actions and details on the right">
+
 ## 3. Areas
 
 <img src="img/en/11-teruletek.png" width="280" align="right" alt="Areas">

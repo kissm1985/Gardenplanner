@@ -1,18 +1,20 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, type ReactNode } from 'react';
 import { t } from '../i18n';
+import { SheetsInPanel } from './app/wide';
 
 const SWIPE_CLOSE_PX = 80;
 
 /** Bottom sheet on phones, centred dialog on wider screens. Uses <dialog> for focus trapping and Esc.
  *  `panel`: not modal; the lower half of a phone screen or a column on the right of a wide one, so the plan
- *  stays visible and usable behind it (the help). */
+ *  stays visible and usable behind it (the help). In the desktop planner every sheet but the wide ones is a
+ *  panel, laid over the right-hand column (audit #32). */
 export function Sheet({
   open,
   title,
   onClose,
   children,
   wide,
-  panel,
+  panel: panelProp,
   onHelp,
 }: {
   open: boolean;
@@ -24,6 +26,8 @@ export function Sheet({
   /** Shows a "?" that opens the guide at this window's chapter. */
   onHelp?: () => void;
 }) {
+  const inPanel = useContext(SheetsInPanel);
+  const panel = panelProp || (inPanel && !wide);
   const ref = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ id: number; y: number } | null>(null);
   useEffect(() => {
@@ -34,6 +38,12 @@ export function Sheet({
       else d.showModal();
     }
     if (!open && d.open) d.close();
+    // The window crossed the desktop width while open: reopen in the other mode.
+    if (open && d.open && d.matches(':modal') === !!panel) {
+      d.close();
+      if (panel) d.show();
+      else d.showModal();
+    }
   }, [open, panel]);
   // A panel is not modal, so the browser does not close it on Esc; do it here.
   useEffect(() => {

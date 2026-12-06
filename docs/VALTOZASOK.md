@@ -2,6 +2,15 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.10.0 – 2026-12-06
+
+Asztali elrendezés (a használhatósági felmérés utolsó pontja):
+
+- **Három oszlop számítógépen**: 1100 képpontnál szélesebb ablakban balra kerül az eszköztár (függőlegesen, a nevekkel), középen a terv, jobbra egy állandó panel.
+- **A jobb oldali panel követi az eszközt**: Növény, Folt és Sor eszköznél a paletta (a kártyák sorokban), Felületek és Objektumok eszköznél az elemek, Évszak eszköznél az évszakgombok és a csúszka, Kijelölésnél a kijelölt elem műveletei és adatai egyben; üres kijelölésnél a figyelmeztetések.
+- **Az ablakok a panelben nyílnak**: a Nézet, a Projekt, a Figyelmeztetések, a Súgó és a többi ablak a jobb oldali oszlopban jelenik meg, nem takarja a tervet; **Esc** bezárja.
+- **Telefonon és tableten nincs változás**: 1100 képpont alatt (például álló tableten) minden a régi.
+
 ## 0.9.6 – 2026-12-06
 
 Használhatósági javítások, negyedik kör:
