@@ -23,7 +23,7 @@ export interface PlantInstance {
 export type PlantForm = 'tree' | 'conifer' | 'columnar' | 'grass' | 'spike' | 'cushion' | 'shrub' | 'mound';
 
 const CONIFERS = new Set(['Taxus', 'Thuja', 'Picea', 'Pinus', 'Juniperus', 'Chamaecyparis', 'Cedrus', 'Taxodium', 'Microbiota']);
-const GRASSES = new Set(['Miscanthus', 'Pennisetum', 'Stipa', 'Calamagrostis', 'Festuca', 'Carex', 'Molinia', 'Hakonechloa', 'Helictotrichon']);
+const GRASSES = new Set(['Miscanthus', 'Pennisetum', 'Stipa', 'Calamagrostis', 'Festuca', 'Carex', 'Molinia', 'Hakonechloa', 'Helictotrichon', 'Cortaderia', 'Fargesia']);
 /** Perennials that flower in upright spikes or tall stems. */
 const SPIKES = new Set([
   'Salvia',
@@ -44,6 +44,11 @@ const SPIKES = new Set([
   'Phlox',
   'Coreopsis',
   'Narcissus',
+  'Tulipa',
+  'Lilium',
+  'Hyacinthus',
+  'Gladiolus',
+  'Yucca',
 ]);
 
 /** The model's form: a data-driven choice (no species is hard-coded by code, only genera by habit). */

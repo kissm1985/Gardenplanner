@@ -284,7 +284,7 @@ export const ORIENTATION_LABEL: Record<Orientation, string> = labels({
   NW: ['északnyugat', 'north-west'],
 });
 
-export const DEFAULT_SETTINGS: Settings = { reservePct: 10, walnutRadiusCm: 1500, showMatureSize: true, seedVersion: 6 };
+export const DEFAULT_SETTINGS: Settings = { reservePct: 10, walnutRadiusCm: 1500, showMatureSize: true, seedVersion: 7 };
 
 export const AREA_KIND_LABEL: Record<AreaKind, string> = labels({
   bed: ['évelőágyás', 'perennial bed'],
