@@ -2,6 +2,17 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.11.0 – 2026-12-06
+
+The plant database gains the species the market survey found in shops but the list lacked (171 → 215 species):
+
+- **21 fruit**: table grape, fig, sweet cherry, walnut, pomegranate, hardy kiwi, peach, apricot, thornless blackberry, gooseberry, almond, plum, quince, hazel, sweet chestnut, sea buckthorn, goji, honeyberry, persimmon, medlar, nectarine – with harvest and planting months, and pollinator partners where needed.
+- **10 Mediterranean and container plants**: lemon, kumquat, windmill palm, European fan palm, olive, oleander, agave, sago palm, crape myrtle, bay laurel. The frost-tender ones say what to do in winter (*bring in for the winter* or *needs winter protection*).
+- **13 ornamentals**: peony, tulip, clematis, lily, bamboo, hyacinth, crocus, dahlia, gladiolus, azalea, pampas grass, Adam’s needle, lilac.
+- **Toxicity**: oleander and sago palm are marked toxic; every new species’ sizes, needs, price and toxicity are marked *to check*, sourced from the market survey.
+- **Walnut**: can be picked as a plant; the juglone zone still needs the *Walnut* object, as its note says.
+- **Pictograms**: all 44 new species have their own side and top view (fruit tree, palm, rosette, climber, bulb, grass). Older projects get the new species when opened; your own edits and deleted species stay as they were.
+
 ## 0.10.1 – 2026-12-06
 
 - **Fixed elements in the desktop panel**: on a computer, in a wide window, a selected wall, lawn, tree or other fixed element shows its details (type, label, colour, position, size) and **Delete** in the right-hand panel; the floating bar at the bottom of the plan and the pop-up window are no longer needed there. The hints point to the panel accordingly. No change on phones.

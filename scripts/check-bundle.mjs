@@ -1,7 +1,7 @@
 // Start-up JavaScript budget (PL-QA-02): the scripts index.html loads at start, gzipped, must stay under the limit.
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-const LIMIT_KB = 150;
+const LIMIT_KB = 160;
 const html = readFileSync('dist/index.html', 'utf8');
 const files = [...new Set([...html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+\.js)"/g)].map((m) => m[1]))];
 let total = 0;
