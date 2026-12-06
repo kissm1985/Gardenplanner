@@ -50,6 +50,7 @@ const ItemProps = lazy(() => import('./ui/Selection').then((m) => ({ default: m.
 const SelectionBar = lazy(() => import('./ui/Selection').then((m) => ({ default: m.SelectionBar })));
 const SelectPanel = lazy(() => import('./ui/Selection').then((m) => ({ default: m.SelectPanel })));
 const UndoNote = lazy(() => import('./ui/Selection').then((m) => ({ default: m.UndoNote })));
+const FixtureSide = lazy(() => import('./ui/FixturesPanel').then((m) => ({ default: m.FixtureSide })));
 const FixtureTools = lazy(() => import('./ui/FixtureTools').then((m) => ({ default: m.FixtureTools })));
 /** Fetch the editor's code while the start page is open, so opening a plan is instant. */
 export const prefetchEditor = () => Promise.all([import('./canvas/PlanCanvas'), import('./ui/Selection'), import('./ui/PlantPalette'), import('./ui/PrintView')]);
@@ -393,6 +394,17 @@ export function App({ loading }: { loading: boolean }) {
   ];
   const anyFixtures = project.areas.some((a) => a.fixtures.length > 0);
   const anyItems = project.areas.some((a) => a.variants.some((v) => v.items.length > 0));
+  // Desktop: a selected fixed element shows its details in the right-hand panel (audit #32).
+  const fixtureSide =
+    wide &&
+    (tool === 'select' || tool === 'fixtures') &&
+    !!area &&
+    !page &&
+    !compare &&
+    !shapeEditing &&
+    !cameraEdit &&
+    !!selectedFixture &&
+    area.fixtures.some((x) => x.id === selectedFixture);
   const steps: Step[] = [
     { id: 'area', label: t('Terület megadása (méret, fekvés, napsütés)', 'Set up an area (size, facing, sun)'), done: project.areas.length > 0, run: () => setSheet('areas') },
     { id: 'fixtures', label: t('Rögzített elemek (fal, gyep, fa…)', 'Fixed elements (wall, lawn, tree…)'), done: anyFixtures, run: tool_('fixtures') },
@@ -582,7 +594,7 @@ export function App({ loading }: { loading: boolean }) {
                   )}
                   {tool === 'select' && !wide && <SelectionBar onProps={() => setSheet('props')} onReplace={openReplace} />}
                   <UndoNote />
-                  {(tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
+                  {!wide && (tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
                     <FixtureBar
                       id={selectedFixture}
                       label={(() => {
@@ -610,7 +622,12 @@ export function App({ loading }: { loading: boolean }) {
                 <PlantPalette onOpenDb={() => setSheet('plantdb')} onOpenFilters={() => setSheet('filters')} />
               </Suspense>
             )}
-            {tool === 'fixtures' && area && !page && !compare && !shapeEditing && (
+            {fixtureSide && selectedFixture && (
+              <Suspense fallback={null}>
+                <FixtureSide id={selectedFixture} />
+              </Suspense>
+            )}
+            {tool === 'fixtures' && area && !page && !compare && !shapeEditing && !fixtureSide && (
               <Suspense fallback={null}>
                 <FixtureTools onList={() => setSheet('fixtures')} />
               </Suspense>
@@ -620,7 +637,7 @@ export function App({ loading }: { loading: boolean }) {
                 <SeasonPanel area={area} plantDb={project.plantDb} />
               </Suspense>
             )}
-            {wide && tool === 'select' && area && !page && !compare && !fourUp && !cameraEdit && (
+            {wide && tool === 'select' && area && !page && !compare && !fourUp && !cameraEdit && !fixtureSide && (
               <Suspense fallback={null}>
                 <SelectPanel plantDb={project.plantDb} onReplace={openReplace} warnings={warnings} muted={muted} />
               </Suspense>

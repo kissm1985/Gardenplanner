@@ -2,6 +2,10 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.10.1 – 2026-12-06
+
+- **Fixed elements in the desktop panel**: on a computer, in a wide window, a selected wall, lawn, tree or other fixed element shows its details (type, label, colour, position, size) and **Delete** in the right-hand panel; the floating bar at the bottom of the plan and the pop-up window are no longer needed there. The hints point to the panel accordingly. No change on phones.
+
 ## 0.10.0 – 2026-12-06
 
 Desktop layout (the last item of the usability review):

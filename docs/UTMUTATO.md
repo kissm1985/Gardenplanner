@@ -115,7 +115,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 
 - **bal oldalt** az eszköztár, függőlegesen, a nevekkel;
 - **középen** a terv;
-- **jobb oldalt** egy állandó panel, amely az eszközt követi: a **Növény**, **Folt** és **Sor** eszköznél a paletta (a növénykártyák sorokban), a **Felületek** és **Objektumok** eszköznél az elemek, az **Évszak** eszköznél az évszakgombok és a havi csúszka, a **Kijelölés** eszköznél pedig a kijelölt elem műveletei (Másolás, Bontás, Csere, Törlés) és az adatai egyben, felugró ablak nélkül. Ha nincs kijelölve semmi, a panel a figyelmeztetéseket mutatja.
+- **jobb oldalt** egy állandó panel, amely az eszközt követi: a **Növény**, **Folt** és **Sor** eszköznél a paletta (a növénykártyák sorokban), a **Felületek** és **Objektumok** eszköznél az elemek, az **Évszak** eszköznél az évszakgombok és a havi csúszka, a **Kijelölés** eszköznél pedig a kijelölt elem műveletei (Másolás, Bontás, Csere, Törlés) és az adatai egyben, felugró ablak nélkül. Egy kijelölt rögzített elemnél (fal, gyep, fa…) ugyanitt a típusa, felirata, színe, helye és mérete, valamint a **Törlés** és a **Kész**. Ha nincs kijelölve semmi, a panel a figyelmeztetéseket mutatja.
 
 Az ablakok (Nézet, Projekt, Figyelmeztetések, Súgó…) ebben a jobb oldali oszlopban nyílnak meg, nem takarják a tervet, és mellettük a terv és az eszközök is használhatók; **Esc** vagy **×** zárja be őket. A **Lista** a teljes középső részt használja. Telefonon és keskenyebb ablakban (például álló tableten) minden a fent leírt módon marad.
 
@@ -186,7 +186,7 @@ A **kavicságyba**, a **mulcsba** és a **magaságyásba** ültethetsz. A burkol
 
 **Kijelölés és módosítás**
 
-- Bármely elemre koppintva kijelölöd. Alul megjelenik a neve, az **Adatok** és a **Törlés** gomb.
+- Bármely elemre koppintva kijelölöd. Alul megjelenik a neve, az **Adatok** és a **Törlés** gomb. Számítógépen, széles ablakban a sáv helyett az adatok rögtön a jobb oldali panelben nyílnak meg.
 - A pontszerű elemek (csap, akna, kút, pad, fa…) azonnal húzhatók. A nagy elemek (fal, kerítés, burkolat, gyep, tó, tároló, ösvény, mulcs…) **csak kijelölés után** mozdulnak, így a rajz görgetésekor nem tolod el őket véletlenül.
 - A kijelölt elem sarkán lévő **fogantyúval** átméretezed (fánál a korona sugarát).
 - Az **Adatok** ablakban a típus, a felirat, a **szín**, a hely és a méret centiméterre megadható. A választott szín a tervben elmentődik, és a rajzon, a képexportban és a 3D látványtervben is látszik; az **Alapszín** gomb visszaállítja a típus saját színét.

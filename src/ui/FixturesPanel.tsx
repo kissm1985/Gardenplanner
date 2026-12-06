@@ -317,3 +317,17 @@ function BgNum({ label, v, on }: { label: string; v: number; on: (v: number) => 
     </label>
   );
 }
+
+/** The desktop planner's right-hand panel for a selected fixed element (wall, lawn, tree…): its details
+ *  and actions beside the plan, instead of the floating bar and the window (audit #32). */
+export function FixtureSide({ id }: { id: string }) {
+  const area = useProject(selectCurrentArea);
+  const f = area?.fixtures.find((x) => x.id === id);
+  if (!area || !f) return null;
+  return (
+    <section className="side-section side-fixture" aria-label={t('Kijelölt elem', 'Selected element')}>
+      <h2 className="eyebrow">{t(`Kijelölt elem · ${FIXTURE_LABEL[f.type]}`, `Selected element · ${FIXTURE_LABEL[f.type]}`)}</h2>
+      <FixtureForm key={f.id} f={f} onBack={() => useUi.getState().selectFixture(null)} onReshape={() => startLawnEdit(area, f)} />
+    </section>
+  );
+}

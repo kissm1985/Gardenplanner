@@ -44,6 +44,19 @@ test('wide screen: tools on the left, palette and selection in the right panel, 
   await side.getByRole('button', { name: 'Törlés' }).click();
   await expect(page.locator('.meta-count')).toHaveText('0 tő');
 
+  // A fixed element: its details in the panel too, no floating bar.
+  await page.getByRole('button', { name: 'Objektumok', exact: true }).click();
+  await expect(side).toContainText('itt, a panelben szerkeszted');
+  await side.locator('.fx-tool').first().click();
+  await page.mouse.click(area.x + area.width / 2, area.y + area.height / 2);
+  await expect(side).toContainText('Kijelölt elem · Fal');
+  await expect(side.getByLabel('Felirat')).toHaveValue('Fal');
+  await expect(page.locator('main .selbar')).toHaveCount(0);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await side.getByRole('button', { name: 'Kész' }).click();
+  await expect(side).toContainText('Kattints egy növényre vagy foltra');
+  await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();
+
   // A sheet opens over the panel, not over the plan, and is not modal.
   await page.locator('.warn-badge').click();
   const sheet = page.locator('dialog.sheet-panel[open]');

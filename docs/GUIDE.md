@@ -115,7 +115,7 @@ The first time, a short three-step introduction shows the most important buttons
 
 - **on the left** the toolbar, upright, with the names;
 - **in the middle** the plan;
-- **on the right** a fixed panel that follows the tool: the palette for **Plant**, **Drift** and **Row** (the plant cards in rows), the elements for **Surfaces** and **Objects**, the season buttons and the month slider for **Season**, and for **Select** the selection’s actions (Copy, Split, Replace, Delete) together with its details, without a pop-up window. With nothing selected the panel shows the warnings.
+- **on the right** a fixed panel that follows the tool: the palette for **Plant**, **Drift** and **Row** (the plant cards in rows), the elements for **Surfaces** and **Objects**, the season buttons and the month slider for **Season**, and for **Select** the selection’s actions (Copy, Split, Replace, Delete) together with its details, without a pop-up window. For a selected fixed element (wall, lawn, tree…) the same place shows its type, label, colour, position and size, with **Delete** and **Done**. With nothing selected the panel shows the warnings.
 
 Windows (View, Project, Warnings, Help…) open in this right-hand column, so they do not cover the plan, and the plan and the tools stay usable beside them; **Esc** or **×** closes them. The **List** uses the whole middle. On a phone and in narrower windows (a tablet held upright, for example) everything stays as described above.
 
@@ -186,7 +186,7 @@ Fixed elements are not plants but part of the plan: the rules and the idea gener
 
 **Selecting and changing elements**
 
-- Tap any element to select it. Its name, **Details** and **Delete** appear at the bottom.
+- Tap any element to select it. Its name, **Details** and **Delete** appear at the bottom. On a computer, in a wide window, the details open straight away in the right-hand panel instead.
 - Small elements (tap, manhole, well, bench, tree…) can be dragged straight away. Large ones (wall, fence, paving, lawn, pond, shed, path, mulch…) **only move once selected**, so scrolling the plan does not shift them by accident.
 - Drag the **handle** at the selected element’s corner to resize it (for a tree, its crown radius).
 - **Details** sets the type, label, **colour**, position and size to the centimetre. The colour is saved with the plan and shows on the plan, in image exports and in the 3D visualisation; **Default colour** brings back the type's own colour.
