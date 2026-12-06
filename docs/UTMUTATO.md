@@ -55,7 +55,7 @@ Az alkalmazás minden indításkor a **kezdőoldallal** nyílik, és a felső s�
 
 A kezdőoldal alján, a felhasználási feltételek alatt látszik az **aktuális verziószám**; rákoppintva megnyílik a **verziótörténet** (mi változott az egyes verziókban).
 
-A kezdőoldal jobb felső sarkában a **?** gombbal megnyithatod ezt az útmutatót, és átválthatsz angol nyelvre és sötét módra; később a felső sáv **EN / HU** és **☾ / ☀** gombjával. Nyelvváltáskor az alkalmazás által adott nevek is átfordulnak (pl. *Kerítés → Fence*, *Házoldali sáv → House-side strip*, *A terv → Plan A*); a saját magad által adott nevek változatlanok. Az alkalmazás alapból angolul indul; a választott nyelvet a készülék megjegyzi.
+A kezdőoldal jobb felső sarkában a **?** gombbal megnyithatod ezt az útmutatót, és átválthatsz angol nyelvre és sötét módra; később a felső sáv **⋯** menüjében (**English / Magyar**, **Sötét mód**). Nyelvváltáskor az alkalmazás által adott nevek is átfordulnak (pl. *Kerítés → Fence*, *Házoldali sáv → House-side strip*, *A terv → Plan A*); a saját magad által adott nevek változatlanok. Az alkalmazás alapból angolul indul; a választott nyelvet a készülék megjegyzi.
 
 Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosabb gombokat. Később a **⋯ → Bevezető újra** gombbal újra megnézheted.
 
@@ -70,12 +70,10 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 - **Házikó**: vissza a kezdőoldalra (projektek, példatervek, sablonok).
 - **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta látszik a terület mérete, a tövek száma, az égtáj és a napsütés.
 - **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik.
-- **EN / HU**: egy koppintással vált angolra, illetve magyarra.
-- **☾ / ☀**: sötét, illetve világos mód egy koppintással.
 - **◫ Nézet**: **tervező mód** (alap vagy koncepcióterv, lásd lent), rétegek, növényméret (kifejlett vagy ültetéskori), fotók, mágnes, **megjelenés** (automatikus, világos, sötét), **nyelv**; innen nyílik a növényadatbázis, a rögzített elemek, az ötletgenerátor, valamint a menetrend és gondozás.
 - **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg.
 - **⋯ Projekt**: mentés, betöltés, megosztás, képek, látványterv, nyomtatás.
-- **Kerek szám**: a figyelmeztetések száma. Zöld, ha nincs gond, piros, ha hiba van.
+- **Kerek jelvény**: **⚠ és a figyelmeztetések száma** (piros, ha hiba van); ha nincs gond, zöld **✓**. Koppintásra nyílik a lista.
 
 **Tervező mód** (*Nézet → Tervező mód*, vagy a ⚡ gyors műveletek között):
 
@@ -119,7 +117,7 @@ Egy projektben több terület is lehet (pl. előkert, oldalkert, hátsó kert). 
 - **Szerkesztés**: név, méret, égtáj, napsütés, talaj és korlátok.
 - **Alak szerkesztése**: a terület sarkait húzhatod a rajzon.
 - **+ Gyepsáv**: gyepsáv rajzolása erre a területre (lásd [4. fejezet](#4-rögzített-elemek-gyep-burkolat-fal-fa)).
-- **Mentés sablonként**: a terület mérete, alakja, égtája, napsütése, talaja, korlátai és rögzített elemei (növények nélkül) saját sablonként mentődnek. A saját sablonok ezen a készüléken maradnak, minden projektben elérhetők, új területhez és új projekthez is; a ⋯ menüjükkel átnevezhetők és törölhetők (a belőlük készült területek megmaradnak).
+- **Mentés sablonként**: a kártyán megjelenő mezőben add meg a sablon nevét, majd **Sablon mentése**. A terület mérete, alakja, égtája, napsütése, talaja, korlátai és rögzített elemei (növények nélkül) saját sablonként mentődnek. A saját sablonok ezen a készüléken maradnak, minden projektben elérhetők, új területhez és új projekthez is; a ⋯ menüjükkel átnevezhetők és törölhetők (a belőlük készült területek megmaradnak).
 - **Törlés**: visszavonással visszahozható.
 - **+ Új terület** vagy **Sablonból** (beépített és saját): új terület hozzáadása ehhez a projekthez.
 
@@ -234,12 +232,12 @@ A tövek egyenletes tőtávval kerülnek a vonalra, a darabszám automatikus.
 
 A kijelölés alatt megjelenő sáv gombjai:
 
+- **×** (a sáv elején): kijelölés megszüntetése.
 - **Adatok**: faj, állapot (*kell, megrendelve, megvan, beültetve*), megjegyzés. Foltnál és sornál a **tőtáv** és a kívánt **darabszám** is itt állítható; a darabszámból a program kiszámolja a tőtávot.
 - **Másolás**: a kijelölt elemek másolata kissé eltolva.
 - **Bontás** (foltnál és sornál): a foltot vagy sort egyedi tövekre bontja. A tövek a helyükön maradnak, de ezután egyenként mozgathatók, törölhetők, cserélhetők. Alapból minden folt és sor egyben marad, bontani csak akkor kell, ha egyenként szeretnéd kezelni a töveket.
 - **Csere**: az összes ilyen faj cseréje egy másikra (lásd lent).
-- **Törlés**
-- **×**: kijelölés megszüntetése.
+- **Törlés** (a sáv végén, a többitől elválasztva): törlés után néhány másodpercig „*N elem törölve* · **Visszavonás**” sáv jelenik meg; egy koppintással visszahozza. A **Delete** billentyű ugyanígy működik.
 
 ### Növény cseréje mindenhol
 
@@ -570,7 +568,7 @@ A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (külö
 
 **Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** sáv a legutóbb szerkesztett területet nyitja meg. Új projektet a **+ Új projekt** gombbal indíthatsz: először a nevét adod meg (az ajánlott „Kertem 2”, „Kertem 3”… átírható); később a ⋯ menü **Átnevezés** pontjával módosíthatod. Egy projektre koppintva a projektoldalára jutsz, ahol a területei vannak, és ahol újat hozhatsz létre (lásd az [1. fejezetet](#1-első-indítás)). A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
 
-**Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a **Gyors műveletek** és a **Visszajelzés**. A nyelvváltó (**EN / HU**) egy koppintással a felső sávban marad.
+**Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a nyelvváltó (**English / Magyar**), a **Gyors műveletek** és a **Visszajelzés**.
 
 **Csomagok** (*Projekt* ablak → **Csomag**): egy alkalmazás, három szint. Fizetés még nincs, a csomag szabadon választható, és csomagváltáskor egy terv sem vész el.
 

@@ -105,7 +105,7 @@ export function PlantMultiPicker({
       )}
       <ul className="replace-list" role="listbox" aria-multiselectable="true" aria-label={t('Választható növények', 'Plants to choose from')}>
         {list.map(({ p, tag, bad }) => (
-          <li key={p.code}>
+          <li key={p.code} role="none">
             <button type="button" role="option" aria-selected={isPicked(p.code)} className={`plant-row${isPicked(p.code) ? ' is-picked' : ''}`} onClick={() => toggle(p.code)}>
               <PlantIcon p={p} size={36} />
               <span className="plant-row-text">

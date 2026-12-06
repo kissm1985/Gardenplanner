@@ -67,11 +67,30 @@ export function effectivePlant(p: Plant, it: PlacedItem): Plant {
 }
 
 /** Readable text colour (dark or white) on top of a hex fill. */
-export function textOn(hex: string): string {
+const DARK_TEXT = '#1b241d';
+
+/** Relative luminance (WCAG) of a #rrggbb colour. */
+export function luminance(hex: string): number {
   const n = parseInt(hex.replace('#', '').slice(0, 6), 16);
-  if (Number.isNaN(n)) return '#1b241d';
-  const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return l > 0.55 ? '#1b241d' : '#ffffff';
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+}
+
+/** WCAG contrast ratio of two #rrggbb colours (1–21). */
+export function contrast(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** Code text colour on a plant colour: white or the dark text, whichever reads better; black for mid tones
+ * where neither reaches the WCAG 4.5:1 that the small code text needs. */
+export function textOn(hex: string): string {
+  if (Number.isNaN(parseInt(hex.replace('#', '').slice(0, 6), 16))) return DARK_TEXT;
+  const best = contrast(hex, '#ffffff') >= contrast(hex, DARK_TEXT) ? '#ffffff' : DARK_TEXT;
+  return contrast(hex, best) >= 4.5 ? best : '#000000';
 }
 
 export const needsCheck = (p: Plant, k: keyof Plant) => !!p.verify?.includes(k);

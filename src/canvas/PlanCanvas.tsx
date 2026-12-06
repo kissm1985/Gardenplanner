@@ -48,6 +48,7 @@ type Gesture =
 const DOUBLE_TAP_MS = 300;
 const TAP_SLOP_PX = 8;
 import { SNAP_CM } from './constants';
+import { deleteWithUndo } from '../ui/deleteWithUndo';
 export { SNAP_CM };
 
 /** Spread (cm, in 5 cm steps) whose drawn radius is r — the inverse of plantRadius. */
@@ -627,7 +628,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
       const step = e.shiftKey ? 10 : 1;
       useProject.getState().moveItems(sel, arrows[k][0] * step, arrows[k][1] * step);
     } else if (arrows[k]) setView({ ...view, tx: view.tx - arrows[k][0] * 40, ty: view.ty - arrows[k][1] * 40 });
-    else if ((k === 'Delete' || k === 'Backspace') && sel.length) useProject.getState().deleteItems(sel);
+    else if ((k === 'Delete' || k === 'Backspace') && sel.length) deleteWithUndo(sel);
     else if ((k === 'Delete' || k === 'Backspace') && selectedFixture) useProject.getState().deleteFixture(selectedFixture);
     else if (k === 'Escape') {
       useUi.getState().select([]);

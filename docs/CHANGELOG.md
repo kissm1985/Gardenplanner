@@ -2,6 +2,19 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.9.3 – 2026-12-06
+
+Usability fixes from the review:
+
+- **Bigger buttons**: every button, chip and switch is at least 44 px high (top bar, selection bar, Lasso/Snap, list filters and exports, menu items), easier to hit on a phone.
+- **Delete set apart, with Undo**: in the selection bar × moved to the start and Delete to the end; after deleting, “N items deleted · Undo” appears.
+- **Warning badge**: ⚠ and the count when there are warnings; a green ✓ when there are none.
+- **Language switch in the ⋯ menu** (English / Magyar), leaving more room in the top bar for the area name.
+- **Area cards**: buttons and tags wrap instead of running off the card; “Save as template” asks for the name on the card, not in a pop-up.
+- **More readable plant codes**: the code colour always has at least 4.5:1 contrast on the plant colour.
+- **Idea generator**: tabs and plant list read correctly with a screen reader.
+- Tapping the plan no longer shows an orange frame (keyboard focus is still shown).
+
 ## 0.9.2 – 2026-12-05
 
 - **No more “Something went wrong” after an update**: when an old, still open app cannot find a part of itself after a new version was uploaded, it saves the plan and reloads once, and the new version starts. If that does not help, it says “A new version is available” or “No internet connection”, without offering to remove the plan.

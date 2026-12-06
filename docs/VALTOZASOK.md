@@ -2,6 +2,19 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.9.3 – 2026-12-06
+
+Használhatósági javítások a felmérés alapján:
+
+- **Nagyobb gombok**: minden gomb, chip és kapcsoló legalább 44 px magas (felső sáv, kijelölősáv, Lasszó/Mágnes, lista szűrői és exportjai, menüpontok), így telefonon könnyebb eltalálni.
+- **Törlés elválasztva, visszavonással**: a kijelölősávban a × az elejére, a Törlés a végére került; törlés után „N elem törölve · Visszavonás” sáv jelenik meg.
+- **Figyelmeztetés-jelvény**: ⚠ és a szám, ha van figyelmeztetés; zöld ✓, ha nincs.
+- **Nyelvváltás a ⋯ menüben** (English / Magyar), így a felső sávban több hely marad a terület nevének.
+- **Területkártyák**: a gombok és címkék tördelődnek, nem lógnak ki; a „Mentés sablonként” a kártyán kéri a nevet, nem felugró ablakban.
+- **Olvashatóbb növénykódok**: a kód színe mindig legalább 4,5:1 kontrasztú a növény színén.
+- **Ötletgenerátor**: képernyőolvasóval is helyesen felolvasott fülek és növénylista.
+- A rajzra koppintva nem jelenik meg többé narancs keret (billentyűzettel továbbra is látszik a fókusz).
+
 ## 0.9.2 – 2026-12-05
 
 - **Frissítés közben nincs többé „Valami elromlott”**: ha egy új verzió feltöltése után a még nyitott, régi alkalmazás nem találja egy programrészét, a terv mentése után magától egyszer újratölt, és az új verzió indul. Ha ez sem segít, „Új verzió érhető el” vagy „Nincs internetkapcsolat” üzenet jelenik meg, a terv törlésének lehetősége nélkül.

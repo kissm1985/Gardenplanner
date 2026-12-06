@@ -62,37 +62,6 @@ export function CameraBar({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** One-tap language and light/dark switches in the top bar. */
-export function QuickToggles({ langOnly = false }: { langOnly?: boolean }) {
-  const { dark } = useTheme();
-  const other: Lang = getLang() === 'hu' ? 'en' : 'hu';
-  return (
-    <>
-      <button
-        type="button"
-        className="icon-btn quick-btn"
-        lang={other}
-        onClick={() => setLang(other)}
-        aria-label={other === 'en' ? 'Switch to English' : 'Váltás magyarra'}
-        title={other === 'en' ? 'English' : 'Magyar'}
-      >
-        {other.toUpperCase()}
-      </button>
-      {!langOnly && (
-        <button
-          type="button"
-          className="icon-btn quick-btn"
-          onClick={toggleTheme}
-          aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}
-          title={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}
-        >
-          {dark ? '☀' : '☾'}
-        </button>
-      )}
-    </>
-  );
-}
-
 /** Default symbols (coloured disc + code) or the concept plan (top-view pictograms). */
 export function PlanStyleChoice() {
   const style = useProject((s) => s.project?.settings.planStyle ?? 'symbol');
@@ -189,6 +158,7 @@ export function TopMenu({
 }) {
   const [open, setOpen] = useState(false);
   const { dark } = useTheme();
+  const other: Lang = getLang() === 'hu' ? 'en' : 'hu';
   const run = (f: () => void) => () => {
     setOpen(false);
     f();
@@ -222,6 +192,9 @@ export function TopMenu({
           </button>
           <button type="button" role="menuitem" onClick={run(toggleTheme)} aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}>
             {dark ? '☀' : '☾'} {dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}
+          </button>
+          <button type="button" role="menuitem" lang={other} onClick={run(() => setLang(other))} aria-label={other === 'en' ? 'Switch to English' : 'Váltás magyarra'}>
+            🌐 {other === 'en' ? 'English' : 'Magyar'}
           </button>
           <button type="button" role="menuitem" onClick={run(onQuick)} aria-label={t('Gyors műveletek', 'Quick actions')}>
             ⚡ {t('Gyors műveletek', 'Quick actions')}

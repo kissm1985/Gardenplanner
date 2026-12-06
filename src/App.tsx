@@ -48,6 +48,7 @@ const FourSeasons = lazy(() => import('./ui/SeasonPanel').then((m) => ({ default
 const SeasonPanel = lazy(() => import('./ui/SeasonPanel').then((m) => ({ default: m.SeasonPanel })));
 const ItemProps = lazy(() => import('./ui/Selection').then((m) => ({ default: m.ItemProps })));
 const SelectionBar = lazy(() => import('./ui/Selection').then((m) => ({ default: m.SelectionBar })));
+const UndoNote = lazy(() => import('./ui/Selection').then((m) => ({ default: m.UndoNote })));
 const FixtureTools = lazy(() => import('./ui/FixtureTools').then((m) => ({ default: m.FixtureTools })));
 /** Fetch the editor's code while the start page is open, so opening a plan is instant. */
 export const prefetchEditor = () => Promise.all([import('./canvas/PlanCanvas'), import('./ui/Selection'), import('./ui/PlantPalette'), import('./ui/PrintView')]);
@@ -64,7 +65,7 @@ const Loading = () => <p className="mono muted lazy-loading">{t('Betöltés…',
 /** Mounted only while open, so its code is fetched on first use. */
 const Lazy = ({ when, children }: { when: boolean; children: ReactNode }) => (when ? <Suspense fallback={<Loading />}>{children}</Suspense> : null);
 
-import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, QuickToggles, ThemeChoice, TopMenu } from './ui/app/bars';
+import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ThemeChoice, TopMenu } from './ui/app/bars';
 import { GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
 
@@ -398,7 +399,7 @@ export function App({ loading }: { loading: boolean }) {
             useUi.getState().showProjects();
           }}
         >
-          <HomeIcon size={26} />
+          <HomeIcon size={28} />
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
@@ -413,7 +414,6 @@ export function App({ loading }: { loading: boolean }) {
           <button type="button" className="icon-btn" onClick={() => useProject.getState().undo()} disabled={!canUndo} aria-label={t('Visszavonás', 'Undo')}>
             ↶
           </button>
-          <QuickToggles langOnly />
           <button type="button" className="icon-btn help-btn" onClick={() => openHelp(HELP_SECTION[tool])} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
             ?
           </button>
@@ -428,9 +428,10 @@ export function App({ loading }: { loading: boolean }) {
             type="button"
             className={`warn-badge${warnings.length === 0 ? ' is-ok' : errors ? ' is-error' : ''}`}
             onClick={() => setSheet('warnings')}
-            aria-label={t(`${warnings.length} figyelmeztetés`, `${warnings.length} warnings`)}
+            aria-label={warnings.length === 0 ? t('Figyelmeztetések: nincs', 'Warnings: none') : t(`${warnings.length} figyelmeztetés`, `${warnings.length} warnings`)}
+            title={warnings.length === 0 ? t('Nincs figyelmeztetés', 'No warnings') : t('Figyelmeztetések', 'Warnings')}
           >
-            {warnings.length}
+            <span className="warn-num">{warnings.length}</span>
           </button>
         </div>
       </header>
@@ -530,6 +531,7 @@ export function App({ loading }: { loading: boolean }) {
                 </div>
               )}
               {tool === 'select' && <SelectionBar onProps={() => setSheet('props')} onReplace={openReplace} />}
+              {tool === 'select' && <UndoNote />}
               {(tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
                 <FixtureBar
                   id={selectedFixture}

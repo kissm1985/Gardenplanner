@@ -37,7 +37,7 @@ test('switch to English and back: interface, plant names, warnings, help', async
   await expect(page.locator('.area-name')).toHaveText('Házoldali sáv');
   await expect(page.locator('.variant-pill')).toContainText('A terv');
   await expect(page.locator('.fx-paving .fx-label')).toHaveText('JÁRDA');
-  await page.getByRole('button', { name: 'Switch to English' }).click();
+  await menuItem(page, 'Switch to English');
   await expect(page.locator('.area-name')).toHaveText('House-side strip');
   await expect(page.locator('.variant-pill')).toContainText('Plan A');
   await expect(page.locator('.fx-paving .fx-label')).toHaveText('PAVEMENT');
