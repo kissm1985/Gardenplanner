@@ -436,7 +436,7 @@ html[data-save-error] .topbar {
   border-radius: 12px 12px 0 0;
   box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (max-width: 1099.98px) {
   /* Wide screens: the app makes room on the right instead of being covered. */
   body:has(dialog.sheet-panel[open]) .app {
     padding-right: min(460px, 40vw);
@@ -3863,4 +3863,176 @@ h2.eyebrow {
   border-radius: var(--radius-sm);
   margin-bottom: 12px;
   padding: 8px 12px;
+}
+
+/* ---------- desktop layout (audit #32) ----------
+   From 1100 px: the tools in a column on the left, the plan in the middle and a fixed panel on the right
+   (palette, selection, tool settings); sheets open over that panel instead of over the plan. Below it the
+   wrapper and the panel are display: contents, so the phone and tablet layout is exactly as before. */
+.workspace,
+.side {
+  display: contents;
+}
+.side-section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.side-hint {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.side-sub {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+@media (min-width: 1100px) {
+  .app {
+    --side-w: 360px;
+  }
+  .workspace {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .workspace > .stage {
+    flex: 1;
+    min-width: 0;
+  }
+  /* Room for a sheet when there is no panel under it (the list, the schedule). */
+  .workspace:has(> .side:empty):has(> dialog.sheet-panel[open]) > .stage {
+    margin-right: var(--side-w);
+  }
+
+  /* Tools: a column with names. */
+  .workspace > .toolbar {
+    order: -1;
+    flex: 0 0 96px;
+    width: 96px;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 6px max(8px, env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .workspace > .toolbar .tool {
+    flex: none;
+    min-height: 64px;
+    gap: 4px;
+    border-radius: var(--radius-sm);
+  }
+  .workspace > .toolbar .tool:hover:not(:disabled) {
+    background: var(--chip);
+  }
+  .workspace > .toolbar .tool[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .workspace > .toolbar .tool-label {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* The right-hand panel. */
+  .side {
+    flex: 0 0 var(--side-w);
+    width: var(--side-w);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+    background: var(--panel);
+    padding: 14px 16px max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  .side:empty {
+    display: none;
+  }
+  .side > .palette,
+  .side > .season-panel {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    align-content: start;
+    gap: 12px;
+  }
+  .side .palette-head {
+    flex-wrap: wrap;
+  }
+  .side .palette-toggle {
+    display: none;
+  }
+  /* The cards in rows instead of a sideways strip: the panel is tall, not wide. */
+  .side .palette-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .side .palette-item {
+    width: auto;
+    touch-action: pan-y;
+    border-radius: var(--radius-sm);
+  }
+  .side .season-btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .side .season-btns .chip-btn:last-child {
+    grid-column: 1 / -1;
+  }
+  .side .month-slider {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  /* The selection's actions as a block of buttons above its details. */
+  .side .selbar {
+    position: static;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .side .selbar-close,
+  .side .selbar-count {
+    display: none;
+  }
+  .side .selbar .btn {
+    min-height: var(--tap);
+    margin: 0;
+  }
+  .side .selbar-delete {
+    grid-column: 1 / -1;
+  }
+
+  /* Sheets lie over the panel, below the top bar; the plan stays visible and usable. */
+  .workspace > .sheet.sheet-panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--side-w);
+    height: auto;
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, 0.12);
+  }
 }

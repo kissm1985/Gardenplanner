@@ -48,6 +48,7 @@ const FourSeasons = lazy(() => import('./ui/SeasonPanel').then((m) => ({ default
 const SeasonPanel = lazy(() => import('./ui/SeasonPanel').then((m) => ({ default: m.SeasonPanel })));
 const ItemProps = lazy(() => import('./ui/Selection').then((m) => ({ default: m.ItemProps })));
 const SelectionBar = lazy(() => import('./ui/Selection').then((m) => ({ default: m.SelectionBar })));
+const SelectPanel = lazy(() => import('./ui/Selection').then((m) => ({ default: m.SelectPanel })));
 const UndoNote = lazy(() => import('./ui/Selection').then((m) => ({ default: m.UndoNote })));
 const FixtureTools = lazy(() => import('./ui/FixtureTools').then((m) => ({ default: m.FixtureTools })));
 /** Fetch the editor's code while the start page is open, so opening a plan is instant. */
@@ -70,6 +71,7 @@ import { BackupReminder, CameraBar, FixtureBar, PlanStyleChoice, ShortcutList, T
 import { MOD } from './ui/app/shortcuts';
 import { WhatsNew } from './ui/WhatsNew';
 import { PlanSummary } from './ui/PlanSummary';
+import { SheetsInPanel, useWide } from './ui/app/wide';
 import { COMMON_LAYERS, GROUP_LABEL, GROUP_SHORT_LABEL, HELP_SECTION, LAYER_LABELS, TOOL_LABEL, TOOLS } from './ui/app/tools';
 export { ThemeChoice } from './ui/app/bars';
 
@@ -106,6 +108,7 @@ export function App({ loading }: { loading: boolean }) {
   const rowMode = useUi((s) => s.rowMode);
   const total = useProject((s) => selectItems(s).reduce((n, i) => n + (i.kind === 'plant' ? 1 : i.count), 0));
   const [sheet, setSheet] = useState<SheetId>(null);
+  const wide = useWide();
   const home = useUi((s) => s.home);
   // Ask the browser to keep the plan once there is one (no effect where it is not supported).
   const hasPlan = useProject((s) => !!s.project);
@@ -471,396 +474,418 @@ export function App({ loading }: { loading: boolean }) {
 
       <BackupReminder />
       <WhatsNew />
-      <main className={`stage${page || tool === 'list' || fourUp || (compare && area) ? ' stage-scroll' : ''}`}>
-        <Suspense fallback={<Loading />}>
-          {page === 'schedule' ? (
-            <Lazy when>
-              <SchedulePage />
-            </Lazy>
-          ) : tool === 'list' ? (
-            <Lazy when>
-              <ListView />
-            </Lazy>
-          ) : compare && area ? (
-            <Lazy when>
-              <CompareView area={area} />
-            </Lazy>
-          ) : fourUp && area ? (
-            <FourSeasons area={area} plantDb={project.plantDb} showMature={project.settings.showMatureSize} />
-          ) : area ? (
-            <>
-              <PlanCanvas area={area} settings={project.settings} plantDb={project.plantDb} warnings={warnings} />
+      {/* Desktop (audit #32): the tools on the left, the plan, and a fixed panel on the right that the
+          sheets also open in. On narrower screens this wrapper and the panel are display: contents, so the
+          phone layout stays as it was. */}
+      <SheetsInPanel.Provider value={wide}>
+        <div className="workspace">
+          <main className={`stage${page || tool === 'list' || fourUp || (compare && area) ? ' stage-scroll' : ''}`}>
+            <Suspense fallback={<Loading />}>
+              {page === 'schedule' ? (
+                <Lazy when>
+                  <SchedulePage />
+                </Lazy>
+              ) : tool === 'list' ? (
+                <Lazy when>
+                  <ListView />
+                </Lazy>
+              ) : compare && area ? (
+                <Lazy when>
+                  <CompareView area={area} />
+                </Lazy>
+              ) : fourUp && area ? (
+                <FourSeasons area={area} plantDb={project.plantDb} showMature={project.settings.showMatureSize} />
+              ) : area ? (
+                <>
+                  <PlanCanvas area={area} settings={project.settings} plantDb={project.plantDb} warnings={warnings} />
+                  <button
+                    type="button"
+                    className="variant-pill"
+                    onClick={() => setSheet('variants')}
+                    aria-label={t(`Változat: ${localName(activeVariant(area).name)}. Változatok kezelése`, `Variant: ${localName(activeVariant(area).name)}. Manage variants`)}
+                  >
+                    {localName(activeVariant(area).name)}
+                    {area.variants.length > 1 ? <span className="mono"> · {area.variants.length}</span> : null} ▾
+                  </button>
+                  {shapeEditing && <ShapeEditBar />}
+                  {cameraEdit && <CameraBar onDone={() => setSheet('visual')} />}
+                  {!cameraEdit && !shapeEditing && (
+                    <button
+                      type="button"
+                      className="quick-fab"
+                      onClick={() => setSheet('quick')}
+                      aria-label={t('Gyors műveletek', 'Quick actions')}
+                      title={t('Gyors műveletek (Ctrl+K)', 'Quick actions (Ctrl+K)')}
+                    >
+                      ⚡
+                    </button>
+                  )}
+                  {tool === 'select' && !shapeEditing && (
+                    <div className="stage-tools" role="toolbar" aria-label={t('Kijelölés módja', 'Selection mode')}>
+                      {/* Selection modes say what they do (spec: audit #16); the lasso explains itself while it is on. */}
+                      <button
+                        type="button"
+                        className="chip-btn"
+                        aria-pressed={lasso}
+                        onClick={() => ui.setLasso(!lasso)}
+                        title={t('Több elem kijelölése körberajzolással', 'Select several elements by drawing around them')}
+                      >
+                        ◌ {t('Bekerítés', 'Lasso')}
+                      </button>
+                      <button
+                        type="button"
+                        className="chip-btn"
+                        aria-pressed={snapOn}
+                        onClick={() => ui.setSnap(!snapOn)}
+                        title={t(`Mozgatáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while moving`)}
+                      >
+                        ⌗ {t('Rácsra igazítás', 'Snap to grid')}
+                      </button>
+                      {lasso && <p className="stage-hint">{t('Rajzolj kört az elemek köré.', 'Draw around the elements.')}</p>}
+                    </div>
+                  )}
+                  {tool === 'plant' && (
+                    <div className="stage-tools" role="toolbar" aria-label={t('Elhelyezés', 'Placing')}>
+                      <button
+                        type="button"
+                        className="chip-btn"
+                        aria-pressed={snapOn}
+                        onClick={() => ui.setSnap(!snapOn)}
+                        title={t(`Lerakáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while placing`)}
+                      >
+                        ⌗ {t('Rácsra igazítás', 'Snap to grid')}
+                      </button>
+                    </div>
+                  )}
+                  {tool === 'drift' && (
+                    <div className="stage-tools" role="toolbar" aria-label={t('Folt kiosztása', 'Drift layout')}>
+                      <button type="button" className="chip-btn" aria-pressed={driftPattern === 'staggered'} onClick={() => ui.setDriftPattern('staggered')}>
+                        {t('Eltolt rács', 'Staggered')}
+                      </button>
+                      <button type="button" className="chip-btn" aria-pressed={driftPattern === 'grid'} onClick={() => ui.setDriftPattern('grid')}>
+                        {t('Négyzetes', 'Grid')}
+                      </button>
+                    </div>
+                  )}
+                  {tool === 'row' && (
+                    <div className="stage-tools" role="toolbar" aria-label={t('Sor fajtája', 'Row type')}>
+                      <button type="button" className="chip-btn" aria-pressed={rowMode === 'line'} onClick={() => ui.setRowMode('line')}>
+                        {t('Egyenes', 'Straight')}
+                      </button>
+                      <button type="button" className="chip-btn" aria-pressed={rowMode === 'curve'} onClick={() => ui.setRowMode('curve')}>
+                        {t('Ív', 'Curve')}
+                      </button>
+                      <button type="button" className="chip-btn" aria-pressed={snapOn} onClick={() => ui.setSnap(!snapOn)}>
+                        {t('Mágnes', 'Snap')}
+                      </button>
+                    </div>
+                  )}
+                  {tool === 'select' && !wide && <SelectionBar onProps={() => setSheet('props')} onReplace={openReplace} />}
+                  <UndoNote />
+                  {(tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
+                    <FixtureBar
+                      id={selectedFixture}
+                      label={(() => {
+                        const f = area.fixtures.find((x) => x.id === selectedFixture);
+                        return f ? localName(f.label) || FIXTURE_LABEL[f.type] : '';
+                      })()}
+                      onProps={() => setSheet('fixtures')}
+                    />
+                  )}
+                </>
+              ) : (
+                <div className="empty-stage">
+                  <p>{t('Még nincs területed. Hozz létre egyet, és kezdjük a rajzolást.', 'You have no area yet. Create one and start drawing.')}</p>
+                  <button type="button" className="btn btn-primary" onClick={() => setSheet('areas')}>
+                    {t('Terület hozzáadása', 'Add an area')}
+                  </button>
+                </div>
+              )}
+            </Suspense>
+          </main>
+
+          <aside className="side" aria-label={t('Eszköz panelje', 'Tool panel')}>
+            {(tool === 'plant' || tool === 'drift' || tool === 'row') && area && !page && !compare && (
+              <Suspense fallback={null}>
+                <PlantPalette onOpenDb={() => setSheet('plantdb')} onOpenFilters={() => setSheet('filters')} />
+              </Suspense>
+            )}
+            {tool === 'fixtures' && area && !page && !compare && !shapeEditing && (
+              <Suspense fallback={null}>
+                <FixtureTools onList={() => setSheet('fixtures')} />
+              </Suspense>
+            )}
+            {tool === 'season' && area && !page && !compare && (
+              <Suspense fallback={null}>
+                <SeasonPanel area={area} plantDb={project.plantDb} />
+              </Suspense>
+            )}
+            {wide && tool === 'select' && area && !page && !compare && !fourUp && !cameraEdit && (
+              <Suspense fallback={null}>
+                <SelectPanel plantDb={project.plantDb} onReplace={openReplace} warnings={warnings} muted={muted} />
+              </Suspense>
+            )}
+          </aside>
+
+          <nav className={`toolbar${simple && !moreTools ? ' is-simple' : ''}`} aria-label={t('Eszközök', 'Tools')}>
+            {TOOLS.filter((tb) => !simple || moreTools || SIMPLE_TOOLS.has(tb.id)).map((tb) => (
               <button
+                key={tb.group ?? tb.id}
                 type="button"
-                className="variant-pill"
-                onClick={() => setSheet('variants')}
-                aria-label={t(`Változat: ${localName(activeVariant(area).name)}. Változatok kezelése`, `Variant: ${localName(activeVariant(area).name)}. Manage variants`)}
+                className={`tool${tb.id === 'row' && !rowOk ? ' is-locked' : ''}`}
+                data-tool={tb.group ?? tb.id}
+                aria-pressed={tool === tb.id && (!tb.group || tb.group === fixtureGroup)}
+                disabled={!tb.ready}
+                title={tb.group ? GROUP_LABEL[tb.group] : TOOL_LABEL[tb.id]}
+                aria-label={tb.group ? GROUP_LABEL[tb.group] : undefined}
+                onClick={() => (tb.group ? ui.setFixtureGroup(tb.group) : tb.id === 'row' ? requireFeature('rowTool', () => ui.setTool(tb.id)) : ui.setTool(tb.id))}
               >
-                {localName(activeVariant(area).name)}
-                {area.variants.length > 1 ? <span className="mono"> · {area.variants.length}</span> : null} ▾
+                <span className="tool-icon" aria-hidden="true">
+                  {tb.id === 'row' && !rowOk ? '🔒' : tb.icon}
+                </span>
+                {tb.group ? (
+                  <span className="tool-label">
+                    <span className="tool-label-long">{GROUP_LABEL[tb.group]}</span>
+                    <span className="tool-label-short">{GROUP_SHORT_LABEL[tb.group]}</span>
+                  </span>
+                ) : (
+                  <span className="tool-label">{TOOL_LABEL[tb.id]}</span>
+                )}
               </button>
-              {shapeEditing && <ShapeEditBar />}
-              {cameraEdit && <CameraBar onDone={() => setSheet('visual')} />}
-              {!cameraEdit && !shapeEditing && (
+            ))}
+            {simple && (
+              <>
+                {!moreTools && (
+                  <button type="button" className="tool" onClick={() => setSheet('ideas')} title={t('Ötlet', 'Idea')}>
+                    <span className="tool-icon" aria-hidden="true">
+                      ✦
+                    </span>
+                    <span className="tool-label">{t('Ötlet', 'Idea')}</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  className="quick-fab"
-                  onClick={() => setSheet('quick')}
-                  aria-label={t('Gyors műveletek', 'Quick actions')}
-                  title={t('Gyors műveletek (Ctrl+K)', 'Quick actions (Ctrl+K)')}
+                  className="tool"
+                  aria-expanded={moreTools}
+                  onClick={() => setMoreTools((v) => !v)}
+                  title={moreTools ? t('Kevesebb', 'Fewer') : t('Több eszköz', 'More tools')}
                 >
-                  ⚡
+                  <span className="tool-icon" aria-hidden="true">
+                    {moreTools ? '‹' : '…'}
+                  </span>
+                  <span className="tool-label">{moreTools ? t('Kevesebb', 'Fewer') : t('Több', 'More')}</span>
                 </button>
-              )}
-              {tool === 'select' && !shapeEditing && (
-                <div className="stage-tools" role="toolbar" aria-label={t('Kijelölés módja', 'Selection mode')}>
-                  {/* Selection modes say what they do (spec: audit #16); the lasso explains itself while it is on. */}
-                  <button
-                    type="button"
-                    className="chip-btn"
-                    aria-pressed={lasso}
-                    onClick={() => ui.setLasso(!lasso)}
-                    title={t('Több elem kijelölése körberajzolással', 'Select several elements by drawing around them')}
-                  >
-                    ◌ {t('Bekerítés', 'Lasso')}
-                  </button>
-                  <button
-                    type="button"
-                    className="chip-btn"
-                    aria-pressed={snapOn}
-                    onClick={() => ui.setSnap(!snapOn)}
-                    title={t(`Mozgatáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while moving`)}
-                  >
-                    ⌗ {t('Rácsra igazítás', 'Snap to grid')}
-                  </button>
-                  {lasso && <p className="stage-hint">{t('Rajzolj kört az elemek köré.', 'Draw around the elements.')}</p>}
-                </div>
-              )}
-              {tool === 'plant' && (
-                <div className="stage-tools" role="toolbar" aria-label={t('Elhelyezés', 'Placing')}>
-                  <button
-                    type="button"
-                    className="chip-btn"
-                    aria-pressed={snapOn}
-                    onClick={() => ui.setSnap(!snapOn)}
-                    title={t(`Lerakáskor igazítás ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid while placing`)}
-                  >
-                    ⌗ {t('Rácsra igazítás', 'Snap to grid')}
-                  </button>
-                </div>
-              )}
-              {tool === 'drift' && (
-                <div className="stage-tools" role="toolbar" aria-label={t('Folt kiosztása', 'Drift layout')}>
-                  <button type="button" className="chip-btn" aria-pressed={driftPattern === 'staggered'} onClick={() => ui.setDriftPattern('staggered')}>
-                    {t('Eltolt rács', 'Staggered')}
-                  </button>
-                  <button type="button" className="chip-btn" aria-pressed={driftPattern === 'grid'} onClick={() => ui.setDriftPattern('grid')}>
-                    {t('Négyzetes', 'Grid')}
-                  </button>
-                </div>
-              )}
-              {tool === 'row' && (
-                <div className="stage-tools" role="toolbar" aria-label={t('Sor fajtája', 'Row type')}>
-                  <button type="button" className="chip-btn" aria-pressed={rowMode === 'line'} onClick={() => ui.setRowMode('line')}>
-                    {t('Egyenes', 'Straight')}
-                  </button>
-                  <button type="button" className="chip-btn" aria-pressed={rowMode === 'curve'} onClick={() => ui.setRowMode('curve')}>
-                    {t('Ív', 'Curve')}
-                  </button>
-                  <button type="button" className="chip-btn" aria-pressed={snapOn} onClick={() => ui.setSnap(!snapOn)}>
-                    {t('Mágnes', 'Snap')}
-                  </button>
-                </div>
-              )}
-              {tool === 'select' && <SelectionBar onProps={() => setSheet('props')} onReplace={openReplace} />}
-              <UndoNote />
-              {(tool === 'select' || tool === 'fixtures') && selectedFixture && area.fixtures.some((x) => x.id === selectedFixture) && (
-                <FixtureBar
-                  id={selectedFixture}
-                  label={(() => {
-                    const f = area.fixtures.find((x) => x.id === selectedFixture);
-                    return f ? localName(f.label) || FIXTURE_LABEL[f.type] : '';
-                  })()}
-                  onProps={() => setSheet('fixtures')}
-                />
-              )}
-            </>
-          ) : (
-            <div className="empty-stage">
-              <p>{t('Még nincs területed. Hozz létre egyet, és kezdjük a rajzolást.', 'You have no area yet. Create one and start drawing.')}</p>
-              <button type="button" className="btn btn-primary" onClick={() => setSheet('areas')}>
-                {t('Terület hozzáadása', 'Add an area')}
-              </button>
-            </div>
-          )}
-        </Suspense>
-      </main>
-
-      {(tool === 'plant' || tool === 'drift' || tool === 'row') && area && !page && !compare && (
-        <Suspense fallback={null}>
-          <PlantPalette onOpenDb={() => setSheet('plantdb')} onOpenFilters={() => setSheet('filters')} />
-        </Suspense>
-      )}
-      <Suspense fallback={null}>{tool === 'fixtures' && area && !page && !compare && !shapeEditing && <FixtureTools onList={() => setSheet('fixtures')} />}</Suspense>
-      <Suspense fallback={null}>{tool === 'season' && area && !page && !compare && <SeasonPanel area={area} plantDb={project.plantDb} />}</Suspense>
-
-      <nav className={`toolbar${simple && !moreTools ? ' is-simple' : ''}`} aria-label={t('Eszközök', 'Tools')}>
-        {TOOLS.filter((tb) => !simple || moreTools || SIMPLE_TOOLS.has(tb.id)).map((tb) => (
-          <button
-            key={tb.group ?? tb.id}
-            type="button"
-            className={`tool${tb.id === 'row' && !rowOk ? ' is-locked' : ''}`}
-            data-tool={tb.group ?? tb.id}
-            aria-pressed={tool === tb.id && (!tb.group || tb.group === fixtureGroup)}
-            disabled={!tb.ready}
-            title={tb.group ? GROUP_LABEL[tb.group] : TOOL_LABEL[tb.id]}
-            aria-label={tb.group ? GROUP_LABEL[tb.group] : undefined}
-            onClick={() => (tb.group ? ui.setFixtureGroup(tb.group) : tb.id === 'row' ? requireFeature('rowTool', () => ui.setTool(tb.id)) : ui.setTool(tb.id))}
-          >
-            <span className="tool-icon" aria-hidden="true">
-              {tb.id === 'row' && !rowOk ? '🔒' : tb.icon}
-            </span>
-            {tb.group ? (
-              <span className="tool-label">
-                <span className="tool-label-long">{GROUP_LABEL[tb.group]}</span>
-                <span className="tool-label-short">{GROUP_SHORT_LABEL[tb.group]}</span>
-              </span>
-            ) : (
-              <span className="tool-label">{TOOL_LABEL[tb.id]}</span>
+              </>
             )}
-          </button>
-        ))}
-        {simple && (
-          <>
-            {!moreTools && (
-              <button type="button" className="tool" onClick={() => setSheet('ideas')} title={t('Ötlet', 'Idea')}>
-                <span className="tool-icon" aria-hidden="true">
-                  ✦
-                </span>
-                <span className="tool-label">{t('Ötlet', 'Idea')}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              className="tool"
-              aria-expanded={moreTools}
-              onClick={() => setMoreTools((v) => !v)}
-              title={moreTools ? t('Kevesebb', 'Fewer') : t('Több eszköz', 'More tools')}
-            >
-              <span className="tool-icon" aria-hidden="true">
-                {moreTools ? '‹' : '…'}
-              </span>
-              <span className="tool-label">{moreTools ? t('Kevesebb', 'Fewer') : t('Több', 'More')}</span>
-            </button>
-          </>
-        )}
-      </nav>
+          </nav>
 
-      <Sheet
-        open={sheet === 'areas'}
-        onHelp={() => openHelp('areas')}
-        title={t('Területek', 'Areas')}
-        onClose={() => {
-          setNewArea(false);
-          setSheet(null);
-        }}
-      >
-        <Lazy when={sheet === 'areas'}>
-          <AreasPanel
-            key={newArea ? 'new' : 'list'}
-            startNew={newArea}
-            onDone={() => {
+          <Sheet
+            open={sheet === 'areas'}
+            onHelp={() => openHelp('areas')}
+            title={t('Területek', 'Areas')}
+            onClose={() => {
               setNewArea(false);
               setSheet(null);
             }}
-          />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'plantdb'} onHelp={() => openHelp('db')} title={t('Növényadatbázis', 'Plant database')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'plantdb'}>
-          <PlantDbPanel />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'props'} onHelp={() => openHelp('select')} title={t('Tulajdonságok', 'Properties')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'props'}>
-          <ItemProps plantDb={project.plantDb} onDone={() => setSheet(null)} onReplace={openReplace} />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'project'} onHelp={() => openHelp('project')} title={t('Projekt', 'Project')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'project'}>
-          <ProjectPanel
-            onPrint={startPrint}
-            onIntro={() => {
-              setSheet(null);
-              setCoach(true);
-            }}
-            onDone={() => setSheet(null)}
-            onVisual={() => setSheet('visual')}
-            onLegal={() => setSheet('legal')}
-          />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'quick'} title={t('Gyors műveletek', 'Quick actions')} onClose={() => setSheet(null)}>
-        <QuickPanel actions={quickActions} steps={steps} />
-      </Sheet>
-      <Sheet open={sheet === 'legal'} title={t('Jogi információk', 'Legal information')} onClose={() => setSheet(null)} wide>
-        <Lazy when={sheet === 'legal'}>
-          <LegalPanel />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'visual'} onHelp={() => openHelp('visual')} title={t('Látványterv', 'Visualisation')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'visual'}>
-          <VisualPanel
-            onPickCamera={() => {
-              setSheet(null);
-              ui.setTool('select');
-              ui.setCameraEdit(true);
-            }}
-          />
-        </Lazy>
-      </Sheet>
-      {coach && !sheet && <Coach onClose={() => setCoach(false)} />}
+          >
+            <Lazy when={sheet === 'areas'}>
+              <AreasPanel
+                key={newArea ? 'new' : 'list'}
+                startNew={newArea}
+                onDone={() => {
+                  setNewArea(false);
+                  setSheet(null);
+                }}
+              />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'plantdb'} onHelp={() => openHelp('db')} title={t('Növényadatbázis', 'Plant database')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'plantdb'}>
+              <PlantDbPanel />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'props'} onHelp={() => openHelp('select')} title={t('Tulajdonságok', 'Properties')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'props'}>
+              <ItemProps plantDb={project.plantDb} onDone={() => setSheet(null)} onReplace={openReplace} />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'project'} onHelp={() => openHelp('project')} title={t('Projekt', 'Project')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'project'}>
+              <ProjectPanel
+                onPrint={startPrint}
+                onIntro={() => {
+                  setSheet(null);
+                  setCoach(true);
+                }}
+                onDone={() => setSheet(null)}
+                onVisual={() => setSheet('visual')}
+                onLegal={() => setSheet('legal')}
+              />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'quick'} title={t('Gyors műveletek', 'Quick actions')} onClose={() => setSheet(null)}>
+            <QuickPanel actions={quickActions} steps={steps} />
+          </Sheet>
+          <Sheet open={sheet === 'legal'} title={t('Jogi információk', 'Legal information')} onClose={() => setSheet(null)} wide>
+            <Lazy when={sheet === 'legal'}>
+              <LegalPanel />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'visual'} onHelp={() => openHelp('visual')} title={t('Látványterv', 'Visualisation')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'visual'}>
+              <VisualPanel
+                onPickCamera={() => {
+                  setSheet(null);
+                  ui.setTool('select');
+                  ui.setCameraEdit(true);
+                }}
+              />
+            </Lazy>
+          </Sheet>
+          {coach && !sheet && <Coach onClose={() => setCoach(false)} />}
+          <Sheet open={sheet === 'filters'} onHelp={() => openHelp('db')} title={t('Növényszűrők', 'Plant filters')} onClose={() => setSheet(null)}>
+            <div className="form">
+              <PlantFilterForm />
+              <div className="form-actions">
+                <button type="button" className="btn btn-primary" onClick={() => setSheet(null)}>
+                  {t('Kész', 'Done')}
+                </button>
+              </div>
+            </div>
+          </Sheet>
+          <Sheet open={sheet === 'variants'} onHelp={() => openHelp('variants')} title={t('Változatok', 'Variants')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'variants'}>
+              <VariantsPanel onDone={() => setSheet(null)} onIdeas={() => setSheet('ideas')} onReplace={() => openReplace()} onVisual={() => setSheet('visual')} />
+            </Lazy>
+          </Sheet>
+          {/* In the planner the help is a panel: the plan stays visible while reading (audit #35). */}
+          <Sheet open={sheet === 'help'} title={t('Súgó', 'Help')} onClose={() => setSheet(null)} panel>
+            <Lazy when={sheet === 'help'}>
+              <HelpPanel section={helpAt} />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'replace'} onHelp={() => openHelp('replace')} title={t('Növény cseréje', 'Replace plants')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'replace'}>
+              <ReplacePanel key={replaceFrom ?? ''} from={replaceFrom} onDone={() => setSheet(null)} />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'ideas'} onHelp={() => openHelp('ideas')} title={t('Ötletgenerátor', 'Idea generator')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'ideas'}>
+              <IdeaPanel onDone={() => setSheet(null)} />
+            </Lazy>
+          </Sheet>
+          <Sheet
+            open={sheet === 'warnings'}
+            onHelp={() => openHelp('warnings')}
+            title={t(`Figyelmeztetések (${warnings.length})`, `Warnings (${warnings.length})`)}
+            onClose={() => setSheet(null)}
+          >
+            <WarningsPanel active={warnings} muted={muted} onJump={() => setSheet(null)} />
+          </Sheet>
+          <Sheet open={sheet === 'fixtures'} onHelp={() => openHelp('fixtures')} title={t('Rögzített elemek', 'Fixed elements')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'fixtures'}>
+              <FixturesPanel onDone={() => setSheet(null)} />
+            </Lazy>
+          </Sheet>
+          <Sheet open={sheet === 'view'} onHelp={() => openHelp('screen')} title={t('Nézet', 'View')} onClose={() => setSheet(null)}>
+            <div className="form">
+              <fieldset className="field-group">
+                <legend>{t('Gyakori', 'Common')}</legend>
+                {COMMON_LAYERS.map((k) => (
+                  <label key={k} className="check">
+                    <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
+                    <span>{LAYER_LABELS[k]}</span>
+                  </label>
+                ))}
+                <label className="check">
+                  <input type="checkbox" checked={snapOn} onChange={(e) => ui.setSnap(e.target.checked)} />
+                  <span>{t(`Mágnesezés ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}</span>
+                </label>
+                <label className="check">
+                  <input type="checkbox" checked={project.settings.wikiPhotos === true} onChange={(e) => useProject.getState().updateSettings({ wikiPhotos: e.target.checked })} />
+                  <span>{t('Növényfotók a Wikipédiáról', 'Plant photos from Wikipedia')}</span>
+                </label>
+                <p className="mono muted view-note">
+                  {t('A fotókhoz első alkalommal internet kell, és a Wikimedia látja az IP-címedet.', 'Photos need internet the first time, and Wikimedia sees your IP address.')}
+                </p>
+                <div className="lbl">{t('Növények mérete', 'Plant size')}</div>
+                <div className="seg">
+                  <label className="seg-item">
+                    <input type="radio" name="size" checked={project.settings.showMatureSize} onChange={() => useProject.getState().updateSettings({ showMatureSize: true })} />
+                    <span>{t('kifejlett', 'mature')}</span>
+                  </label>
+                  <label className="seg-item">
+                    <input type="radio" name="size" checked={!project.settings.showMatureSize} onChange={() => useProject.getState().updateSettings({ showMatureSize: false })} />
+                    <span>{t('ültetéskori', 'at planting')}</span>
+                  </label>
+                </div>
+              </fieldset>
+              <details className="field-group view-advanced">
+                <summary className="tier-summary">{t('Haladó: további rétegek', 'Advanced: more layers')}</summary>
+                {(Object.keys(LAYER_LABELS) as (keyof Layers)[])
+                  .filter((k) => !COMMON_LAYERS.includes(k))
+                  .map((k) => (
+                    <label key={k} className="check">
+                      <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
+                      <span>{LAYER_LABELS[k]}</span>
+                    </label>
+                  ))}
+              </details>
+              <fieldset className="field-group">
+                <legend>{t('Tervező mód', 'Plan style')}</legend>
+                <PlanStyleChoice />
+                <CanopyChoice />
+              </fieldset>
+              <div className="form-actions form-actions-start">
+                <button type="button" className="btn" onClick={() => setSheet('plantdb')}>
+                  {t('Növényadatbázis', 'Plant database')}
+                </button>
+                <button type="button" className="btn" onClick={() => setSheet('fixtures')}>
+                  {t('Rögzített elemek', 'Fixed elements')}
+                </button>
+                <button type="button" className="btn" onClick={() => setSheet('ideas')}>
+                  {t('✦ Ötletgenerátor', '✦ Idea generator')}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    ui.setPage('schedule');
+                    setSheet(null);
+                  }}
+                >
+                  {t('Menetrend és gondozás', 'Schedule and care')}
+                </button>
+              </div>
+              <fieldset className="field-group">
+                <legend>{t('Megjelenés', 'Appearance')}</legend>
+                <ThemeChoice />
+                <ReadingChoices />
+              </fieldset>
+              <fieldset className="field-group">
+                <legend>{t('Nyelv', 'Language')}</legend>
+                <div className="seg">
+                  {(['hu', 'en'] as Lang[]).map((l) => (
+                    <label key={l} className="seg-item">
+                      <input type="radio" name="lang" checked={getLang() === l} onChange={() => setLang(l)} />
+                      <span>{l === 'hu' ? 'Magyar' : 'English'}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </Sheet>
+          <Sheet open={sheet === 'keys'} title={t('Billentyűparancsok', 'Keyboard shortcuts')} onClose={() => setSheet(null)}>
+            <ShortcutList />
+          </Sheet>
+          <Sheet open={sheet === 'feedback'} title={t('Visszajelzés', 'Feedback')} onClose={() => setSheet(null)}>
+            <Lazy when={sheet === 'feedback'}>
+              <FeedbackPanel onDone={() => setSheet(null)} />
+            </Lazy>
+          </Sheet>
+        </div>
+      </SheetsInPanel.Provider>
       {print && printMod && <printMod.PrintView project={project} orientation={print} />}
-      <Sheet open={sheet === 'filters'} onHelp={() => openHelp('db')} title={t('Növényszűrők', 'Plant filters')} onClose={() => setSheet(null)}>
-        <div className="form">
-          <PlantFilterForm />
-          <div className="form-actions">
-            <button type="button" className="btn btn-primary" onClick={() => setSheet(null)}>
-              {t('Kész', 'Done')}
-            </button>
-          </div>
-        </div>
-      </Sheet>
-      <Sheet open={sheet === 'variants'} onHelp={() => openHelp('variants')} title={t('Változatok', 'Variants')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'variants'}>
-          <VariantsPanel onDone={() => setSheet(null)} onIdeas={() => setSheet('ideas')} onReplace={() => openReplace()} onVisual={() => setSheet('visual')} />
-        </Lazy>
-      </Sheet>
-      {/* In the planner the help is a panel: the plan stays visible while reading (audit #35). */}
-      <Sheet open={sheet === 'help'} title={t('Súgó', 'Help')} onClose={() => setSheet(null)} panel>
-        <Lazy when={sheet === 'help'}>
-          <HelpPanel section={helpAt} />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'replace'} onHelp={() => openHelp('replace')} title={t('Növény cseréje', 'Replace plants')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'replace'}>
-          <ReplacePanel key={replaceFrom ?? ''} from={replaceFrom} onDone={() => setSheet(null)} />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'ideas'} onHelp={() => openHelp('ideas')} title={t('Ötletgenerátor', 'Idea generator')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'ideas'}>
-          <IdeaPanel onDone={() => setSheet(null)} />
-        </Lazy>
-      </Sheet>
-      <Sheet
-        open={sheet === 'warnings'}
-        onHelp={() => openHelp('warnings')}
-        title={t(`Figyelmeztetések (${warnings.length})`, `Warnings (${warnings.length})`)}
-        onClose={() => setSheet(null)}
-      >
-        <WarningsPanel active={warnings} muted={muted} onJump={() => setSheet(null)} />
-      </Sheet>
-      <Sheet open={sheet === 'fixtures'} onHelp={() => openHelp('fixtures')} title={t('Rögzített elemek', 'Fixed elements')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'fixtures'}>
-          <FixturesPanel onDone={() => setSheet(null)} />
-        </Lazy>
-      </Sheet>
-      <Sheet open={sheet === 'view'} onHelp={() => openHelp('screen')} title={t('Nézet', 'View')} onClose={() => setSheet(null)}>
-        <div className="form">
-          <fieldset className="field-group">
-            <legend>{t('Gyakori', 'Common')}</legend>
-            {COMMON_LAYERS.map((k) => (
-              <label key={k} className="check">
-                <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
-                <span>{LAYER_LABELS[k]}</span>
-              </label>
-            ))}
-            <label className="check">
-              <input type="checkbox" checked={snapOn} onChange={(e) => ui.setSnap(e.target.checked)} />
-              <span>{t(`Mágnesezés ${SNAP_CM} cm-es rácsra`, `Snap to a ${SNAP_CM} cm grid`)}</span>
-            </label>
-            <label className="check">
-              <input type="checkbox" checked={project.settings.wikiPhotos === true} onChange={(e) => useProject.getState().updateSettings({ wikiPhotos: e.target.checked })} />
-              <span>{t('Növényfotók a Wikipédiáról', 'Plant photos from Wikipedia')}</span>
-            </label>
-            <p className="mono muted view-note">
-              {t('A fotókhoz első alkalommal internet kell, és a Wikimedia látja az IP-címedet.', 'Photos need internet the first time, and Wikimedia sees your IP address.')}
-            </p>
-            <div className="lbl">{t('Növények mérete', 'Plant size')}</div>
-            <div className="seg">
-              <label className="seg-item">
-                <input type="radio" name="size" checked={project.settings.showMatureSize} onChange={() => useProject.getState().updateSettings({ showMatureSize: true })} />
-                <span>{t('kifejlett', 'mature')}</span>
-              </label>
-              <label className="seg-item">
-                <input type="radio" name="size" checked={!project.settings.showMatureSize} onChange={() => useProject.getState().updateSettings({ showMatureSize: false })} />
-                <span>{t('ültetéskori', 'at planting')}</span>
-              </label>
-            </div>
-          </fieldset>
-          <details className="field-group view-advanced">
-            <summary className="tier-summary">{t('Haladó: további rétegek', 'Advanced: more layers')}</summary>
-            {(Object.keys(LAYER_LABELS) as (keyof Layers)[])
-              .filter((k) => !COMMON_LAYERS.includes(k))
-              .map((k) => (
-                <label key={k} className="check">
-                  <input type="checkbox" checked={layers[k]} onChange={(e) => ui.setLayer(k, e.target.checked)} />
-                  <span>{LAYER_LABELS[k]}</span>
-                </label>
-              ))}
-          </details>
-          <fieldset className="field-group">
-            <legend>{t('Tervező mód', 'Plan style')}</legend>
-            <PlanStyleChoice />
-            <CanopyChoice />
-          </fieldset>
-          <div className="form-actions form-actions-start">
-            <button type="button" className="btn" onClick={() => setSheet('plantdb')}>
-              {t('Növényadatbázis', 'Plant database')}
-            </button>
-            <button type="button" className="btn" onClick={() => setSheet('fixtures')}>
-              {t('Rögzített elemek', 'Fixed elements')}
-            </button>
-            <button type="button" className="btn" onClick={() => setSheet('ideas')}>
-              {t('✦ Ötletgenerátor', '✦ Idea generator')}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                ui.setPage('schedule');
-                setSheet(null);
-              }}
-            >
-              {t('Menetrend és gondozás', 'Schedule and care')}
-            </button>
-          </div>
-          <fieldset className="field-group">
-            <legend>{t('Megjelenés', 'Appearance')}</legend>
-            <ThemeChoice />
-            <ReadingChoices />
-          </fieldset>
-          <fieldset className="field-group">
-            <legend>{t('Nyelv', 'Language')}</legend>
-            <div className="seg">
-              {(['hu', 'en'] as Lang[]).map((l) => (
-                <label key={l} className="seg-item">
-                  <input type="radio" name="lang" checked={getLang() === l} onChange={() => setLang(l)} />
-                  <span>{l === 'hu' ? 'Magyar' : 'English'}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-      </Sheet>
-      <Sheet open={sheet === 'keys'} title={t('Billentyűparancsok', 'Keyboard shortcuts')} onClose={() => setSheet(null)}>
-        <ShortcutList />
-      </Sheet>
-      <Sheet open={sheet === 'feedback'} title={t('Visszajelzés', 'Feedback')} onClose={() => setSheet(null)}>
-        <Lazy when={sheet === 'feedback'}>
-          <FeedbackPanel onDone={() => setSheet(null)} />
-        </Lazy>
-      </Sheet>
       <LockedSheet />
     </div>
   );

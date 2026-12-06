@@ -2,6 +2,15 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.10.0 – 2026-12-06
+
+Desktop layout (the last item of the usability review):
+
+- **Three columns on a computer**: in a window wider than 1100 pixels the toolbar moves to the left (upright, with the names), the plan sits in the middle and a fixed panel on the right.
+- **The right-hand panel follows the tool**: the palette for Plant, Drift and Row (the cards in rows), the elements for Surfaces and Objects, the season buttons and the slider for Season, and for Select the selection’s actions and details together; with nothing selected, the warnings.
+- **Windows open in the panel**: View, Project, Warnings, Help and the other windows appear in the right-hand column and do not cover the plan; **Esc** closes them.
+- **No change on phones and tablets**: below 1100 pixels (a tablet held upright, for example) everything stays as it was.
+
 ## 0.9.6 – 2026-12-06
 
 Usability fixes, fourth round:
