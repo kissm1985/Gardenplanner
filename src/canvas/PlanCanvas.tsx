@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from 'react';
+import { WIDE_QUERY } from '../ui/app/wide';
 import { track } from '../engine/analytics';
 import { centroid, dist, pointInPolygon, polygonArea, simplify, snap } from '../model/geometry';
 import { effectivePlant, plantMap } from '../model/plants';
@@ -557,11 +558,18 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     if (id) {
       useUi.getState().backToSelect();
       useUi.getState().selectFixture(id);
+      // On the desktop layout the details are already open in the right-hand panel.
+      const wide = typeof window.matchMedia === 'function' && window.matchMedia(WIDE_QUERY).matches;
       hint(
-        t(
-          `${FIXTURE_LABEL[f.type]} hozzáadva. Húzással mozgathatod, a sarkánál méretezheted; pontos adatok az Adatok gombbal.`,
-          `${FIXTURE_LABEL[f.type]} added. Drag to move it, resize it at its corner; exact values under Details.`,
-        ),
+        wide
+          ? t(
+              `${FIXTURE_LABEL[f.type]} hozzáadva. Húzással mozgathatod, a sarkánál méretezheted; a pontos adatai a jobb oldali panelben.`,
+              `${FIXTURE_LABEL[f.type]} added. Drag to move it, resize it at its corner; its exact values are in the right-hand panel.`,
+            )
+          : t(
+              `${FIXTURE_LABEL[f.type]} hozzáadva. Húzással mozgathatod, a sarkánál méretezheted; pontos adatok az Adatok gombbal.`,
+              `${FIXTURE_LABEL[f.type]} added. Drag to move it, resize it at its corner; exact values under Details.`,
+            ),
       );
     }
   };

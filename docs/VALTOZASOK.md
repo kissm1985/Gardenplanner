@@ -2,6 +2,10 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.10.1 – 2026-12-06
+
+- **Rögzített elemek az asztali panelben**: számítógépen, széles ablakban egy kijelölt fal, gyep, fa vagy más rögzített elem adatai (típus, felirat, szín, hely, méret) és a **Törlés** a jobb oldali panelben jelennek meg; a rajz alján lebegő sáv és a felugró ablak ilyenkor nem kell. A tippek ennek megfelelően a panelre utalnak. Telefonon nincs változás.
+
 ## 0.10.0 – 2026-12-06
 
 Asztali elrendezés (a használhatósági felmérés utolsó pontja):
