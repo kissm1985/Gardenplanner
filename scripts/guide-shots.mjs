@@ -92,9 +92,9 @@ await shot('08-evszak', async () =>
     .click()
     .catch(() => {}),
 );
-await shot('09-negy-evszak', async () => page.getByRole('button', { name: L('4 egymás mellett', '4 side by side') }).click());
+await shot('09-negy-evszak', async () => page.getByRole('button', { name: L('4 évszak egymás mellett', '4 seasons side by side') }).click());
 await page
-  .getByRole('button', { name: L('4 egymás mellett', '4 side by side') })
+  .getByRole('button', { name: L('4 évszak egymás mellett', '4 seasons side by side') })
   .click()
   .catch(() => {});
 await page.getByRole('button', { name: L('Kijelölés', 'Select'), exact: true }).click();

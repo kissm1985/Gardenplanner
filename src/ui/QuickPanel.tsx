@@ -31,26 +31,7 @@ export function QuickPanel({ actions, steps }: { actions: QuickAction[]; steps: 
 
   return (
     <div className="form quick-panel">
-      {done < steps.length && !q && (
-        <fieldset className="field-group">
-          <legend>{t(`Az első terv lépései · ${done}/${steps.length}`, `Steps of a first plan · ${done}/${steps.length}`)}</legend>
-          <ol className="quick-steps">
-            {steps.map((s) => (
-              <li key={s.id} className={s.done ? 'is-done' : ''}>
-                <span className="quick-check" aria-hidden="true">
-                  {s.done ? '✓' : ''}
-                </span>
-                <span className="quick-step-label">{s.label}</span>
-                {!s.done && (
-                  <button type="button" className="btn btn-small" onClick={s.run}>
-                    {t('Mehet', 'Go')}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ol>
-        </fieldset>
-      )}
+      {/* The search comes first: most people know what they want to do. */}
       <input
         type="search"
         className="palette-search"
@@ -60,6 +41,34 @@ export function QuickPanel({ actions, steps }: { actions: QuickAction[]; steps: 
         aria-label={t('Művelet keresése', 'Search actions')}
         autoFocus
       />
+      {done < steps.length && !q && (
+        <fieldset className="field-group">
+          <legend>{t(`Az első terv lépései · ${done}/${steps.length}`, `Steps of a first plan · ${done}/${steps.length}`)}</legend>
+          <ol className="quick-steps">
+            {steps.map((s) => (
+              <li key={s.id} className={s.done ? 'is-done' : ''}>
+                {/* The whole row is the button; a done step is plain text. */}
+                {s.done ? (
+                  <span className="quick-step">
+                    <span className="quick-check" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span className="quick-step-label">{s.label}</span>
+                  </span>
+                ) : (
+                  <button type="button" className="quick-step" onClick={s.run}>
+                    <span className="quick-check" aria-hidden="true" />
+                    <span className="quick-step-label">{s.label}</span>
+                    <span className="quick-go" aria-hidden="true">
+                      ›
+                    </span>
+                  </button>
+                )}
+              </li>
+            ))}
+          </ol>
+        </fieldset>
+      )}
       <ul className="quick-list">
         {shown.map((a) => (
           <li key={a.id}>

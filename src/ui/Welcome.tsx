@@ -15,6 +15,7 @@ import { AUTHOR, copyrightLine } from './About';
 import { Logo } from './Logo';
 import { BackupReminder } from './app/bars';
 import { toggleTheme, useTheme } from './theme';
+import { WhatsNew } from './WhatsNew';
 
 // The example plans (data and thumbnails) load right after the start page.
 const ExamplePlans = lazy(() => import('./ExamplePlans').then((m) => ({ default: m.ExamplePlans })));
@@ -114,6 +115,7 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
         <>
           {/* The same gentle backup reminder as in the planner (only when the plan has no recent backup). */}
           {returning && <BackupReminder />}
+          <WhatsNew />
           {returning && currentArea && (
             // Not a project card: a shortcut back to the last area, above the blocks and styled apart (0.9.1).
             <button type="button" className="home-continue" onClick={() => open(currentArea.id)}>
@@ -146,7 +148,12 @@ export function Welcome({ onHelp }: { onHelp: () => void }) {
               </p>
             )}
             {newName == null ? (
-              <button type="button" className="btn btn-primary btn-small home-new-project" onClick={askProjectName}>
+              <button
+                type="button"
+                // With a Continue shortcut above, that is the main action; a new project is the secondary one.
+                className={`btn ${returning && currentArea ? '' : 'btn-primary '}btn-small home-new-project`}
+                onClick={askProjectName}
+              >
                 {t('+ Új projekt', '+ New project')}
               </button>
             ) : (

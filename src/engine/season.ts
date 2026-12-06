@@ -83,5 +83,7 @@ export function seasonSummary(plants: Plant[], month: number) {
   return {
     blooming: plants.filter((p) => p.bloomMonths.includes(month)),
     winter: s === 3 ? plants.filter((p) => p.winterInterest) : [],
+    /** Shown faded and smaller in winter: no winter interest (deciduous, cut back). */
+    dormant: s === 3 ? plants.filter((p) => !p.winterInterest) : [],
   };
 }

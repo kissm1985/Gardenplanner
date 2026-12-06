@@ -17,10 +17,14 @@ function usedPlants(area: Area, plantDb: Plant[]) {
 const names = (ps: Plant[]) => ps.map((p) => plantName(p).toLowerCase()).join(', ');
 
 function hint(ps: Plant[], month: number): string {
-  const { blooming, winter } = seasonSummary(ps, month);
+  const { blooming, winter, dormant } = seasonSummary(ps, month);
   const parts: string[] = [];
   if (blooming.length) parts.push(t(`Virágzik: ${names(blooming)}.`, `In bloom: ${names(blooming)}.`));
   if (winter.length) parts.push(t(`Télen is díszít: ${names(winter)}.`, `Winter interest: ${names(winter)}.`));
+  if (dormant.length)
+    parts.push(
+      t(`Halvány, kisebb foltok: télen nincs lombjuk vagy visszavágják őket (${names(dormant)}).`, `Faded, smaller marks: no leaves in winter, or cut back (${names(dormant)}).`),
+    );
   if (!parts.length)
     parts.push(
       ps.length
@@ -46,7 +50,7 @@ export function SeasonPanel({ area, plantDb }: { area: Area; plantDb: Plant[] })
           </button>
         ))}
         <button type="button" className="chip-btn" aria-pressed={fourUp} onClick={() => ui.setFourUp(!fourUp)}>
-          {t('4 egymás mellett', '4 side by side')}
+          {t('4 évszak egymás mellett', '4 seasons side by side')}
         </button>
       </div>
       {!fourUp && (

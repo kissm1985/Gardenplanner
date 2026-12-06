@@ -44,6 +44,8 @@ export const HELP_SECTION: Partial<Record<Tool, HelpKey>> = {
   list: 'list',
 };
 
+/** The layers people switch most; the View sheet shows these first and folds the rest under Advanced. */
+export const COMMON_LAYERS: (keyof Layers)[] = ['plants', 'dimensions', 'grid', 'warnings'];
 export const LAYER_LABELS: Record<keyof Layers, string> = labels({
   background: ['Háttérkép', 'Background image'],
   warnings: ['Figyelmeztetések', 'Warnings'],

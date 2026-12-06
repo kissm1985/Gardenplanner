@@ -4,8 +4,13 @@ import notesEn from '../../docs/CHANGELOG.md?raw';
 import notesHu from '../../docs/VALTOZASOK.md?raw';
 import { getLang } from '../i18n';
 import { markdownToHtml } from './markdown';
+import { latestSection } from './versionSeen';
 
-export function ReleaseNotes() {
-  const html = useMemo(() => markdownToHtml(getLang() === 'en' ? notesEn : notesHu, (s) => s), []);
+/** All release notes, or only the newest version's section (the what's-new note after an update). */
+export function ReleaseNotes({ latest = false }: { latest?: boolean }) {
+  const html = useMemo(() => {
+    const md = getLang() === 'en' ? notesEn : notesHu;
+    return markdownToHtml(latest ? latestSection(md) : md, (s) => s);
+  }, [latest]);
   return <div className="guide release-notes" dangerouslySetInnerHTML={{ __html: html }} />;
 }
