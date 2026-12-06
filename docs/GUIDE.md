@@ -324,9 +324,9 @@ Tap the round number in the top bar to open the **list**. Tapping a warning jump
 
 ## 9. Plant database and filters
 
-The database has 146 species: perennials, grasses, ground covers, shrubs, hedge plants, spreading evergreens and trees. Open it with *View → Plant database*, or the **Database** button in the palette.
+The database has 215 species: perennials, grasses, ground covers, shrubs, hedge plants, spreading evergreens, trees, fruit, vegetables, herbs, bulbs and Mediterranean container plants. Open it with *View → Plant database*, or the **Database** button in the palette.
 
-- **Pictograms**: all 146 built-in species have a side-view and a top-view drawing. The side view shows in the palette, the database, the pickers and the info card (with the code), the top view on the plan in concept plan mode. An own plant can use a similar species’ drawing (*Pictogram* field).
+- **Pictograms**: all 215 built-in species have a side-view and a top-view drawing. The side view shows in the palette, the database, the pickers and the info card (with the code), the top view on the plan in concept plan mode. An own plant can use a similar species’ drawing (*Pictogram* field).
 - **Edit**: tap a plant to change any of its data: name, code, size, spacing, needs, flowering, colours, price, pot size, photo, pictogram, notes. Tap the “to check ✓” label to mark that you have checked it. Each plant has an English and a Hungarian name and texts; the other language is in the box at the bottom.
 - **+ New plant**: add your own plant; the code is suggested from the name.
 - **Data check**: on a plant’s form you can give the **data source** and the **last checked** date; *All checked* clears every “to check” mark. **List of values to check (CSV)** collects the values still to check, per species and field, with an empty “correct value” column for an expert review.

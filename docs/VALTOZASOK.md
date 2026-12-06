@@ -2,6 +2,17 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.11.0 – 2026-12-06
+
+Bővült a növényadatbázis a piackutatásban talált, de eddig hiányzó fajokkal (171 → 215 faj):
+
+- **21 gyümölcs**: csemegeszőlő, füge, cseresznye, dió, gránátalma, kivi, őszibarack, kajszi, tüskétlen szeder, köszméte, mandula, szilva, birs, mogyoró, szelídgesztenye, homoktövis, goji, mézbogyó, datolyaszilva, naspolya, nektarin – szüreti és ültetési hónappal, porzófajta-jelöléssel, ahol kell.
+- **10 mediterrán és dézsás faj**: citromfa, kumkvat, kenderpálma, törpepálma, olajfa, leander, agávé, cikász, selyemmirtusz, babér. A fagyérzékenyek megjegyzése megmondja, mit kell velük télen tenni (*télre bevinni* vagy *télvédelem kell*).
+- **13 díszfaj**: bazsarózsa, tulipán, iszalag, liliom, bambusz, jácint, krókusz, dália, kardvirág, azálea, pampafű, pálmaliliom, orgona.
+- **Mérgezőség**: a leander és a cikász mérgező jelölést kapott; minden új faj méretei, igényei, ára és mérgezősége *ellenőrizendő* jelölésű, a forrás a piackutatás.
+- **Dió**: növényként is választható; a juglonzónához továbbra is a *Diófa* objektumot kell használni, ezt a megjegyzése is mondja.
+- **Piktogramok**: mind a 44 új faj saját oldal- és felülnézeti rajzot kapott (gyümölcsfa, pálma, rozetta, futó, hagymás, díszfű). A régi projektek a megnyitáskor megkapják az új fajokat; a saját módosítások és a törölt fajok érintetlenek maradnak.
+
 ## 0.10.1 – 2026-12-06
 
 - **Rögzített elemek az asztali panelben**: számítógépen, széles ablakban egy kijelölt fal, gyep, fa vagy más rögzített elem adatai (típus, felirat, szín, hely, méret) és a **Törlés** a jobb oldali panelben jelennek meg; a rajz alján lebegő sáv és a felugró ablak ilyenkor nem kell. A tippek ennek megfelelően a panelre utalnak. Telefonon nincs változás.

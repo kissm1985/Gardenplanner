@@ -324,9 +324,9 @@ A felső sáv kerek számára koppintva nyílik a **lista**. Egy figyelmeztetés
 
 ## 9. Növényadatbázis és szűrők
 
-Az adatbázisban 146 faj van: évelők, díszfüvek, talajtakarók, cserjék, sövénynövények, terülő örökzöldek és fák. Megnyitása: *Nézet → Növényadatbázis*, vagy a palettán az **Adatbázis** gomb.
+Az adatbázisban 215 faj van: évelők, díszfüvek, talajtakarók, cserjék, sövénynövények, terülő örökzöldek, fák, gyümölcsök, zöldségek, fűszernövények, hagymás virágok és dézsás mediterrán növények. Megnyitása: *Nézet → Növényadatbázis*, vagy a palettán az **Adatbázis** gomb.
 
-- **Piktogramok**: mind a 146 beépített fajnak van oldalnézeti és felülnézeti rajza. Az oldalnézet a palettán, az adatbázisban, a választókban és az infókártyán látszik (mellette a kód), a felülnézet koncepcióterv-módban a rajzon. Saját növényhez a *Piktogram* mezőben egy hasonló faj rajza választható.
+- **Piktogramok**: mind a 215 beépített fajnak van oldalnézeti és felülnézeti rajza. Az oldalnézet a palettán, az adatbázisban, a választókban és az infókártyán látszik (mellette a kód), a felülnézet koncepcióterv-módban a rajzon. Saját növényhez a *Piktogram* mezőben egy hasonló faj rajza választható.
 - **Szerkesztés**: egy növényre koppintva minden adata módosítható: név, kód, méret, tőtáv, igények, virágzás, színek, ár, kiszerelés, fotó, piktogram, megjegyzés. Az „ellenőrizendő ✓” címkére koppintva jelölöd, hogy utánanéztél.
 - **+ Új növény**: saját növény felvétele; a kódot a név alapján javasolja.
 - **Import és export**: JSON és CSV. A CSV Excelben, Google Táblázatban szerkeszthető, és visszatölthető. Az `=`, `+`, `-` vagy `@` jellel kezdődő szövegek elé aposztróf kerül, hogy az Excel ne futtassa őket képletként; visszatöltéskor ez eltűnik.

@@ -1,0 +1,5327 @@
+{
+  "set": "Planterra növénypiktogramok",
+  "version": "1.1",
+  "species": 215,
+  "files": 430,
+  "viewBox": "0 0 128 128",
+  "items": [
+    {
+      "code": "AC",
+      "nameHu": "Törpe japán juhar",
+      "nameLat": "Acer palmatum 'Shaina'",
+      "maxHeightCm": 180,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac"
+      ],
+      "files": {
+        "side": "side/AC.svg",
+        "top": "top/AC.svg"
+      },
+      "sprite": {
+        "side": "plant-AC-oldalnezet",
+        "top": "plant-AC-felulnezet"
+      }
+    },
+    {
+      "code": "AG",
+      "nameHu": "Ánizsizsóp",
+      "nameLat": "Agastache 'Blue Fortune'",
+      "maxHeightCm": 80,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/AG.svg",
+        "top": "top/AG.svg"
+      },
+      "sprite": {
+        "side": "plant-AG-oldalnezet",
+        "top": "plant-AG-felulnezet"
+      }
+    },
+    {
+      "code": "AH",
+      "nameHu": "Őszi szellőrózsa",
+      "nameLat": "Anemone × hybrida 'Honorine Jobert'",
+      "maxHeightCm": 90,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/AH.svg",
+        "top": "top/AH.svg"
+      },
+      "sprite": {
+        "side": "plant-AH-oldalnezet",
+        "top": "plant-AH-felulnezet"
+      }
+    },
+    {
+      "code": "AJ",
+      "nameHu": "Selyemakác",
+      "nameLat": "Albizia julibrissin",
+      "maxHeightCm": 600,
+      "spreadCm": 700,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/AJ.svg",
+        "top": "top/AJ.svg"
+      },
+      "sprite": {
+        "side": "plant-AJ-oldalnezet",
+        "top": "plant-AJ-felulnezet"
+      }
+    },
+    {
+      "code": "AK",
+      "nameHu": "Vérjuhar",
+      "nameLat": "Acer platanoides 'Crimson King'",
+      "maxHeightCm": 1500,
+      "spreadCm": 1000,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac"
+      ],
+      "files": {
+        "side": "side/AK.svg",
+        "top": "top/AK.svg"
+      },
+      "sprite": {
+        "side": "plant-AK-oldalnezet",
+        "top": "plant-AK-felulnezet"
+      }
+    },
+    {
+      "code": "AL",
+      "nameHu": "Puha palástfű",
+      "nameLat": "Alchemilla mollis",
+      "maxHeightCm": 40,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#9b77c5",
+        "#a8bda3",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/AL.svg",
+        "top": "top/AL.svg"
+      },
+      "sprite": {
+        "side": "plant-AL-oldalnezet",
+        "top": "plant-AL-felulnezet"
+      }
+    },
+    {
+      "code": "AM",
+      "nameHu": "Közönséges cickafark",
+      "nameLat": "Achillea millefolium",
+      "maxHeightCm": 60,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/AM.svg",
+        "top": "top/AM.svg"
+      },
+      "sprite": {
+        "side": "plant-AM-oldalnezet",
+        "top": "plant-AM-felulnezet"
+      }
+    },
+    {
+      "code": "AN",
+      "nameHu": "Fekete berkenye",
+      "nameLat": "Aronia melanocarpa",
+      "category": "fruit",
+      "maxHeightCm": 200,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#3a2a3a",
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/AN.svg",
+        "top": "top/AN.svg"
+      },
+      "sprite": {
+        "side": "plant-AN-oldalnezet",
+        "top": "plant-AN-felulnezet"
+      }
+    },
+    {
+      "code": "AO",
+      "nameHu": "Oszlopos alma",
+      "nameLat": "Malus domestica (oszlopos fajta)",
+      "category": "fruit",
+      "maxHeightCm": 250,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#7a5a3a",
+        "#8a7a5a",
+        "#c9483a"
+      ],
+      "files": {
+        "side": "side/AO.svg",
+        "top": "top/AO.svg"
+      },
+      "sprite": {
+        "side": "plant-AO-oldalnezet",
+        "top": "plant-AO-felulnezet"
+      }
+    },
+    {
+      "code": "AP",
+      "nameHu": "Díszhagyma",
+      "nameLat": "Allium 'Purple Sensation'",
+      "maxHeightCm": 70,
+      "spreadCm": 15,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#9161b4",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#bda0d2",
+        "#c6d4cc",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/AP.svg",
+        "top": "top/AP.svg"
+      },
+      "sprite": {
+        "side": "plant-AP-oldalnezet",
+        "top": "plant-AP-felulnezet"
+      }
+    },
+    {
+      "code": "AR",
+      "nameHu": "Pázsitszegfű",
+      "nameLat": "Armeria maritima 'Splendens'",
+      "maxHeightCm": 25,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#dc88aa",
+        "#eab8cc"
+      ],
+      "files": {
+        "side": "side/AR.svg",
+        "top": "top/AR.svg"
+      },
+      "sprite": {
+        "side": "plant-AR-oldalnezet",
+        "top": "plant-AR-felulnezet"
+      }
+    },
+    {
+      "code": "AS",
+      "nameHu": "Tollbuga",
+      "nameLat": "Astilbe × arendsii",
+      "maxHeightCm": 60,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4",
+        "#d4ad5e",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/AS.svg",
+        "top": "top/AS.svg"
+      },
+      "sprite": {
+        "side": "plant-AS-oldalnezet",
+        "top": "plant-AS-felulnezet"
+      }
+    },
+    {
+      "code": "AU",
+      "nameHu": "Pázsitviola",
+      "nameLat": "Aubrieta × cultorum",
+      "maxHeightCm": 10,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#9161b4",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/AU.svg",
+        "top": "top/AU.svg"
+      },
+      "sprite": {
+        "side": "plant-AU-oldalnezet",
+        "top": "plant-AU-felulnezet"
+      }
+    },
+    {
+      "code": "AV",
+      "nameHu": "Amerikai agávé",
+      "nameLat": "Agave americana",
+      "maxHeightCm": 120,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#6c8383",
+        "#7f9a9a"
+      ],
+      "files": {
+        "side": "side/AV.svg",
+        "top": "top/AV.svg"
+      },
+      "sprite": {
+        "side": "plant-AV-oldalnezet",
+        "top": "plant-AV-felulnezet"
+      }
+    },
+    {
+      "code": "AZ",
+      "nameHu": "Japán azálea",
+      "nameLat": "Rhododendron (japán azálea)",
+      "maxHeightCm": 80,
+      "spreadCm": 100,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#e85a8a"
+      ],
+      "files": {
+        "side": "side/AZ.svg",
+        "top": "top/AZ.svg"
+      },
+      "sprite": {
+        "side": "plant-AZ-oldalnezet",
+        "top": "plant-AZ-felulnezet"
+      }
+    },
+    {
+      "code": "BA",
+      "nameHu": "Bokorbab",
+      "nameLat": "Phaseolus vulgaris (bokor)",
+      "category": "vegetable",
+      "maxHeightCm": 50,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#5f7e50",
+        "#6c8f5a",
+        "#6f9a5a",
+        "#7fa86a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/BA.svg",
+        "top": "top/BA.svg"
+      },
+      "sprite": {
+        "side": "plant-BA-oldalnezet",
+        "top": "plant-BA-felulnezet"
+      }
+    },
+    {
+      "code": "BB",
+      "nameHu": "Japán borbolya",
+      "nameLat": "Berberis thunbergii 'Atropurpurea Nana'",
+      "maxHeightCm": 60,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/BB.svg",
+        "top": "top/BB.svg"
+      },
+      "sprite": {
+        "side": "plant-BB-oldalnezet",
+        "top": "plant-BB-felulnezet"
+      }
+    },
+    {
+      "code": "BD",
+      "nameHu": "Nyáriorgona",
+      "nameLat": "Buddleja davidii 'Nanho Blue'",
+      "maxHeightCm": 180,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#7599d6",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/BD.svg",
+        "top": "top/BD.svg"
+      },
+      "sprite": {
+        "side": "plant-BD-oldalnezet",
+        "top": "plant-BD-felulnezet"
+      }
+    },
+    {
+      "code": "BE",
+      "nameHu": "Bőrlevelű bergénia",
+      "nameLat": "Bergenia cordifolia",
+      "maxHeightCm": 45,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4af4b",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/BE.svg",
+        "top": "top/BE.svg"
+      },
+      "sprite": {
+        "side": "plant-BE-oldalnezet",
+        "top": "plant-BE-felulnezet"
+      }
+    },
+    {
+      "code": "BG",
+      "nameHu": "Bordó japán juhar",
+      "nameLat": "Acer palmatum 'Bloodgood'",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac"
+      ],
+      "files": {
+        "side": "side/BG.svg",
+        "top": "top/BG.svg"
+      },
+      "sprite": {
+        "side": "plant-BG-oldalnezet",
+        "top": "plant-BG-felulnezet"
+      }
+    },
+    {
+      "code": "BI",
+      "nameHu": "Birs",
+      "nameLat": "Cydonia oblonga",
+      "category": "fruit",
+      "maxHeightCm": 400,
+      "spreadCm": 350,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#e0c83a"
+      ],
+      "files": {
+        "side": "side/BI.svg",
+        "top": "top/BI.svg"
+      },
+      "sprite": {
+        "side": "plant-BI-oldalnezet",
+        "top": "plant-BI-felulnezet"
+      }
+    },
+    {
+      "code": "BM",
+      "nameHu": "Ernyős bambusz (nem terjedő)",
+      "nameLat": "Fargesia murielae",
+      "maxHeightCm": 300,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#5a833f",
+        "#6a9a4a",
+        "#8aa060"
+      ],
+      "files": {
+        "side": "side/BM.svg",
+        "top": "top/BM.svg"
+      },
+      "sprite": {
+        "side": "plant-BM-oldalnezet",
+        "top": "plant-BM-felulnezet"
+      }
+    },
+    {
+      "code": "BR",
+      "nameHu": "Kaukázusi nefelejcs",
+      "nameLat": "Brunnera macrophylla 'Jack Frost'",
+      "maxHeightCm": 40,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#7599d6",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c3d0c2",
+        "#c6d4cc",
+        "#c9d5c8",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/BR.svg",
+        "top": "top/BR.svg"
+      },
+      "sprite": {
+        "side": "plant-BR-oldalnezet",
+        "top": "plant-BR-felulnezet"
+      }
+    },
+    {
+      "code": "BT",
+      "nameHu": "Vérborbolya (sövény)",
+      "nameLat": "Berberis thunbergii 'Atropurpurea'",
+      "maxHeightCm": 150,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/BT.svg",
+        "top": "top/BT.svg"
+      },
+      "sprite": {
+        "side": "plant-BT-oldalnezet",
+        "top": "plant-BT-felulnezet"
+      }
+    },
+    {
+      "code": "BU",
+      "nameHu": "Himalájai nyír",
+      "nameLat": "Betula utilis 'Doorenbos'",
+      "maxHeightCm": 1200,
+      "spreadCm": 600,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#6b746c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d7d7bf"
+      ],
+      "files": {
+        "side": "side/BU.svg",
+        "top": "top/BU.svg"
+      },
+      "sprite": {
+        "side": "plant-BU-oldalnezet",
+        "top": "plant-BU-felulnezet"
+      }
+    },
+    {
+      "code": "BX",
+      "nameHu": "Puszpáng",
+      "nameLat": "Buxus sempervirens",
+      "maxHeightCm": 60,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/BX.svg",
+        "top": "top/BX.svg"
+      },
+      "sprite": {
+        "side": "plant-BX-oldalnezet",
+        "top": "plant-BX-felulnezet"
+      }
+    },
+    {
+      "code": "BZ",
+      "nameHu": "Bazsalikom",
+      "nameLat": "Ocimum basilicum",
+      "category": "herb",
+      "maxHeightCm": 40,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#5f8a44",
+        "#6c9c4d",
+        "#6fa84a",
+        "#7fb85a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/BZ.svg",
+        "top": "top/BZ.svg"
+      },
+      "sprite": {
+        "side": "plant-BZ-oldalnezet",
+        "top": "plant-BZ-felulnezet"
+      }
+    },
+    {
+      "code": "CA",
+      "nameHu": "Japán sás",
+      "nameLat": "Carex oshimensis 'Evergold'",
+      "maxHeightCm": 30,
+      "spreadCm": 35,
+      "added": "1.0",
+      "palette": [
+        "#a7b56c",
+        "#bfc994",
+        "#d3dab6",
+        "#d4d7a6"
+      ],
+      "files": {
+        "side": "side/CA.svg",
+        "top": "top/CA.svg"
+      },
+      "sprite": {
+        "side": "plant-CA-oldalnezet",
+        "top": "plant-CA-felulnezet"
+      }
+    },
+    {
+      "code": "CB",
+      "nameHu": "Gyertyán (sövény)",
+      "nameLat": "Carpinus betulus",
+      "maxHeightCm": 300,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/CB.svg",
+        "top": "top/CB.svg"
+      },
+      "sprite": {
+        "side": "plant-CB-oldalnezet",
+        "top": "plant-CB-felulnezet"
+      }
+    },
+    {
+      "code": "CC",
+      "nameHu": "Bordó cserszömörce",
+      "nameLat": "Cotinus coggygria 'Royal Purple'",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/CC.svg",
+        "top": "top/CC.svg"
+      },
+      "sprite": {
+        "side": "plant-CC-oldalnezet",
+        "top": "plant-CC-felulnezet"
+      }
+    },
+    {
+      "code": "CD",
+      "nameHu": "Kúszó madárbirs",
+      "nameLat": "Cotoneaster dammeri 'Major'",
+      "maxHeightCm": 25,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#705c49",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d45741",
+        "#d4ad5e",
+        "#d4af4b",
+        "#d85b45",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/CD.svg",
+        "top": "top/CD.svg"
+      },
+      "sprite": {
+        "side": "plant-CD-oldalnezet",
+        "top": "plant-CD-felulnezet"
+      }
+    },
+    {
+      "code": "CE",
+      "nameHu": "Kék atlaszcédrus",
+      "nameLat": "Cedrus atlantica 'Glauca'",
+      "maxHeightCm": 2000,
+      "spreadCm": 1000,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7da8b3",
+        "#8b7056",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5"
+      ],
+      "files": {
+        "side": "side/CE.svg",
+        "top": "top/CE.svg"
+      },
+      "sprite": {
+        "side": "plant-CE-oldalnezet",
+        "top": "plant-CE-felulnezet"
+      }
+    },
+    {
+      "code": "CF",
+      "nameHu": "Oszlopos gyertyán",
+      "nameLat": "Carpinus betulus 'Fastigiata'",
+      "maxHeightCm": 1200,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/CF.svg",
+        "top": "top/CF.svg"
+      },
+      "sprite": {
+        "side": "plant-CF-oldalnezet",
+        "top": "plant-CF-felulnezet"
+      }
+    },
+    {
+      "code": "CG",
+      "nameHu": "Pampafű",
+      "nameLat": "Cortaderia selloana",
+      "maxHeightCm": 250,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#46693c",
+        "#476a3d",
+        "#527b47",
+        "#b8b090",
+        "#cfc6b0",
+        "#f4efe2"
+      ],
+      "files": {
+        "side": "side/CG.svg",
+        "top": "top/CG.svg"
+      },
+      "sprite": {
+        "side": "plant-CG-oldalnezet",
+        "top": "plant-CG-felulnezet"
+      }
+    },
+    {
+      "code": "CH",
+      "nameHu": "Kerti madárbirs",
+      "nameLat": "Cotoneaster horizontalis",
+      "maxHeightCm": 60,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#705c49",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d45741",
+        "#d4ad5e",
+        "#d4af4b",
+        "#d85b45",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/CH.svg",
+        "top": "top/CH.svg"
+      },
+      "sprite": {
+        "side": "plant-CH-oldalnezet",
+        "top": "plant-CH-felulnezet"
+      }
+    },
+    {
+      "code": "CI",
+      "nameHu": "Gömbkőris",
+      "nameLat": "Fraxinus excelsior 'Nana'",
+      "maxHeightCm": 400,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/CI.svg",
+        "top": "top/CI.svg"
+      },
+      "sprite": {
+        "side": "plant-CI-oldalnezet",
+        "top": "plant-CI-felulnezet"
+      }
+    },
+    {
+      "code": "CK",
+      "nameHu": "Tollas nádtippan",
+      "nameLat": "Calamagrostis × acutiflora 'Overdam'",
+      "maxHeightCm": 110,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#c4aa83",
+        "#c6b18c",
+        "#d4d7a6"
+      ],
+      "files": {
+        "side": "side/CK.svg",
+        "top": "top/CK.svg"
+      },
+      "sprite": {
+        "side": "plant-CK-oldalnezet",
+        "top": "plant-CK-felulnezet"
+      }
+    },
+    {
+      "code": "CL",
+      "nameHu": "Oszlopos hamisciprus",
+      "nameLat": "Chamaecyparis lawsoniana 'Columnaris'",
+      "maxHeightCm": 800,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#548d99",
+        "#6598a3",
+        "#82acb5",
+        "#8b7056",
+        "#8eb4bc",
+        "#aac6cc"
+      ],
+      "files": {
+        "side": "side/CL.svg",
+        "top": "top/CL.svg"
+      },
+      "sprite": {
+        "side": "plant-CL-oldalnezet",
+        "top": "plant-CL-felulnezet"
+      }
+    },
+    {
+      "code": "CM",
+      "nameHu": "Húsos som",
+      "nameLat": "Cornus mas",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#be4b43",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/CM.svg",
+        "top": "top/CM.svg"
+      },
+      "sprite": {
+        "side": "plant-CM-oldalnezet",
+        "top": "plant-CM-felulnezet"
+      }
+    },
+    {
+      "code": "CN",
+      "nameHu": "Citromfa",
+      "nameLat": "Citrus limon",
+      "category": "fruit",
+      "maxHeightCm": 250,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#3f6a3f",
+        "#5a8452",
+        "#8b7056",
+        "#cfc6b0",
+        "#f4efe2"
+      ],
+      "files": {
+        "side": "side/CN.svg",
+        "top": "top/CN.svg"
+      },
+      "sprite": {
+        "side": "plant-CN-oldalnezet",
+        "top": "plant-CN-felulnezet"
+      }
+    },
+    {
+      "code": "CO",
+      "nameHu": "Fonalas menyecskeszem",
+      "nameLat": "Coreopsis verticillata 'Zagreb'",
+      "maxHeightCm": 35,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/CO.svg",
+        "top": "top/CO.svg"
+      },
+      "sprite": {
+        "side": "plant-CO-oldalnezet",
+        "top": "plant-CO-felulnezet"
+      }
+    },
+    {
+      "code": "CR",
+      "nameHu": "Európai törpepálma",
+      "nameLat": "Chamaerops humilis",
+      "maxHeightCm": 200,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#4d694d",
+        "#5a7a5a",
+        "#6f8a4f",
+        "#7a6450"
+      ],
+      "files": {
+        "side": "side/CR.svg",
+        "top": "top/CR.svg"
+      },
+      "sprite": {
+        "side": "plant-CR-oldalnezet",
+        "top": "plant-CR-felulnezet"
+      }
+    },
+    {
+      "code": "CS",
+      "nameHu": "Vörös vesszejű som",
+      "nameLat": "Cornus alba 'Sibirica'",
+      "maxHeightCm": 250,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#be5653",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/CS.svg",
+        "top": "top/CS.svg"
+      },
+      "sprite": {
+        "side": "plant-CS-oldalnezet",
+        "top": "plant-CS-felulnezet"
+      }
+    },
+    {
+      "code": "CT",
+      "nameHu": "Molyhos madárhúr",
+      "nameLat": "Cerastium tomentosum",
+      "maxHeightCm": 15,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#7d725c",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/CT.svg",
+        "top": "top/CT.svg"
+      },
+      "sprite": {
+        "side": "plant-CT-oldalnezet",
+        "top": "plant-CT-felulnezet"
+      }
+    },
+    {
+      "code": "CU",
+      "nameHu": "Cukkini",
+      "nameLat": "Cucurbita pepo",
+      "category": "vegetable",
+      "maxHeightCm": 70,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#4f7f3f",
+        "#5f7e50",
+        "#6c8f5a",
+        "#7fa86a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/CU.svg",
+        "top": "top/CU.svg"
+      },
+      "sprite": {
+        "side": "plant-CU-oldalnezet",
+        "top": "plant-CU-felulnezet"
+      }
+    },
+    {
+      "code": "CV",
+      "nameHu": "Mogyoró",
+      "nameLat": "Corylus avellana",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#a87a4a",
+        "#d9c86a"
+      ],
+      "files": {
+        "side": "side/CV.svg",
+        "top": "top/CV.svg"
+      },
+      "sprite": {
+        "side": "plant-CV-oldalnezet",
+        "top": "plant-CV-felulnezet"
+      }
+    },
+    {
+      "code": "CY",
+      "nameHu": "Cseresznye",
+      "nameLat": "Prunus avium 'Germersdorfi óriás'",
+      "category": "fruit",
+      "maxHeightCm": 600,
+      "spreadCm": 500,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8a1a2a",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/CY.svg",
+        "top": "top/CY.svg"
+      },
+      "sprite": {
+        "side": "plant-CY-oldalnezet",
+        "top": "plant-CY-felulnezet"
+      }
+    },
+    {
+      "code": "CZ",
+      "nameHu": "Cikász (szágópálma)",
+      "nameLat": "Cycas revoluta",
+      "maxHeightCm": 150,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#325532",
+        "#375d37",
+        "#3f6a3f",
+        "#6e5a44",
+        "#7a6450"
+      ],
+      "files": {
+        "side": "side/CZ.svg",
+        "top": "top/CZ.svg"
+      },
+      "sprite": {
+        "side": "plant-CZ-oldalnezet",
+        "top": "plant-CZ-felulnezet"
+      }
+    },
+    {
+      "code": "DA",
+      "nameHu": "Díszalma",
+      "nameLat": "Malus 'Evereste'",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#d85b45",
+        "#df8550",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/DA.svg",
+        "top": "top/DA.svg"
+      },
+      "sprite": {
+        "side": "plant-DA-oldalnezet",
+        "top": "plant-DA-felulnezet"
+      }
+    },
+    {
+      "code": "DC",
+      "nameHu": "Japán díszcseresznye",
+      "nameLat": "Prunus serrulata 'Kanzan'",
+      "maxHeightCm": 800,
+      "spreadCm": 600,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/DC.svg",
+        "top": "top/DC.svg"
+      },
+      "sprite": {
+        "side": "plant-DC-oldalnezet",
+        "top": "plant-DC-felulnezet"
+      }
+    },
+    {
+      "code": "DH",
+      "nameHu": "Dália",
+      "nameLat": "Dahlia (kerti hibrid)",
+      "maxHeightCm": 100,
+      "spreadCm": 60,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#b12931",
+        "#d0303a",
+        "#e0b040"
+      ],
+      "files": {
+        "side": "side/DH.svg",
+        "top": "top/DH.svg"
+      },
+      "sprite": {
+        "side": "plant-DH-oldalnezet",
+        "top": "plant-DH-felulnezet"
+      }
+    },
+    {
+      "code": "DK",
+      "nameHu": "Datolyaszilva (kaki)",
+      "nameLat": "Diospyros kaki",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#e0702a"
+      ],
+      "files": {
+        "side": "side/DK.svg",
+        "top": "top/DK.svg"
+      },
+      "sprite": {
+        "side": "plant-DK-oldalnezet",
+        "top": "plant-DK-felulnezet"
+      }
+    },
+    {
+      "code": "DO",
+      "nameHu": "Oszlopos díszcseresznye",
+      "nameLat": "Prunus serrulata 'Amanogawa'",
+      "maxHeightCm": 600,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/DO.svg",
+        "top": "top/DO.svg"
+      },
+      "sprite": {
+        "side": "plant-DO-oldalnezet",
+        "top": "plant-DO-felulnezet"
+      }
+    },
+    {
+      "code": "DR",
+      "nameHu": "Erdei pajzsika (páfrány)",
+      "nameLat": "Dryopteris filix-mas",
+      "maxHeightCm": 80,
+      "spreadCm": 70,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/DR.svg",
+        "top": "top/DR.svg"
+      },
+      "sprite": {
+        "side": "plant-DR-oldalnezet",
+        "top": "plant-DR-felulnezet"
+      }
+    },
+    {
+      "code": "EC",
+      "nameHu": "Bíbor kúpvirág",
+      "nameLat": "Echinacea purpurea 'Magnus'",
+      "maxHeightCm": 90,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#684a39",
+        "#6a4738",
+        "#819f79",
+        "#8ea986",
+        "#9c633e",
+        "#a8bda3",
+        "#d178a7"
+      ],
+      "files": {
+        "side": "side/EC.svg",
+        "top": "top/EC.svg"
+      },
+      "sprite": {
+        "side": "plant-EC-oldalnezet",
+        "top": "plant-EC-felulnezet"
+      }
+    },
+    {
+      "code": "EE",
+      "nameHu": "Ezüstös ezüstfa",
+      "nameLat": "Elaeagnus × ebbingei",
+      "maxHeightCm": 300,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#7d725c",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/EE.svg",
+        "top": "top/EE.svg"
+      },
+      "sprite": {
+        "side": "plant-EE-oldalnezet",
+        "top": "plant-EE-felulnezet"
+      }
+    },
+    {
+      "code": "EF",
+      "nameHu": "Kúszó kecskerágó",
+      "nameLat": "Euonymus fortunei 'Minimus'",
+      "maxHeightCm": 30,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/EF.svg",
+        "top": "top/EF.svg"
+      },
+      "sprite": {
+        "side": "plant-EF-oldalnezet",
+        "top": "plant-EF-felulnezet"
+      }
+    },
+    {
+      "code": "EP",
+      "nameHu": "Püspöksüveg",
+      "nameLat": "Epimedium × versicolor",
+      "maxHeightCm": 30,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/EP.svg",
+        "top": "top/EP.svg"
+      },
+      "sprite": {
+        "side": "plant-EP-oldalnezet",
+        "top": "plant-EP-felulnezet"
+      }
+    },
+    {
+      "code": "EU",
+      "nameHu": "Színváltó kutyatej",
+      "nameLat": "Euphorbia epithymoides (E. polychroma)",
+      "maxHeightCm": 40,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#9b77c5",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/EU.svg",
+        "top": "top/EU.svg"
+      },
+      "sprite": {
+        "side": "plant-EU-oldalnezet",
+        "top": "plant-EU-felulnezet"
+      }
+    },
+    {
+      "code": "FA",
+      "nameHu": "Fanyarka",
+      "nameLat": "Amelanchier lamarckii",
+      "maxHeightCm": 600,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/FA.svg",
+        "top": "top/FA.svg"
+      },
+      "sprite": {
+        "side": "plant-FA-oldalnezet",
+        "top": "plant-FA-felulnezet"
+      }
+    },
+    {
+      "code": "FE",
+      "nameHu": "Kék csenkesz",
+      "nameLat": "Festuca glauca 'Elijah Blue'",
+      "maxHeightCm": 30,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#96b8c2",
+        "#b7ced5"
+      ],
+      "files": {
+        "side": "side/FE.svg",
+        "top": "top/FE.svg"
+      },
+      "sprite": {
+        "side": "plant-FE-oldalnezet",
+        "top": "plant-FE-felulnezet"
+      }
+    },
+    {
+      "code": "FG",
+      "nameHu": "Füge",
+      "nameLat": "Ficus carica 'Violette de Solliès'",
+      "category": "fruit",
+      "maxHeightCm": 300,
+      "spreadCm": 300,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#5a3a5a",
+        "#819f79",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/FG.svg",
+        "top": "top/FG.svg"
+      },
+      "sprite": {
+        "side": "plant-FG-oldalnezet",
+        "top": "plant-FG-felulnezet"
+      }
+    },
+    {
+      "code": "FL",
+      "nameHu": "Fészekluc",
+      "nameLat": "Picea abies 'Nidiformis'",
+      "maxHeightCm": 100,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/FL.svg",
+        "top": "top/FL.svg"
+      },
+      "sprite": {
+        "side": "plant-FL-oldalnezet",
+        "top": "plant-FL-felulnezet"
+      }
+    },
+    {
+      "code": "FO",
+      "nameHu": "Aranyvessző",
+      "nameLat": "Forsythia × intermedia 'Lynwood'",
+      "maxHeightCm": 250,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/FO.svg",
+        "top": "top/FO.svg"
+      },
+      "sprite": {
+        "side": "plant-FO-oldalnezet",
+        "top": "plant-FO-felulnezet"
+      }
+    },
+    {
+      "code": "FP",
+      "nameHu": "Szomorú vérbükk",
+      "nameLat": "Fagus sylvatica 'Purpurea Pendula'",
+      "maxHeightCm": 400,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac"
+      ],
+      "files": {
+        "side": "side/FP.svg",
+        "top": "top/FP.svg"
+      },
+      "sprite": {
+        "side": "plant-FP-oldalnezet",
+        "top": "plant-FP-felulnezet"
+      }
+    },
+    {
+      "code": "FR",
+      "nameHu": "Kerti szamóca",
+      "nameLat": "Fragaria × ananassa",
+      "category": "fruit",
+      "maxHeightCm": 20,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#d23a3a"
+      ],
+      "files": {
+        "side": "side/FR.svg",
+        "top": "top/FR.svg"
+      },
+      "sprite": {
+        "side": "plant-FR-oldalnezet",
+        "top": "plant-FR-felulnezet"
+      }
+    },
+    {
+      "code": "FS",
+      "nameHu": "Bükk (sövény)",
+      "nameLat": "Fagus sylvatica",
+      "maxHeightCm": 300,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/FS.svg",
+        "top": "top/FS.svg"
+      },
+      "sprite": {
+        "side": "plant-FS-oldalnezet",
+        "top": "plant-FS-felulnezet"
+      }
+    },
+    {
+      "code": "GA",
+      "nameHu": "Gyertyavirág",
+      "nameLat": "Gaura lindheimeri 'Whirling Butterflies'",
+      "maxHeightCm": 70,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/GA.svg",
+        "top": "top/GA.svg"
+      },
+      "sprite": {
+        "side": "plant-GA-oldalnezet",
+        "top": "plant-GA-felulnezet"
+      }
+    },
+    {
+      "code": "GB",
+      "nameHu": "Páfrányfenyő (ginkgo)",
+      "nameLat": "Ginkgo biloba",
+      "maxHeightCm": 1500,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/GB.svg",
+        "top": "top/GB.svg"
+      },
+      "sprite": {
+        "side": "plant-GB-oldalnezet",
+        "top": "plant-GB-felulnezet"
+      }
+    },
+    {
+      "code": "GD",
+      "nameHu": "Kardvirág",
+      "nameLat": "Gladiolus (kerti hibrid)",
+      "maxHeightCm": 120,
+      "spreadCm": 15,
+      "added": "1.1",
+      "palette": [
+        "#46693c",
+        "#4a6f40",
+        "#527b47",
+        "#cc5d79",
+        "#e86a8a"
+      ],
+      "files": {
+        "side": "side/GD.svg",
+        "top": "top/GD.svg"
+      },
+      "sprite": {
+        "side": "plant-GD-oldalnezet",
+        "top": "plant-GD-felulnezet"
+      }
+    },
+    {
+      "code": "GJ",
+      "nameHu": "Gömbjuhar",
+      "nameLat": "Acer platanoides 'Globosum'",
+      "maxHeightCm": 500,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/GJ.svg",
+        "top": "top/GJ.svg"
+      },
+      "sprite": {
+        "side": "plant-GJ-oldalnezet",
+        "top": "plant-GJ-felulnezet"
+      }
+    },
+    {
+      "code": "GL",
+      "nameHu": "Aranylevelű lepényfa",
+      "nameLat": "Gleditsia triacanthos 'Sunburst'",
+      "maxHeightCm": 1000,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#8b7056",
+        "#a7b64c",
+        "#b0bd5e",
+        "#bfca7c",
+        "#c5cf89",
+        "#d3daa6"
+      ],
+      "files": {
+        "side": "side/GL.svg",
+        "top": "top/GL.svg"
+      },
+      "sprite": {
+        "side": "plant-GL-oldalnezet",
+        "top": "plant-GL-felulnezet"
+      }
+    },
+    {
+      "code": "GM",
+      "nameHu": "Illatos gólyaorr",
+      "nameLat": "Geranium macrorrhizum 'Spessart'",
+      "maxHeightCm": 35,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/GM.svg",
+        "top": "top/GM.svg"
+      },
+      "sprite": {
+        "side": "plant-GM-oldalnezet",
+        "top": "plant-GM-felulnezet"
+      }
+    },
+    {
+      "code": "GN",
+      "nameHu": "Gránátalma",
+      "nameLat": "Punica granatum 'Hicaz'",
+      "category": "fruit",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#c0302a"
+      ],
+      "files": {
+        "side": "side/GN.svg",
+        "top": "top/GN.svg"
+      },
+      "sprite": {
+        "side": "plant-GN-oldalnezet",
+        "top": "plant-GN-felulnezet"
+      }
+    },
+    {
+      "code": "GO",
+      "nameHu": "Goji",
+      "nameLat": "Lycium barbarum",
+      "category": "fruit",
+      "maxHeightCm": 250,
+      "spreadCm": 200,
+      "added": "1.1",
+      "palette": [
+        "#5a7a5a",
+        "#7f9a78",
+        "#8b7056",
+        "#d9402a"
+      ],
+      "files": {
+        "side": "side/GO.svg",
+        "top": "top/GO.svg"
+      },
+      "sprite": {
+        "side": "plant-GO-oldalnezet",
+        "top": "plant-GO-felulnezet"
+      }
+    },
+    {
+      "code": "GP",
+      "nameHu": "Piros virágú galagonya",
+      "nameLat": "Crataegus laevigata 'Paul's Scarlet'",
+      "maxHeightCm": 600,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#ce5265",
+        "#d4ad5e",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/GP.svg",
+        "top": "top/GP.svg"
+      },
+      "sprite": {
+        "side": "plant-GP-oldalnezet",
+        "top": "plant-GP-felulnezet"
+      }
+    },
+    {
+      "code": "GR",
+      "nameHu": "Kék gólyaorr",
+      "nameLat": "Geranium 'Rozanne'",
+      "maxHeightCm": 50,
+      "spreadCm": 55,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/GR.svg",
+        "top": "top/GR.svg"
+      },
+      "sprite": {
+        "side": "plant-GR-oldalnezet",
+        "top": "plant-GR-felulnezet"
+      }
+    },
+    {
+      "code": "GS",
+      "nameHu": "Szelídgesztenye",
+      "nameLat": "Castanea sativa",
+      "category": "fruit",
+      "maxHeightCm": 1500,
+      "spreadCm": 1000,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#7a4a2a",
+        "#819f79",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/GS.svg",
+        "top": "top/GS.svg"
+      },
+      "sprite": {
+        "side": "plant-GS-oldalnezet",
+        "top": "plant-GS-felulnezet"
+      }
+    },
+    {
+      "code": "HA",
+      "nameHu": "Cserjés hortenzia",
+      "nameLat": "Hydrangea arborescens 'Annabelle'",
+      "maxHeightCm": 120,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/HA.svg",
+        "top": "top/HA.svg"
+      },
+      "sprite": {
+        "side": "plant-HA-oldalnezet",
+        "top": "plant-HA-felulnezet"
+      }
+    },
+    {
+      "code": "HB",
+      "nameHu": "Kék zabfű",
+      "nameLat": "Helictotrichon sempervirens",
+      "maxHeightCm": 60,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#759ba9",
+        "#9ab6c0",
+        "#bacdd4",
+        "#c6b18c"
+      ],
+      "files": {
+        "side": "side/HB.svg",
+        "top": "top/HB.svg"
+      },
+      "sprite": {
+        "side": "plant-HB-oldalnezet",
+        "top": "plant-HB-felulnezet"
+      }
+    },
+    {
+      "code": "HC",
+      "nameHu": "Örökzöld orbáncfű",
+      "nameLat": "Hypericum calycinum",
+      "maxHeightCm": 40,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/HC.svg",
+        "top": "top/HC.svg"
+      },
+      "sprite": {
+        "side": "plant-HC-oldalnezet",
+        "top": "plant-HC-felulnezet"
+      }
+    },
+    {
+      "code": "HE",
+      "nameHu": "Tűzeső",
+      "nameLat": "Heuchera sp.",
+      "maxHeightCm": 35,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#7d725c",
+        "#9b4e5a",
+        "#a5606a",
+        "#b67e87",
+        "#bd8b93",
+        "#cda6ac",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/HE.svg",
+        "top": "top/HE.svg"
+      },
+      "sprite": {
+        "side": "plant-HE-oldalnezet",
+        "top": "plant-HE-felulnezet"
+      }
+    },
+    {
+      "code": "HH",
+      "nameHu": "Magas varjúháj",
+      "nameLat": "Hylotelephium 'Herbstfreude'",
+      "maxHeightCm": 60,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/HH.svg",
+        "top": "top/HH.svg"
+      },
+      "sprite": {
+        "side": "plant-HH-oldalnezet",
+        "top": "plant-HH-felulnezet"
+      }
+    },
+    {
+      "code": "HK",
+      "nameHu": "Japán erdei fű",
+      "nameLat": "Hakonechloa macra 'Aureola'",
+      "maxHeightCm": 35,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#a7b64c",
+        "#bfca7c",
+        "#d3daa6",
+        "#d4d7a6"
+      ],
+      "files": {
+        "side": "side/HK.svg",
+        "top": "top/HK.svg"
+      },
+      "sprite": {
+        "side": "plant-HK-oldalnezet",
+        "top": "plant-HK-felulnezet"
+      }
+    },
+    {
+      "code": "HL",
+      "nameHu": "Keleti hunyor",
+      "nameLat": "Helleborus × hybridus",
+      "maxHeightCm": 40,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/HL.svg",
+        "top": "top/HL.svg"
+      },
+      "sprite": {
+        "side": "plant-HL-oldalnezet",
+        "top": "plant-HL-felulnezet"
+      }
+    },
+    {
+      "code": "HM",
+      "nameHu": "Sásliliom",
+      "nameLat": "Hemerocallis sp.",
+      "maxHeightCm": 70,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#d5ab4f",
+        "#e9a349"
+      ],
+      "files": {
+        "side": "side/HM.svg",
+        "top": "top/HM.svg"
+      },
+      "sprite": {
+        "side": "plant-HM-oldalnezet",
+        "top": "plant-HM-felulnezet"
+      }
+    },
+    {
+      "code": "HO",
+      "nameHu": "Árnyékliliom",
+      "nameLat": "Hosta sp.",
+      "maxHeightCm": 50,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#9161b4",
+        "#a8bda3",
+        "#d1d8ac",
+        "#d4af4b",
+        "#d6dcb4"
+      ],
+      "files": {
+        "side": "side/HO.svg",
+        "top": "top/HO.svg"
+      },
+      "sprite": {
+        "side": "plant-HO-oldalnezet",
+        "top": "plant-HO-felulnezet"
+      }
+    },
+    {
+      "code": "HP",
+      "nameHu": "Bugás hortenzia",
+      "nameLat": "Hydrangea paniculata 'Limelight'",
+      "maxHeightCm": 200,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#d6e29c"
+      ],
+      "files": {
+        "side": "side/HP.svg",
+        "top": "top/HP.svg"
+      },
+      "sprite": {
+        "side": "plant-HP-oldalnezet",
+        "top": "plant-HP-felulnezet"
+      }
+    },
+    {
+      "code": "HR",
+      "nameHu": "Homoktövis",
+      "nameLat": "Hippophae rhamnoides 'Leikora'",
+      "category": "fruit",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.1",
+      "palette": [
+        "#8a9a7a",
+        "#8b7056",
+        "#aab8a0",
+        "#f08a2a"
+      ],
+      "files": {
+        "side": "side/HR.svg",
+        "top": "top/HR.svg"
+      },
+      "sprite": {
+        "side": "plant-HR-oldalnezet",
+        "top": "plant-HR-felulnezet"
+      }
+    },
+    {
+      "code": "HS",
+      "nameHu": "Mályvacserje",
+      "nameLat": "Hibiscus syriacus 'Oiseau Bleu'",
+      "maxHeightCm": 250,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/HS.svg",
+        "top": "top/HS.svg"
+      },
+      "sprite": {
+        "side": "plant-HS-oldalnezet",
+        "top": "plant-HS-felulnezet"
+      }
+    },
+    {
+      "code": "HY",
+      "nameHu": "Jácint",
+      "nameLat": "Hyacinthus orientalis",
+      "maxHeightCm": 25,
+      "spreadCm": 10,
+      "added": "1.1",
+      "palette": [
+        "#3d57ab",
+        "#46693c",
+        "#486c3e",
+        "#4a6ad0",
+        "#4a6f40",
+        "#527b47"
+      ],
+      "files": {
+        "side": "side/HY.svg",
+        "top": "top/HY.svg"
+      },
+      "sprite": {
+        "side": "plant-HY-oldalnezet",
+        "top": "plant-HY-felulnezet"
+      }
+    },
+    {
+      "code": "IA",
+      "nameHu": "Közönséges magyal",
+      "nameLat": "Ilex aquifolium 'J.C. van Tol'",
+      "maxHeightCm": 400,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d45741",
+        "#d4ad5e",
+        "#d4af4b",
+        "#d85b45",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/IA.svg",
+        "top": "top/IA.svg"
+      },
+      "sprite": {
+        "side": "plant-IA-oldalnezet",
+        "top": "plant-IA-felulnezet"
+      }
+    },
+    {
+      "code": "IC",
+      "nameHu": "Japán magyal",
+      "nameLat": "Ilex crenata 'Dark Green'",
+      "maxHeightCm": 80,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/IC.svg",
+        "top": "top/IC.svg"
+      },
+      "sprite": {
+        "side": "plant-IC-oldalnezet",
+        "top": "plant-IC-felulnezet"
+      }
+    },
+    {
+      "code": "IR",
+      "nameHu": "Kerti nőszirom",
+      "nameLat": "Iris germanica",
+      "maxHeightCm": 70,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#9575c1",
+        "#acbfb5",
+        "#c6d4cc",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/IR.svg",
+        "top": "top/IR.svg"
+      },
+      "sprite": {
+        "side": "plant-IR-oldalnezet",
+        "top": "plant-IR-felulnezet"
+      }
+    },
+    {
+      "code": "JG",
+      "nameHu": "Dió",
+      "nameLat": "Juglans regia 'Milotai 10'",
+      "category": "fruit",
+      "maxHeightCm": 1500,
+      "spreadCm": 1200,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#a8b86a"
+      ],
+      "files": {
+        "side": "side/JG.svg",
+        "top": "top/JG.svg"
+      },
+      "sprite": {
+        "side": "plant-JG-oldalnezet",
+        "top": "plant-JG-felulnezet"
+      }
+    },
+    {
+      "code": "JH",
+      "nameHu": "Kúszó boróka",
+      "nameLat": "Juniperus horizontalis 'Blue Chip'",
+      "maxHeightCm": 30,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7da8b3",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5"
+      ],
+      "files": {
+        "side": "side/JH.svg",
+        "top": "top/JH.svg"
+      },
+      "sprite": {
+        "side": "plant-JH-oldalnezet",
+        "top": "plant-JH-felulnezet"
+      }
+    },
+    {
+      "code": "JP",
+      "nameHu": "Terülő boróka",
+      "nameLat": "Juniperus × pfitzeriana 'Old Gold'",
+      "maxHeightCm": 100,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#a7b64c",
+        "#b0bd5e",
+        "#bfca7c",
+        "#c5cf89",
+        "#d3daa6"
+      ],
+      "files": {
+        "side": "side/JP.svg",
+        "top": "top/JP.svg"
+      },
+      "sprite": {
+        "side": "plant-JP-oldalnezet",
+        "top": "plant-JP-felulnezet"
+      }
+    },
+    {
+      "code": "JQ",
+      "nameHu": "Kék pikkelyes boróka",
+      "nameLat": "Juniperus squamata 'Blue Carpet'",
+      "maxHeightCm": 40,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#759ba9",
+        "#83a5b2",
+        "#9ab6c0",
+        "#a4bdc6",
+        "#bacdd4"
+      ],
+      "files": {
+        "side": "side/JQ.svg",
+        "top": "top/JQ.svg"
+      },
+      "sprite": {
+        "side": "plant-JQ-oldalnezet",
+        "top": "plant-JQ-felulnezet"
+      }
+    },
+    {
+      "code": "JR",
+      "nameHu": "Terülő közönséges boróka",
+      "nameLat": "Juniperus communis 'Repanda'",
+      "maxHeightCm": 40,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/JR.svg",
+        "top": "top/JR.svg"
+      },
+      "sprite": {
+        "side": "plant-JR-oldalnezet",
+        "top": "plant-JR-felulnezet"
+      }
+    },
+    {
+      "code": "JS",
+      "nameHu": "Nehézszagú boróka",
+      "nameLat": "Juniperus sabina 'Tamariscifolia'",
+      "maxHeightCm": 100,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7da8b3",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5"
+      ],
+      "files": {
+        "side": "side/JS.svg",
+        "top": "top/JS.svg"
+      },
+      "sprite": {
+        "side": "plant-JS-oldalnezet",
+        "top": "plant-JS-felulnezet"
+      }
+    },
+    {
+      "code": "JU",
+      "nameHu": "Júdásfa",
+      "nameLat": "Cercis siliquastrum",
+      "maxHeightCm": 600,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7da8b3",
+        "#8b7056",
+        "#9161b4",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5",
+        "#d4ad5e",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/JU.svg",
+        "top": "top/JU.svg"
+      },
+      "sprite": {
+        "side": "plant-JU-oldalnezet",
+        "top": "plant-JU-felulnezet"
+      }
+    },
+    {
+      "code": "KJ",
+      "nameHu": "Kajszibarack",
+      "nameLat": "Prunus armeniaca 'Gönci magyar kajszi'",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 450,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#f0a040"
+      ],
+      "files": {
+        "side": "side/KJ.svg",
+        "top": "top/KJ.svg"
+      },
+      "sprite": {
+        "side": "plant-KJ-oldalnezet",
+        "top": "plant-KJ-felulnezet"
+      }
+    },
+    {
+      "code": "KL",
+      "nameHu": "Iszalag (klemátisz)",
+      "nameLat": "Clematis 'Nelly Moser'",
+      "maxHeightCm": 300,
+      "spreadCm": 100,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#6f8a4f",
+        "#819f79",
+        "#a08a6a",
+        "#e8b0c8",
+        "#e8d070"
+      ],
+      "files": {
+        "side": "side/KL.svg",
+        "top": "top/KL.svg"
+      },
+      "sprite": {
+        "side": "plant-KL-oldalnezet",
+        "top": "plant-KL-felulnezet"
+      }
+    },
+    {
+      "code": "KO",
+      "nameHu": "Csörgőfa",
+      "nameLat": "Koelreuteria paniculata",
+      "maxHeightCm": 800,
+      "spreadCm": 600,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/KO.svg",
+        "top": "top/KO.svg"
+      },
+      "sprite": {
+        "side": "plant-KO-oldalnezet",
+        "top": "plant-KO-felulnezet"
+      }
+    },
+    {
+      "code": "KQ",
+      "nameHu": "Kumkvat",
+      "nameLat": "Citrus japonica (Fortunella)",
+      "category": "fruit",
+      "maxHeightCm": 200,
+      "spreadCm": 120,
+      "added": "1.1",
+      "palette": [
+        "#3f6a3f",
+        "#5a8452",
+        "#8b7056",
+        "#f09a2a"
+      ],
+      "files": {
+        "side": "side/KQ.svg",
+        "top": "top/KQ.svg"
+      },
+      "sprite": {
+        "side": "plant-KQ-oldalnezet",
+        "top": "plant-KQ-felulnezet"
+      }
+    },
+    {
+      "code": "KR",
+      "nameHu": "Tavaszi sáfrány (krókusz)",
+      "nameLat": "Crocus vernus",
+      "maxHeightCm": 12,
+      "spreadCm": 5,
+      "added": "1.1",
+      "palette": [
+        "#46693c",
+        "#527b47",
+        "#68449c",
+        "#774db3",
+        "#8a5ad0",
+        "#d8d0b8",
+        "#f0a020"
+      ],
+      "files": {
+        "side": "side/KR.svg",
+        "top": "top/KR.svg"
+      },
+      "sprite": {
+        "side": "plant-KR-oldalnezet",
+        "top": "plant-KR-felulnezet"
+      }
+    },
+    {
+      "code": "KS",
+      "nameHu": "Köszméte (egres)",
+      "nameLat": "Ribes uva-crispa",
+      "category": "fruit",
+      "maxHeightCm": 120,
+      "spreadCm": 120,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#9ab84a"
+      ],
+      "files": {
+        "side": "side/KS.svg",
+        "top": "top/KS.svg"
+      },
+      "sprite": {
+        "side": "plant-KS-oldalnezet",
+        "top": "plant-KS-felulnezet"
+      }
+    },
+    {
+      "code": "KT",
+      "nameHu": "Körte (törpe alanyon)",
+      "nameLat": "Pyrus communis",
+      "category": "fruit",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#7a5a3a",
+        "#8a7a5a",
+        "#9ab04a"
+      ],
+      "files": {
+        "side": "side/KT.svg",
+        "top": "top/KT.svg"
+      },
+      "sprite": {
+        "side": "plant-KT-oldalnezet",
+        "top": "plant-KT-felulnezet"
+      }
+    },
+    {
+      "code": "KV",
+      "nameHu": "Kivi (téltűrő)",
+      "nameLat": "Actinidia arguta 'Weiki'",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 300,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#6a9a3a",
+        "#819f79",
+        "#8b7056",
+        "#a08a6a"
+      ],
+      "files": {
+        "side": "side/KV.svg",
+        "top": "top/KV.svg"
+      },
+      "sprite": {
+        "side": "plant-KV-oldalnezet",
+        "top": "plant-KV-felulnezet"
+      }
+    },
+    {
+      "code": "LA",
+      "nameHu": "Levendula",
+      "nameLat": "Lavandula angustifolia 'Munstead'",
+      "maxHeightCm": 45,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#9161b4",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/LA.svg",
+        "top": "top/LA.svg"
+      },
+      "sprite": {
+        "side": "plant-LA-oldalnezet",
+        "top": "plant-LA-felulnezet"
+      }
+    },
+    {
+      "code": "LC",
+      "nameHu": "Leylandi ciprus",
+      "nameLat": "× Cuprocyparis leylandii",
+      "maxHeightCm": 1000,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#8b7056",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/LC.svg",
+        "top": "top/LC.svg"
+      },
+      "sprite": {
+        "side": "plant-LC-oldalnezet",
+        "top": "plant-LC-felulnezet"
+      }
+    },
+    {
+      "code": "LE",
+      "nameHu": "Margitvirág",
+      "nameLat": "Leucanthemum × superbum 'Becky'",
+      "maxHeightCm": 70,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LE.svg",
+        "top": "top/LE.svg"
+      },
+      "sprite": {
+        "side": "plant-LE-oldalnezet",
+        "top": "plant-LE-felulnezet"
+      }
+    },
+    {
+      "code": "LG",
+      "nameHu": "Széleslevelű fagyal",
+      "nameLat": "Ligustrum ovalifolium",
+      "maxHeightCm": 300,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LG.svg",
+        "top": "top/LG.svg"
+      },
+      "sprite": {
+        "side": "plant-LG-oldalnezet",
+        "top": "plant-LG-felulnezet"
+      }
+    },
+    {
+      "code": "LI",
+      "nameHu": "Selyemmirtusz",
+      "nameLat": "Lagerstroemia indica",
+      "maxHeightCm": 400,
+      "spreadCm": 300,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#e07aa0"
+      ],
+      "files": {
+        "side": "side/LI.svg",
+        "top": "top/LI.svg"
+      },
+      "sprite": {
+        "side": "plant-LI-oldalnezet",
+        "top": "plant-LI-felulnezet"
+      }
+    },
+    {
+      "code": "LL",
+      "nameHu": "Keleti liliom",
+      "nameLat": "Lilium 'Stargazer'",
+      "maxHeightCm": 90,
+      "spreadCm": 25,
+      "added": "1.1",
+      "palette": [
+        "#46693c",
+        "#486c3e",
+        "#4a6f40",
+        "#527b47",
+        "#bb436e",
+        "#d04a7a",
+        "#e8a060"
+      ],
+      "files": {
+        "side": "side/LL.svg",
+        "top": "top/LL.svg"
+      },
+      "sprite": {
+        "side": "plant-LL-oldalnezet",
+        "top": "plant-LL-felulnezet"
+      }
+    },
+    {
+      "code": "LM",
+      "nameHu": "Kislevelű lonc",
+      "nameLat": "Lonicera nitida 'Maigrün'",
+      "maxHeightCm": 100,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/LM.svg",
+        "top": "top/LM.svg"
+      },
+      "sprite": {
+        "side": "plant-LM-oldalnezet",
+        "top": "plant-LM-felulnezet"
+      }
+    },
+    {
+      "code": "LN",
+      "nameHu": "Babérmeggy (sövény)",
+      "nameLat": "Prunus laurocerasus 'Novita'",
+      "maxHeightCm": 300,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LN.svg",
+        "top": "top/LN.svg"
+      },
+      "sprite": {
+        "side": "plant-LN-oldalnezet",
+        "top": "plant-LN-felulnezet"
+      }
+    },
+    {
+      "code": "LO",
+      "nameHu": "Babérmeggy (terülő)",
+      "nameLat": "Prunus laurocerasus 'Otto Luyken'",
+      "maxHeightCm": 120,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LO.svg",
+        "top": "top/LO.svg"
+      },
+      "sprite": {
+        "side": "plant-LO-oldalnezet",
+        "top": "plant-LO-felulnezet"
+      }
+    },
+    {
+      "code": "LR",
+      "nameHu": "Nemes babér (fűszerbabér)",
+      "nameLat": "Laurus nobilis",
+      "category": "herb",
+      "maxHeightCm": 300,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#3f6a3f",
+        "#5a8452",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/LR.svg",
+        "top": "top/LR.svg"
+      },
+      "sprite": {
+        "side": "plant-LR-oldalnezet",
+        "top": "plant-LR-felulnezet"
+      }
+    },
+    {
+      "code": "LS",
+      "nameHu": "Amerikai ámbrafa",
+      "nameLat": "Liquidambar styraciflua",
+      "maxHeightCm": 1500,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/LS.svg",
+        "top": "top/LS.svg"
+      },
+      "sprite": {
+        "side": "plant-LS-oldalnezet",
+        "top": "plant-LS-felulnezet"
+      }
+    },
+    {
+      "code": "LT",
+      "nameHu": "Tulipánfa",
+      "nameLat": "Liriodendron tulipifera",
+      "maxHeightCm": 2500,
+      "spreadCm": 1200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#ef9b49"
+      ],
+      "files": {
+        "side": "side/LT.svg",
+        "top": "top/LT.svg"
+      },
+      "sprite": {
+        "side": "plant-LT-oldalnezet",
+        "top": "plant-LT-felulnezet"
+      }
+    },
+    {
+      "code": "LU",
+      "nameHu": "Foltos árvacsalán",
+      "nameLat": "Lamium maculatum 'White Nancy'",
+      "maxHeightCm": 20,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#7d725c",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LU.svg",
+        "top": "top/LU.svg"
+      },
+      "sprite": {
+        "side": "plant-LU-oldalnezet",
+        "top": "plant-LU-felulnezet"
+      }
+    },
+    {
+      "code": "LV",
+      "nameHu": "Fagyal",
+      "nameLat": "Ligustrum vulgare 'Atrovirens'",
+      "maxHeightCm": 250,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/LV.svg",
+        "top": "top/LV.svg"
+      },
+      "sprite": {
+        "side": "plant-LV-oldalnezet",
+        "top": "plant-LV-felulnezet"
+      }
+    },
+    {
+      "code": "MA",
+      "nameHu": "Mahónia",
+      "nameLat": "Mahonia aquifolium",
+      "maxHeightCm": 120,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#5b6594",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/MA.svg",
+        "top": "top/MA.svg"
+      },
+      "sprite": {
+        "side": "plant-MA-oldalnezet",
+        "top": "plant-MA-felulnezet"
+      }
+    },
+    {
+      "code": "MB",
+      "nameHu": "Citromfű",
+      "nameLat": "Melissa officinalis",
+      "category": "herb",
+      "maxHeightCm": 70,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#749654",
+        "#83aa5f",
+        "#8a7a5a",
+        "#9ac870"
+      ],
+      "files": {
+        "side": "side/MB.svg",
+        "top": "top/MB.svg"
+      },
+      "sprite": {
+        "side": "plant-MB-oldalnezet",
+        "top": "plant-MB-felulnezet"
+      }
+    },
+    {
+      "code": "MD",
+      "nameHu": "Szibériai törpetuja",
+      "nameLat": "Microbiota decussata",
+      "maxHeightCm": 50,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/MD.svg",
+        "top": "top/MD.svg"
+      },
+      "sprite": {
+        "side": "plant-MD-oldalnezet",
+        "top": "plant-MD-felulnezet"
+      }
+    },
+    {
+      "code": "ME",
+      "nameHu": "Szomorú eperfa",
+      "nameLat": "Morus alba 'Pendula'",
+      "maxHeightCm": 300,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/ME.svg",
+        "top": "top/ME.svg"
+      },
+      "sprite": {
+        "side": "plant-ME-oldalnezet",
+        "top": "plant-ME-felulnezet"
+      }
+    },
+    {
+      "code": "MG",
+      "nameHu": "Csillagmagnólia",
+      "nameLat": "Magnolia stellata 'Royal Star'",
+      "maxHeightCm": 200,
+      "spreadCm": 150,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/MG.svg",
+        "top": "top/MG.svg"
+      },
+      "sprite": {
+        "side": "plant-MG-oldalnezet",
+        "top": "plant-MG-felulnezet"
+      }
+    },
+    {
+      "code": "MH",
+      "nameHu": "Metélőhagyma",
+      "nameLat": "Allium schoenoprasum",
+      "category": "herb",
+      "maxHeightCm": 40,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#5f7e50",
+        "#6c8f5a",
+        "#7fa86a",
+        "#8a7a5a",
+        "#b08ad0"
+      ],
+      "files": {
+        "side": "side/MH.svg",
+        "top": "top/MH.svg"
+      },
+      "sprite": {
+        "side": "plant-MH-oldalnezet",
+        "top": "plant-MH-felulnezet"
+      }
+    },
+    {
+      "code": "MI",
+      "nameHu": "Kínai virágosnád",
+      "nameLat": "Miscanthus sinensis 'Adagio'",
+      "maxHeightCm": 100,
+      "spreadCm": 70,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#c4aa83",
+        "#ceb1b3"
+      ],
+      "files": {
+        "side": "side/MI.svg",
+        "top": "top/MI.svg"
+      },
+      "sprite": {
+        "side": "plant-MI-oldalnezet",
+        "top": "plant-MI-felulnezet"
+      }
+    },
+    {
+      "code": "MJ",
+      "nameHu": "Mezei juhar",
+      "nameLat": "Acer campestre 'Elsrijk'",
+      "maxHeightCm": 800,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/MJ.svg",
+        "top": "top/MJ.svg"
+      },
+      "sprite": {
+        "side": "plant-MJ-oldalnezet",
+        "top": "plant-MJ-felulnezet"
+      }
+    },
+    {
+      "code": "ML",
+      "nameHu": "Mandula",
+      "nameLat": "Prunus dulcis",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#e0c0a0"
+      ],
+      "files": {
+        "side": "side/ML.svg",
+        "top": "top/ML.svg"
+      },
+      "sprite": {
+        "side": "plant-ML-oldalnezet",
+        "top": "plant-ML-felulnezet"
+      }
+    },
+    {
+      "code": "MM",
+      "nameHu": "Meggy",
+      "nameLat": "Prunus cerasus 'Érdi bőtermő'",
+      "category": "fruit",
+      "maxHeightCm": 400,
+      "spreadCm": 350,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#7a5a3a",
+        "#8a7a5a",
+        "#b03a3a"
+      ],
+      "files": {
+        "side": "side/MM.svg",
+        "top": "top/MM.svg"
+      },
+      "sprite": {
+        "side": "plant-MM-oldalnezet",
+        "top": "plant-MM-felulnezet"
+      }
+    },
+    {
+      "code": "MN",
+      "nameHu": "Málna",
+      "nameLat": "Rubus idaeus",
+      "category": "fruit",
+      "maxHeightCm": 150,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#c43a4a"
+      ],
+      "files": {
+        "side": "side/MN.svg",
+        "top": "top/MN.svg"
+      },
+      "sprite": {
+        "side": "plant-MN-oldalnezet",
+        "top": "plant-MN-felulnezet"
+      }
+    },
+    {
+      "code": "MO",
+      "nameHu": "Kékperje",
+      "nameLat": "Molinia caerulea 'Moorhexe'",
+      "maxHeightCm": 90,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#c4aa83",
+        "#c6b18c"
+      ],
+      "files": {
+        "side": "side/MO.svg",
+        "top": "top/MO.svg"
+      },
+      "sprite": {
+        "side": "plant-MO-oldalnezet",
+        "top": "plant-MO-felulnezet"
+      }
+    },
+    {
+      "code": "MS",
+      "nameHu": "Tulipánfa-magnólia",
+      "nameLat": "Magnolia × soulangeana",
+      "maxHeightCm": 600,
+      "spreadCm": 600,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e8b5ce"
+      ],
+      "files": {
+        "side": "side/MS.svg",
+        "top": "top/MS.svg"
+      },
+      "sprite": {
+        "side": "plant-MS-oldalnezet",
+        "top": "plant-MS-felulnezet"
+      }
+    },
+    {
+      "code": "MT",
+      "nameHu": "Fodormenta",
+      "nameLat": "Mentha spicata",
+      "category": "herb",
+      "maxHeightCm": 60,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#5f8a50",
+        "#5fa86a",
+        "#6c9c5a",
+        "#7fb86a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/MT.svg",
+        "top": "top/MT.svg"
+      },
+      "sprite": {
+        "side": "plant-MT-oldalnezet",
+        "top": "plant-MT-felulnezet"
+      }
+    },
+    {
+      "code": "MZ",
+      "nameHu": "Mézbogyó",
+      "nameLat": "Lonicera caerulea var. kamtschatica 'Aurora'",
+      "category": "fruit",
+      "maxHeightCm": 150,
+      "spreadCm": 120,
+      "added": "1.1",
+      "palette": [
+        "#3a4a8a",
+        "#5a7a5a",
+        "#7f9a78",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/MZ.svg",
+        "top": "top/MZ.svg"
+      },
+      "sprite": {
+        "side": "plant-MZ-oldalnezet",
+        "top": "plant-MZ-felulnezet"
+      }
+    },
+    {
+      "code": "NA",
+      "nameHu": "Nárcisz",
+      "nameLat": "Narcissus 'Tête-à-Tête'",
+      "maxHeightCm": 20,
+      "spreadCm": 10,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#d5ab4f",
+        "#df9a28",
+        "#e6c642"
+      ],
+      "files": {
+        "side": "side/NA.svg",
+        "top": "top/NA.svg"
+      },
+      "sprite": {
+        "side": "plant-NA-oldalnezet",
+        "top": "plant-NA-felulnezet"
+      }
+    },
+    {
+      "code": "NE",
+      "nameHu": "Macskamenta",
+      "nameLat": "Nepeta × faassenii 'Walker's Low'",
+      "maxHeightCm": 60,
+      "spreadCm": 55,
+      "added": "1.0",
+      "palette": [
+        "#7599d6",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/NE.svg",
+        "top": "top/NE.svg"
+      },
+      "sprite": {
+        "side": "plant-NE-oldalnezet",
+        "top": "plant-NE-felulnezet"
+      }
+    },
+    {
+      "code": "NK",
+      "nameHu": "Nektarin",
+      "nameLat": "Prunus persica var. nucipersica",
+      "category": "fruit",
+      "maxHeightCm": 400,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#d0503a"
+      ],
+      "files": {
+        "side": "side/NK.svg",
+        "top": "top/NK.svg"
+      },
+      "sprite": {
+        "side": "plant-NK-oldalnezet",
+        "top": "plant-NK-felulnezet"
+      }
+    },
+    {
+      "code": "NR",
+      "nameHu": "Leander",
+      "nameLat": "Nerium oleander",
+      "maxHeightCm": 200,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#3f6a3f",
+        "#5a8452",
+        "#8b7056",
+        "#e07a9a"
+      ],
+      "files": {
+        "side": "side/NR.svg",
+        "top": "top/NR.svg"
+      },
+      "sprite": {
+        "side": "plant-NR-oldalnezet",
+        "top": "plant-NR-felulnezet"
+      }
+    },
+    {
+      "code": "NS",
+      "nameHu": "Naspolya",
+      "nameLat": "Mespilus germanica",
+      "category": "fruit",
+      "maxHeightCm": 400,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8a5a3a",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/NS.svg",
+        "top": "top/NS.svg"
+      },
+      "sprite": {
+        "side": "plant-NS-oldalnezet",
+        "top": "plant-NS-felulnezet"
+      }
+    },
+    {
+      "code": "NY",
+      "nameHu": "Közönséges nyír",
+      "nameLat": "Betula pendula",
+      "maxHeightCm": 1800,
+      "spreadCm": 700,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#6b746c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d7d7bf"
+      ],
+      "files": {
+        "side": "side/NY.svg",
+        "top": "top/NY.svg"
+      },
+      "sprite": {
+        "side": "plant-NY-oldalnezet",
+        "top": "plant-NY-felulnezet"
+      }
+    },
+    {
+      "code": "OB",
+      "nameHu": "Őszibarack",
+      "nameLat": "Prunus persica 'Redhaven'",
+      "category": "fruit",
+      "maxHeightCm": 400,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#e8904a"
+      ],
+      "files": {
+        "side": "side/OB.svg",
+        "top": "top/OB.svg"
+      },
+      "sprite": {
+        "side": "plant-OB-oldalnezet",
+        "top": "plant-OB-felulnezet"
+      }
+    },
+    {
+      "code": "OL",
+      "nameHu": "Olajfa",
+      "nameLat": "Olea europaea",
+      "maxHeightCm": 300,
+      "spreadCm": 200,
+      "added": "1.1",
+      "palette": [
+        "#4a4a3a",
+        "#8a9a7a",
+        "#8b7056",
+        "#aab8a0"
+      ],
+      "files": {
+        "side": "side/OL.svg",
+        "top": "top/OL.svg"
+      },
+      "sprite": {
+        "side": "plant-OL-oldalnezet",
+        "top": "plant-OL-felulnezet"
+      }
+    },
+    {
+      "code": "OR",
+      "nameHu": "Szurokfű",
+      "nameLat": "Origanum vulgare 'Compactum'",
+      "maxHeightCm": 20,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/OR.svg",
+        "top": "top/OR.svg"
+      },
+      "sprite": {
+        "side": "plant-OR-oldalnezet",
+        "top": "plant-OR-felulnezet"
+      }
+    },
+    {
+      "code": "OS",
+      "nameHu": "Nyugati ostorfa",
+      "nameLat": "Celtis occidentalis",
+      "maxHeightCm": 1500,
+      "spreadCm": 1200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/OS.svg",
+        "top": "top/OS.svg"
+      },
+      "sprite": {
+        "side": "plant-OS-oldalnezet",
+        "top": "plant-OS-felulnezet"
+      }
+    },
+    {
+      "code": "PA",
+      "nameHu": "Japán kövérke",
+      "nameLat": "Pachysandra terminalis",
+      "maxHeightCm": 20,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/PA.svg",
+        "top": "top/PA.svg"
+      },
+      "sprite": {
+        "side": "plant-PA-oldalnezet",
+        "top": "plant-PA-felulnezet"
+      }
+    },
+    {
+      "code": "PC",
+      "nameHu": "Vérszilva",
+      "nameLat": "Prunus cerasifera 'Nigra'",
+      "maxHeightCm": 600,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/PC.svg",
+        "top": "top/PC.svg"
+      },
+      "sprite": {
+        "side": "plant-PC-oldalnezet",
+        "top": "plant-PC-felulnezet"
+      }
+    },
+    {
+      "code": "PD",
+      "nameHu": "Paradicsom",
+      "nameLat": "Solanum lycopersicum",
+      "category": "vegetable",
+      "maxHeightCm": 150,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#5f7e50",
+        "#6c8f5a",
+        "#7fa86a",
+        "#8a7a5a",
+        "#d8402a"
+      ],
+      "files": {
+        "side": "side/PD.svg",
+        "top": "top/PD.svg"
+      },
+      "sprite": {
+        "side": "plant-PD-oldalnezet",
+        "top": "plant-PD-felulnezet"
+      }
+    },
+    {
+      "code": "PE",
+      "nameHu": "Kékszakállfű / orosz zsálya",
+      "nameLat": "Salvia yangii (Perovskia atriplicifolia)",
+      "maxHeightCm": 100,
+      "spreadCm": 70,
+      "added": "1.0",
+      "palette": [
+        "#7599d6",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/PE.svg",
+        "top": "top/PE.svg"
+      },
+      "sprite": {
+        "side": "plant-PE-oldalnezet",
+        "top": "plant-PE-felulnezet"
+      }
+    },
+    {
+      "code": "PF",
+      "nameHu": "Korallberkenye",
+      "nameLat": "Photinia × fraseri 'Red Robin'",
+      "maxHeightCm": 300,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#c55a59",
+        "#c85b55",
+        "#cb6a6a",
+        "#ce6b66",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/PF.svg",
+        "top": "top/PF.svg"
+      },
+      "sprite": {
+        "side": "plant-PF-oldalnezet",
+        "top": "plant-PF-felulnezet"
+      }
+    },
+    {
+      "code": "PG",
+      "nameHu": "Feketefenyő",
+      "nameLat": "Pinus nigra",
+      "maxHeightCm": 2000,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#8b7056",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/PG.svg",
+        "top": "top/PG.svg"
+      },
+      "sprite": {
+        "side": "plant-PG-oldalnezet",
+        "top": "plant-PG-felulnezet"
+      }
+    },
+    {
+      "code": "PH",
+      "nameHu": "Illatos jezsámen",
+      "nameLat": "Philadelphus coronarius",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/PH.svg",
+        "top": "top/PH.svg"
+      },
+      "sprite": {
+        "side": "plant-PH-oldalnezet",
+        "top": "plant-PH-felulnezet"
+      }
+    },
+    {
+      "code": "PI",
+      "nameHu": "Jegenyenyár",
+      "nameLat": "Populus nigra 'Italica'",
+      "maxHeightCm": 2500,
+      "spreadCm": 400,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/PI.svg",
+        "top": "top/PI.svg"
+      },
+      "sprite": {
+        "side": "plant-PI-oldalnezet",
+        "top": "plant-PI-felulnezet"
+      }
+    },
+    {
+      "code": "PK",
+      "nameHu": "Paprika",
+      "nameLat": "Capsicum annuum",
+      "category": "vegetable",
+      "maxHeightCm": 60,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#5f7e50",
+        "#6c8f5a",
+        "#7fa86a",
+        "#8a7a5a",
+        "#e0b02a"
+      ],
+      "files": {
+        "side": "side/PK.svg",
+        "top": "top/PK.svg"
+      },
+      "sprite": {
+        "side": "plant-PK-oldalnezet",
+        "top": "plant-PK-felulnezet"
+      }
+    },
+    {
+      "code": "PL",
+      "nameHu": "Kínai bazsarózsa",
+      "nameLat": "Paeonia lactiflora",
+      "maxHeightCm": 90,
+      "spreadCm": 90,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#d1829e",
+        "#e890b0",
+        "#fb9cbe"
+      ],
+      "files": {
+        "side": "side/PL.svg",
+        "top": "top/PL.svg"
+      },
+      "sprite": {
+        "side": "plant-PL-oldalnezet",
+        "top": "plant-PL-felulnezet"
+      }
+    },
+    {
+      "code": "PM",
+      "nameHu": "Törpefenyő",
+      "nameLat": "Pinus mugo 'Mughus'",
+      "maxHeightCm": 150,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/PM.svg",
+        "top": "top/PM.svg"
+      },
+      "sprite": {
+        "side": "plant-PM-oldalnezet",
+        "top": "plant-PM-felulnezet"
+      }
+    },
+    {
+      "code": "PN",
+      "nameHu": "Tollborzfű",
+      "nameLat": "Pennisetum alopecuroides 'Hameln'",
+      "maxHeightCm": 60,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#c4aa83",
+        "#c6b18c"
+      ],
+      "files": {
+        "side": "side/PN.svg",
+        "top": "top/PN.svg"
+      },
+      "sprite": {
+        "side": "plant-PN-oldalnezet",
+        "top": "plant-PN-felulnezet"
+      }
+    },
+    {
+      "code": "PP",
+      "nameHu": "Ezüstfenyő",
+      "nameLat": "Picea pungens 'Hoopsii'",
+      "maxHeightCm": 1200,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7da8b3",
+        "#8b7056",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5"
+      ],
+      "files": {
+        "side": "side/PP.svg",
+        "top": "top/PP.svg"
+      },
+      "sprite": {
+        "side": "plant-PP-oldalnezet",
+        "top": "plant-PP-felulnezet"
+      }
+    },
+    {
+      "code": "PR",
+      "nameHu": "Díszkörte",
+      "nameLat": "Pyrus calleryana 'Chanticleer'",
+      "maxHeightCm": 1200,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/PR.svg",
+        "top": "top/PR.svg"
+      },
+      "sprite": {
+        "side": "plant-PR-oldalnezet",
+        "top": "plant-PR-felulnezet"
+      }
+    },
+    {
+      "code": "PS",
+      "nameHu": "Árlevelű lángvirág",
+      "nameLat": "Phlox subulata 'Emerald Blue'",
+      "maxHeightCm": 12,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/PS.svg",
+        "top": "top/PS.svg"
+      },
+      "sprite": {
+        "side": "plant-PS-oldalnezet",
+        "top": "plant-PS-felulnezet"
+      }
+    },
+    {
+      "code": "PT",
+      "nameHu": "Rezgő nyár",
+      "nameLat": "Populus tremula",
+      "maxHeightCm": 2000,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/PT.svg",
+        "top": "top/PT.svg"
+      },
+      "sprite": {
+        "side": "plant-PT-oldalnezet",
+        "top": "plant-PT-felulnezet"
+      }
+    },
+    {
+      "code": "PU",
+      "nameHu": "Tüdőfű",
+      "nameLat": "Pulmonaria officinalis 'Sissinghurst White'",
+      "maxHeightCm": 30,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#7d725c",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c3d0c2",
+        "#c6d4cc",
+        "#c9d5c8",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/PU.svg",
+        "top": "top/PU.svg"
+      },
+      "sprite": {
+        "side": "plant-PU-oldalnezet",
+        "top": "plant-PU-felulnezet"
+      }
+    },
+    {
+      "code": "PY",
+      "nameHu": "Tűztövis",
+      "nameLat": "Pyracantha coccinea 'Red Column'",
+      "maxHeightCm": 250,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d45741",
+        "#d4ad5e",
+        "#d4af4b",
+        "#d85b45",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/PY.svg",
+        "top": "top/PY.svg"
+      },
+      "sprite": {
+        "side": "plant-PY-oldalnezet",
+        "top": "plant-PY-felulnezet"
+      }
+    },
+    {
+      "code": "PZ",
+      "nameHu": "Petrezselyem",
+      "nameLat": "Petroselinum crispum",
+      "category": "herb",
+      "maxHeightCm": 30,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#477438",
+        "#4f8a3a",
+        "#51833f",
+        "#5f9a4a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/PZ.svg",
+        "top": "top/PZ.svg"
+      },
+      "sprite": {
+        "side": "plant-PZ-oldalnezet",
+        "top": "plant-PZ-felulnezet"
+      }
+    },
+    {
+      "code": "RB",
+      "nameHu": "Bokorrózsa",
+      "nameLat": "Rosa 'Bonica'",
+      "category": "rose",
+      "maxHeightCm": 100,
+      "spreadCm": 100,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#e889ad"
+      ],
+      "files": {
+        "side": "side/RB.svg",
+        "top": "top/RB.svg"
+      },
+      "sprite": {
+        "side": "plant-RB-oldalnezet",
+        "top": "plant-RB-felulnezet"
+      }
+    },
+    {
+      "code": "RE",
+      "nameHu": "Közönséges borostyán",
+      "nameLat": "Hedera helix",
+      "maxHeightCm": 20,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4",
+        "#9b77c5",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/RE.svg",
+        "top": "top/RE.svg"
+      },
+      "sprite": {
+        "side": "plant-RE-oldalnezet",
+        "top": "plant-RE-felulnezet"
+      }
+    },
+    {
+      "code": "RF",
+      "nameHu": "Tüskétlen szeder",
+      "nameLat": "Rubus fruticosus 'Thornfree'",
+      "category": "fruit",
+      "maxHeightCm": 250,
+      "spreadCm": 200,
+      "added": "1.1",
+      "palette": [
+        "#2a1a2a",
+        "#527b47",
+        "#819f79",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/RF.svg",
+        "top": "top/RF.svg"
+      },
+      "sprite": {
+        "side": "plant-RF-oldalnezet",
+        "top": "plant-RF-felulnezet"
+      }
+    },
+    {
+      "code": "RG",
+      "nameHu": "Gömbakác",
+      "nameLat": "Robinia pseudoacacia 'Umbraculifera'",
+      "maxHeightCm": 500,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#9b77c5",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/RG.svg",
+        "top": "top/RG.svg"
+      },
+      "sprite": {
+        "side": "plant-RG-oldalnezet",
+        "top": "plant-RG-felulnezet"
+      }
+    },
+    {
+      "code": "RM",
+      "nameHu": "Rozmaring",
+      "nameLat": "Salvia rosmarinus",
+      "category": "herb",
+      "maxHeightCm": 100,
+      "spreadCm": 80,
+      "added": "1.0",
+      "palette": [
+        "#687e93",
+        "#758fa7",
+        "#7a9a7a",
+        "#8a7a5a",
+        "#8aa8c4"
+      ],
+      "files": {
+        "side": "side/RM.svg",
+        "top": "top/RM.svg"
+      },
+      "sprite": {
+        "side": "plant-RM-oldalnezet",
+        "top": "plant-RM-felulnezet"
+      }
+    },
+    {
+      "code": "RO",
+      "nameHu": "Ágyásrózsa",
+      "nameLat": "Rosa 'The Fairy'",
+      "category": "rose",
+      "maxHeightCm": 60,
+      "spreadCm": 90,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#f2b8cf"
+      ],
+      "files": {
+        "side": "side/RO.svg",
+        "top": "top/RO.svg"
+      },
+      "sprite": {
+        "side": "plant-RO-oldalnezet",
+        "top": "plant-RO-felulnezet"
+      }
+    },
+    {
+      "code": "RR",
+      "nameHu": "Piros ribiszke",
+      "nameLat": "Ribes rubrum",
+      "category": "fruit",
+      "maxHeightCm": 150,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#d0323a"
+      ],
+      "files": {
+        "side": "side/RR.svg",
+        "top": "top/RR.svg"
+      },
+      "sprite": {
+        "side": "plant-RR-oldalnezet",
+        "top": "plant-RR-felulnezet"
+      }
+    },
+    {
+      "code": "RT",
+      "nameHu": "Talajtakaró rózsa",
+      "nameLat": "Rosa 'Heidetraum'",
+      "category": "rose",
+      "maxHeightCm": 60,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a",
+        "#d1588a"
+      ],
+      "files": {
+        "side": "side/RT.svg",
+        "top": "top/RT.svg"
+      },
+      "sprite": {
+        "side": "plant-RT-oldalnezet",
+        "top": "plant-RT-felulnezet"
+      }
+    },
+    {
+      "code": "RU",
+      "nameHu": "Sárga kúpvirág",
+      "nameLat": "Rudbeckia fulgida 'Goldsturm'",
+      "maxHeightCm": 60,
+      "spreadCm": 45,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#684a39",
+        "#698979",
+        "#6a4738",
+        "#789586",
+        "#98aea4",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/RU.svg",
+        "top": "top/RU.svg"
+      },
+      "sprite": {
+        "side": "plant-RU-oldalnezet",
+        "top": "plant-RU-felulnezet"
+      }
+    },
+    {
+      "code": "SA",
+      "nameHu": "Ligeti zsálya",
+      "nameLat": "Salvia nemorosa 'Marcus'",
+      "maxHeightCm": 40,
+      "spreadCm": 35,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/SA.svg",
+        "top": "top/SA.svg"
+      },
+      "sprite": {
+        "side": "plant-SA-oldalnezet",
+        "top": "plant-SA-felulnezet"
+      }
+    },
+    {
+      "code": "SB",
+      "nameHu": "Fekete bodza (bordó levelű)",
+      "nameLat": "Sambucus nigra 'Black Lace'",
+      "maxHeightCm": 250,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac",
+        "#d4ad5e",
+        "#d4af4b",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/SB.svg",
+        "top": "top/SB.svg"
+      },
+      "sprite": {
+        "side": "plant-SB-oldalnezet",
+        "top": "plant-SB-felulnezet"
+      }
+    },
+    {
+      "code": "SD",
+      "nameHu": "Kaukázusi varjúháj",
+      "nameLat": "Sedum spurium 'Green Mantle'",
+      "maxHeightCm": 12,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/SD.svg",
+        "top": "top/SD.svg"
+      },
+      "sprite": {
+        "side": "plant-SD-oldalnezet",
+        "top": "plant-SD-felulnezet"
+      }
+    },
+    {
+      "code": "SE",
+      "nameHu": "Kövirózsa",
+      "nameLat": "Sempervivum tectorum",
+      "maxHeightCm": 15,
+      "spreadCm": 15,
+      "added": "1.0",
+      "palette": [
+        "#739276",
+        "#819d84",
+        "#99af9b",
+        "#a3b7a5",
+        "#b9c8ba"
+      ],
+      "files": {
+        "side": "side/SE.svg",
+        "top": "top/SE.svg"
+      },
+      "sprite": {
+        "side": "plant-SE-oldalnezet",
+        "top": "plant-SE-felulnezet"
+      }
+    },
+    {
+      "code": "SG",
+      "nameHu": "Közönséges orgona",
+      "nameLat": "Syringa vulgaris",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#a07ad0"
+      ],
+      "files": {
+        "side": "side/SG.svg",
+        "top": "top/SG.svg"
+      },
+      "sprite": {
+        "side": "plant-SG-oldalnezet",
+        "top": "plant-SG-felulnezet"
+      }
+    },
+    {
+      "code": "SH",
+      "nameHu": "Tarkalevelű japán fűz (törzses)",
+      "nameLat": "Salix integra 'Hakuro-nishiki'",
+      "maxHeightCm": 300,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#eeddd8",
+        "#efd9d9",
+        "#f0e0dc",
+        "#f1dddd"
+      ],
+      "files": {
+        "side": "side/SH.svg",
+        "top": "top/SH.svg"
+      },
+      "sprite": {
+        "side": "plant-SH-oldalnezet",
+        "top": "plant-SH-felulnezet"
+      }
+    },
+    {
+      "code": "SI",
+      "nameHu": "Hajszálas árvalányhaj",
+      "nameLat": "Stipa tenuissima 'Pony Tails'",
+      "maxHeightCm": 50,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#a8bda3",
+        "#c6b18c"
+      ],
+      "files": {
+        "side": "side/SI.svg",
+        "top": "top/SI.svg"
+      },
+      "sprite": {
+        "side": "plant-SI-oldalnezet",
+        "top": "plant-SI-felulnezet"
+      }
+    },
+    {
+      "code": "SJ",
+      "nameHu": "Japán gyöngyvessző",
+      "nameLat": "Spiraea japonica 'Little Princess'",
+      "maxHeightCm": 60,
+      "spreadCm": 80,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#dc88aa"
+      ],
+      "files": {
+        "side": "side/SJ.svg",
+        "top": "top/SJ.svg"
+      },
+      "sprite": {
+        "side": "plant-SJ-oldalnezet",
+        "top": "plant-SJ-felulnezet"
+      }
+    },
+    {
+      "code": "SL",
+      "nameHu": "Fejes saláta",
+      "nameLat": "Lactuca sativa",
+      "category": "vegetable",
+      "maxHeightCm": 25,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#749654",
+        "#83aa5f",
+        "#8a7a5a",
+        "#9ac870"
+      ],
+      "files": {
+        "side": "side/SL.svg",
+        "top": "top/SL.svg"
+      },
+      "sprite": {
+        "side": "plant-SL-oldalnezet",
+        "top": "plant-SL-felulnezet"
+      }
+    },
+    {
+      "code": "SN",
+      "nameHu": "Cipruska",
+      "nameLat": "Santolina chamaecyparissus",
+      "maxHeightCm": 40,
+      "spreadCm": 50,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d4af4b",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/SN.svg",
+        "top": "top/SN.svg"
+      },
+      "sprite": {
+        "side": "plant-SN-oldalnezet",
+        "top": "plant-SN-felulnezet"
+      }
+    },
+    {
+      "code": "SO",
+      "nameHu": "Madárberkenye",
+      "nameLat": "Sorbus aucuparia",
+      "maxHeightCm": 1000,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#d85b45",
+        "#dd6245",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/SO.svg",
+        "top": "top/SO.svg"
+      },
+      "sprite": {
+        "side": "plant-SO-oldalnezet",
+        "top": "plant-SO-felulnezet"
+      }
+    },
+    {
+      "code": "SR",
+      "nameHu": "Sárgarépa",
+      "nameLat": "Daucus carota subsp. sativus",
+      "category": "vegetable",
+      "maxHeightCm": 30,
+      "spreadCm": 10,
+      "added": "1.0",
+      "palette": [
+        "#749654",
+        "#83aa5f",
+        "#8a7a5a",
+        "#9ac870"
+      ],
+      "files": {
+        "side": "side/SR.svg",
+        "top": "top/SR.svg"
+      },
+      "sprite": {
+        "side": "plant-SR-oldalnezet",
+        "top": "plant-SR-felulnezet"
+      }
+    },
+    {
+      "code": "ST",
+      "nameHu": "Gyapjas tisztesfű",
+      "nameLat": "Stachys byzantina 'Silver Carpet'",
+      "maxHeightCm": 20,
+      "spreadCm": 30,
+      "added": "1.0",
+      "palette": [
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc"
+      ],
+      "files": {
+        "side": "side/ST.svg",
+        "top": "top/ST.svg"
+      },
+      "sprite": {
+        "side": "plant-ST-oldalnezet",
+        "top": "plant-ST-felulnezet"
+      }
+    },
+    {
+      "code": "SV",
+      "nameHu": "Kerti gyöngyvessző",
+      "nameLat": "Spiraea × vanhouttei",
+      "maxHeightCm": 200,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#6f9eab",
+        "#7d725c",
+        "#7da8b3",
+        "#96b8c2",
+        "#a0bfc8",
+        "#b7ced5",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/SV.svg",
+        "top": "top/SV.svg"
+      },
+      "sprite": {
+        "side": "plant-SV-oldalnezet",
+        "top": "plant-SV-felulnezet"
+      }
+    },
+    {
+      "code": "SW",
+      "nameHu": "Szomorúfűz",
+      "nameLat": "Salix alba 'Tristis'",
+      "maxHeightCm": 1500,
+      "spreadCm": 1200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/SW.svg",
+        "top": "top/SW.svg"
+      },
+      "sprite": {
+        "side": "plant-SW-oldalnezet",
+        "top": "plant-SW-felulnezet"
+      }
+    },
+    {
+      "code": "SY",
+      "nameHu": "Szilva",
+      "nameLat": "Prunus domestica 'Stanley'",
+      "category": "fruit",
+      "maxHeightCm": 500,
+      "spreadCm": 400,
+      "added": "1.1",
+      "palette": [
+        "#4a2a6a",
+        "#527b47",
+        "#819f79",
+        "#8b7056"
+      ],
+      "files": {
+        "side": "side/SY.svg",
+        "top": "top/SY.svg"
+      },
+      "sprite": {
+        "side": "plant-SY-oldalnezet",
+        "top": "plant-SY-felulnezet"
+      }
+    },
+    {
+      "code": "SZ",
+      "nameHu": "Gömbszivarfa",
+      "nameLat": "Catalpa bignonioides 'Nana'",
+      "maxHeightCm": 500,
+      "spreadCm": 500,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#9b77c5",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f"
+      ],
+      "files": {
+        "side": "side/SZ.svg",
+        "top": "top/SZ.svg"
+      },
+      "sprite": {
+        "side": "plant-SZ-oldalnezet",
+        "top": "plant-SZ-felulnezet"
+      }
+    },
+    {
+      "code": "TB",
+      "nameHu": "Közönséges tiszafa",
+      "nameLat": "Taxus baccata",
+      "maxHeightCm": 300,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#8b7056",
+        "#98aea4",
+        "#d85b45"
+      ],
+      "files": {
+        "side": "side/TB.svg",
+        "top": "top/TB.svg"
+      },
+      "sprite": {
+        "side": "plant-TB-oldalnezet",
+        "top": "plant-TB-felulnezet"
+      }
+    },
+    {
+      "code": "TC",
+      "nameHu": "Kislevelű hárs",
+      "nameLat": "Tilia cordata 'Greenspire'",
+      "maxHeightCm": 1500,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#8b7056",
+        "#98aea4",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/TC.svg",
+        "top": "top/TC.svg"
+      },
+      "sprite": {
+        "side": "plant-TC-oldalnezet",
+        "top": "plant-TC-felulnezet"
+      }
+    },
+    {
+      "code": "TD",
+      "nameHu": "Mocsárciprus",
+      "nameLat": "Taxodium distichum",
+      "maxHeightCm": 2000,
+      "spreadCm": 700,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/TD.svg",
+        "top": "top/TD.svg"
+      },
+      "sprite": {
+        "side": "plant-TD-oldalnezet",
+        "top": "plant-TD-felulnezet"
+      }
+    },
+    {
+      "code": "TF",
+      "nameHu": "Kínai kenderpálma",
+      "nameLat": "Trachycarpus fortunei",
+      "maxHeightCm": 600,
+      "spreadCm": 250,
+      "added": "1.1",
+      "palette": [
+        "#365b36",
+        "#3f6a3f",
+        "#5e4a3a",
+        "#6f8a4f",
+        "#7a6450"
+      ],
+      "files": {
+        "side": "side/TF.svg",
+        "top": "top/TF.svg"
+      },
+      "sprite": {
+        "side": "plant-TF-oldalnezet",
+        "top": "plant-TF-felulnezet"
+      }
+    },
+    {
+      "code": "TH",
+      "nameHu": "Mezei kakukkfű",
+      "nameLat": "Thymus serpyllum 'Coccineus'",
+      "maxHeightCm": 8,
+      "spreadCm": 25,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4",
+        "#ce5265",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/TH.svg",
+        "top": "top/TH.svg"
+      },
+      "sprite": {
+        "side": "plant-TH-oldalnezet",
+        "top": "plant-TH-felulnezet"
+      }
+    },
+    {
+      "code": "TL",
+      "nameHu": "Tulipán",
+      "nameLat": "Tulipa (Darwin-hibrid)",
+      "maxHeightCm": 55,
+      "spreadCm": 10,
+      "added": "1.1",
+      "palette": [
+        "#3a2a2a",
+        "#46693c",
+        "#486c3e",
+        "#4a6f40",
+        "#527b47",
+        "#bb2924",
+        "#d9302a"
+      ],
+      "files": {
+        "side": "side/TL.svg",
+        "top": "top/TL.svg"
+      },
+      "sprite": {
+        "side": "plant-TL-oldalnezet",
+        "top": "plant-TL-felulnezet"
+      }
+    },
+    {
+      "code": "TR",
+      "nameHu": "Terülő tiszafa",
+      "nameLat": "Taxus baccata 'Repandens'",
+      "maxHeightCm": 60,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#98aea4"
+      ],
+      "files": {
+        "side": "side/TR.svg",
+        "top": "top/TR.svg"
+      },
+      "sprite": {
+        "side": "plant-TR-oldalnezet",
+        "top": "plant-TR-felulnezet"
+      }
+    },
+    {
+      "code": "TS",
+      "nameHu": "Oszlopos tuja",
+      "nameLat": "Thuja occidentalis 'Smaragd'",
+      "maxHeightCm": 400,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#35794e",
+        "#498660",
+        "#6c9d7e",
+        "#7ba78b",
+        "#8b7056",
+        "#9abca6"
+      ],
+      "files": {
+        "side": "side/TS.svg",
+        "top": "top/TS.svg"
+      },
+      "sprite": {
+        "side": "plant-TS-oldalnezet",
+        "top": "plant-TS-felulnezet"
+      }
+    },
+    {
+      "code": "TT",
+      "nameHu": "Ezüst hárs",
+      "nameLat": "Tilia tomentosa",
+      "maxHeightCm": 2000,
+      "spreadCm": 1200,
+      "added": "1.0",
+      "palette": [
+        "#8b7056",
+        "#8da89a",
+        "#98b1a4",
+        "#acbfb5",
+        "#b4c5bc",
+        "#c6d4cc",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#e5c64b"
+      ],
+      "files": {
+        "side": "side/TT.svg",
+        "top": "top/TT.svg"
+      },
+      "sprite": {
+        "side": "plant-TT-oldalnezet",
+        "top": "plant-TT-felulnezet"
+      }
+    },
+    {
+      "code": "TU",
+      "nameHu": "Nyugati tuja (sövény)",
+      "nameLat": "Thuja occidentalis 'Brabant'",
+      "maxHeightCm": 600,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#78a75b",
+        "#86b06b",
+        "#8b7056",
+        "#9cbf87",
+        "#a6c593",
+        "#bcd3ad"
+      ],
+      "files": {
+        "side": "side/TU.svg",
+        "top": "top/TU.svg"
+      },
+      "sprite": {
+        "side": "plant-TU-oldalnezet",
+        "top": "plant-TU-felulnezet"
+      }
+    },
+    {
+      "code": "VB",
+      "nameHu": "Vérbükk",
+      "nameLat": "Fagus sylvatica 'Atropunicea'",
+      "maxHeightCm": 2500,
+      "spreadCm": 1500,
+      "added": "1.0",
+      "palette": [
+        "#783c58",
+        "#865069",
+        "#8b7056",
+        "#9c7185",
+        "#a67f91",
+        "#bc9eac"
+      ],
+      "files": {
+        "side": "side/VB.svg",
+        "top": "top/VB.svg"
+      },
+      "sprite": {
+        "side": "plant-VB-oldalnezet",
+        "top": "plant-VB-felulnezet"
+      }
+    },
+    {
+      "code": "VC",
+      "nameHu": "Kerti áfonya",
+      "nameLat": "Vaccinium corymbosum",
+      "category": "fruit",
+      "maxHeightCm": 150,
+      "spreadCm": 120,
+      "added": "1.0",
+      "palette": [
+        "#4a5a9a",
+        "#537444",
+        "#5e834d",
+        "#6f9a5a",
+        "#8a7a5a"
+      ],
+      "files": {
+        "side": "side/VC.svg",
+        "top": "top/VC.svg"
+      },
+      "sprite": {
+        "side": "plant-VC-oldalnezet",
+        "top": "plant-VC-felulnezet"
+      }
+    },
+    {
+      "code": "VH",
+      "nameHu": "Vöröshagyma",
+      "nameLat": "Allium cepa",
+      "category": "vegetable",
+      "maxHeightCm": 50,
+      "spreadCm": 12,
+      "added": "1.0",
+      "palette": [
+        "#687e78",
+        "#758f88",
+        "#8a7a5a",
+        "#8aa8a0"
+      ],
+      "files": {
+        "side": "side/VH.svg",
+        "top": "top/VH.svg"
+      },
+      "sprite": {
+        "side": "plant-VH-oldalnezet",
+        "top": "plant-VH-felulnezet"
+      }
+    },
+    {
+      "code": "VI",
+      "nameHu": "Kis meténg",
+      "nameLat": "Vinca minor",
+      "maxHeightCm": 15,
+      "spreadCm": 40,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#7599d6",
+        "#789586",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/VI.svg",
+        "top": "top/VI.svg"
+      },
+      "sprite": {
+        "side": "plant-VI-oldalnezet",
+        "top": "plant-VI-felulnezet"
+      }
+    },
+    {
+      "code": "VJ",
+      "nameHu": "Vörös juhar",
+      "nameLat": "Acer rubrum 'October Glory'",
+      "maxHeightCm": 1200,
+      "spreadCm": 800,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8b7056",
+        "#8ea986",
+        "#a8bda3"
+      ],
+      "files": {
+        "side": "side/VJ.svg",
+        "top": "top/VJ.svg"
+      },
+      "sprite": {
+        "side": "plant-VJ-oldalnezet",
+        "top": "plant-VJ-felulnezet"
+      }
+    },
+    {
+      "code": "VO",
+      "nameHu": "Hógolyóbokor",
+      "nameLat": "Viburnum opulus 'Roseum'",
+      "maxHeightCm": 350,
+      "spreadCm": 300,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7d725c",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e",
+        "#d5ab4f",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/VO.svg",
+        "top": "top/VO.svg"
+      },
+      "sprite": {
+        "side": "plant-VO-oldalnezet",
+        "top": "plant-VO-felulnezet"
+      }
+    },
+    {
+      "code": "VP",
+      "nameHu": "Prágai bangita",
+      "nameLat": "Viburnum × pragense",
+      "maxHeightCm": 300,
+      "spreadCm": 250,
+      "added": "1.0",
+      "palette": [
+        "#315e48",
+        "#466e5a",
+        "#698979",
+        "#789586",
+        "#7d725c",
+        "#98aea4",
+        "#d4ad5e",
+        "#d4af4b",
+        "#f5efd9"
+      ],
+      "files": {
+        "side": "side/VP.svg",
+        "top": "top/VP.svg"
+      },
+      "sprite": {
+        "side": "plant-VP-oldalnezet",
+        "top": "plant-VP-felulnezet"
+      }
+    },
+    {
+      "code": "VS",
+      "nameHu": "Macskafarkú veronika",
+      "nameLat": "Veronica spicata 'Ulster Blue Dwarf'",
+      "maxHeightCm": 40,
+      "spreadCm": 35,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#7599d6",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#d4ad5e"
+      ],
+      "files": {
+        "side": "side/VS.svg",
+        "top": "top/VS.svg"
+      },
+      "sprite": {
+        "side": "plant-VS-oldalnezet",
+        "top": "plant-VS-felulnezet"
+      }
+    },
+    {
+      "code": "VV",
+      "nameHu": "Csemegeszőlő",
+      "nameLat": "Vitis vinifera 'Irsai Olivér'",
+      "category": "fruit",
+      "maxHeightCm": 250,
+      "spreadCm": 150,
+      "added": "1.1",
+      "palette": [
+        "#527b47",
+        "#819f79",
+        "#8b7056",
+        "#a08a6a",
+        "#c8c060"
+      ],
+      "files": {
+        "side": "side/VV.svg",
+        "top": "top/VV.svg"
+      },
+      "sprite": {
+        "side": "plant-VV-oldalnezet",
+        "top": "plant-VV-felulnezet"
+      }
+    },
+    {
+      "code": "WF",
+      "nameHu": "Rózsalonc",
+      "nameLat": "Weigela florida 'Bristol Ruby'",
+      "maxHeightCm": 200,
+      "spreadCm": 200,
+      "added": "1.0",
+      "palette": [
+        "#527b47",
+        "#638859",
+        "#819f79",
+        "#8ea986",
+        "#a8bda3",
+        "#ce5265",
+        "#d4ad5e",
+        "#d4af4b"
+      ],
+      "files": {
+        "side": "side/WF.svg",
+        "top": "top/WF.svg"
+      },
+      "sprite": {
+        "side": "plant-WF-oldalnezet",
+        "top": "plant-WF-felulnezet"
+      }
+    },
+    {
+      "code": "YU",
+      "nameHu": "Kerti pálmaliliom (yucca)",
+      "nameLat": "Yucca filamentosa",
+      "maxHeightCm": 150,
+      "spreadCm": 90,
+      "added": "1.1",
+      "palette": [
+        "#4d684d",
+        "#5a7a5a",
+        "#8a9a6a",
+        "#cfc6b0",
+        "#f4efe2"
+      ],
+      "files": {
+        "side": "side/YU.svg",
+        "top": "top/YU.svg"
+      },
+      "sprite": {
+        "side": "plant-YU-oldalnezet",
+        "top": "plant-YU-felulnezet"
+      }
+    },
+    {
+      "code": "ZS",
+      "nameHu": "Orvosi zsálya",
+      "nameLat": "Salvia officinalis",
+      "category": "herb",
+      "maxHeightCm": 60,
+      "spreadCm": 60,
+      "added": "1.0",
+      "palette": [
+        "#748071",
+        "#839180",
+        "#8a7a5a",
+        "#9aab96"
+      ],
+      "files": {
+        "side": "side/ZS.svg",
+        "top": "top/ZS.svg"
+      },
+      "sprite": {
+        "side": "plant-ZS-oldalnezet",
+        "top": "plant-ZS-felulnezet"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { Plant, Soil } from '../model/types';
 import { PLANTS_EN } from './plants.en';
 import { BEE_CODES, EDIBLE_SEEDS, NATIVE_CODES } from './plants.edible';
 import { applyReview } from './plants.review';
+import { MARKET_CODES, MARKET_SEEDS } from './plants.market';
 
 // Starting plant list. The first 19 species, heights, spreads, pots, juglone notes and
 // seasonal colours come from the K-07 sheet; unit prices and pot sizes from K-08
@@ -3602,6 +3603,7 @@ const BASE_PLANTS: Plant[] = [
     notes: 'Mély árnyékba talajtakarónak; falra, fára is felkúszik. Bogyója mérgező.',
   }),
   ...EDIBLE_SEEDS.map(mk),
+  ...MARKET_SEEDS.map(mk),
 ];
 
 /** Built-in list version in which a species was added (missing = 2 or earlier). */
@@ -3617,6 +3619,7 @@ export const SEED_PLANTS: Plant[] = BASE_PLANTS.map((p) => {
 });
 
 export const SEED_SINCE: Record<string, number> = Object.fromEntries([
+  ...MARKET_CODES.map((c) => [c, 7]),
   ...EDIBLE_SEEDS.map((x) => [x.code, 6]),
   ...['PF', 'LO', 'LN', 'TB', 'TS', 'JH', 'JP', 'CD', 'MA', 'PY', 'VP', 'VO', 'LV', 'HS', 'BD', 'FO', 'PH', 'WF', 'CS', 'CM', 'FA', 'MJ', 'CB', 'HP', 'PM', 'SB', 'SV'].map((c) => [
     c,
