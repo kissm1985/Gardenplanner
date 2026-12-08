@@ -4036,3 +4036,12 @@ h2.eyebrow {
     box-shadow: -6px 0 24px rgba(0, 0, 0, 0.12);
   }
 }
+/* Why a concept plan still shows symbols (View sheet). */
+.plan-style-note {
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+}

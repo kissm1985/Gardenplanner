@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { redoWithNote } from '../deleteWithUndo';
 // Small bars and choices around the plan: backup reminder, camera bar, quick toggles, plan style, theme, element bar.
 import { selectCurrentArea, useProject } from '../../store/projectStore';
+// Lazy: the pictogram list is not part of the start-up bundle.
+const ConceptNotes = lazy(() => import('../ConceptNotes').then((m) => ({ default: m.ConceptNotes })));
 import { requireFeature } from '../Locked';
 import { hasFeature } from '../../model/tier';
 import { useUi } from '../../store/uiStore';
@@ -96,6 +98,11 @@ export function PlanStyleChoice() {
           </span>
         </label>
       ))}
+      {style === 'concept' && (
+        <Suspense fallback={null}>
+          <ConceptNotes />
+        </Suspense>
+      )}
     </div>
   );
 }

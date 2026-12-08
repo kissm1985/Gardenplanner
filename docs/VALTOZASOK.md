@@ -2,6 +2,10 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.11.1 – 2026-12-08
+
+- **Miért nem látszanak a növényábrák?** Koncepcióterv-módban a *Nézet és rétegek* ablak megmondja, ha valami miatt mégis színes jelek látszanak: az **Évszak** eszköznél szándékosan a hónap színei látszanak (a többi eszköznél visszajönnek az ábrák); a saját és az átírt kódú növényeknek pedig nincs ábrájuk – az ablak felsorolja őket, és megmondja, hogy az adatlap *Piktogram* mezőjében választható nekik egy.
+
 ## 0.11.0 – 2026-12-06
 
 Bővült a növényadatbázis a piackutatásban talált, de eddig hiányzó fajokkal (171 → 215 faj):

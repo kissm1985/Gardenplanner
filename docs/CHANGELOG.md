@@ -2,6 +2,10 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.11.1 – 2026-12-08
+
+- **Why are the plant drawings missing?** In concept plan mode the *View and layers* window says when coloured symbols show anyway: the **Season** tool deliberately shows the month’s colours (the drawings come back with the other tools); own plants and plants with a changed code have no drawing – the window lists them and points to the *Pictogram* field of the plant’s data card.
+
 ## 0.11.0 – 2026-12-06
 
 The plant database gains the species the market survey found in shops but the list lacked (171 → 215 species):
