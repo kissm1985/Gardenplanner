@@ -58,3 +58,9 @@ export const topHref = (p: Plant, embeddedOnly = false): string | null => {
   if (!key) return null;
   return embedded.get(key) ?? (embeddedOnly ? null : topUrl(p));
 };
+
+/** Species on the plan without a pictogram (own plants, changed codes): drawn as symbols on a concept plan. */
+export function plantsWithoutPictogram(items: { plantId: string }[], plantDb: Plant[]): Plant[] {
+  const used = new Set(items.map((i) => i.plantId));
+  return plantDb.filter((p) => used.has(p.code) && !pictogramOf(p));
+}

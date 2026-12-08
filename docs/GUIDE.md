@@ -78,7 +78,7 @@ The first time, a short three-step introduction shows the most important buttons
 **Plan style** (*View → Plan style*, or in ⚡ quick actions):
 
 - **Standard**: every plant is a coloured disc with its species code (e.g. purple coneflower = pink disc marked “EC”). The list and the legend use these.
-- **Concept plan** (the default for new projects, in every tier): each plant shows the species’ top-view drawing, sized by its mature spread; drifts keep their “code × count” label. Image exports follow it. The season view shows the monthly colours in both styles.
+- **Concept plan** (the default for new projects, in every tier): each plant shows the species’ top-view drawing, sized by its mature spread; drifts keep their “code × count” label. Image exports follow it. The season view shows the monthly colours in both styles. If coloured symbols show on a concept plan anyway, the *View and layers* window says why: the Season tool is on, or the plant has no drawing (an own plant, a changed code) – pick one in its *Pictogram* field.
 
 **Quick actions (⚡)**: on the right of the plan, above the zoom buttons. A searchable list of every feature (e.g. “replace”, “image”, “backup”), and the **steps of a first plan** checklist: area, fixed elements, plants, fixing errors, a variant, the list, a backup. The search comes first; tap anywhere on a step’s row to start it. Done steps tick themselves. On a computer **Ctrl+K** opens it too.
 

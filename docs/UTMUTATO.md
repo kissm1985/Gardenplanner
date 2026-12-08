@@ -78,7 +78,7 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 **Tervező mód** (*Nézet → Tervező mód*, vagy a ⚡ gyors műveletek között):
 
 - **Alap**: minden tő színes kör a fajkóddal (pl. bíbor kúpvirág = rózsaszín kör „EC” felirattal). Ezzel számol a lista és a jelmagyarázat.
-- **Koncepcióterv** (új projektnél ez az alapértelmezett, minden csomagban elérhető): a tövek helyén a faj felülnézeti rajza látszik, a kifejlett szélesség szerint méretezve; a foltok mellett továbbra is ott a „kód × darab” felirat. A képexport is így készül. Az évszaknézet mindkét módban a havi színeket mutatja.
+- **Koncepcióterv** (új projektnél ez az alapértelmezett, minden csomagban elérhető): a tövek helyén a faj felülnézeti rajza látszik, a kifejlett szélesség szerint méretezve; a foltok mellett továbbra is ott a „kód × darab” felirat. A képexport is így készül. Az évszaknézet mindkét módban a havi színeket mutatja. Ha koncepcióterv-módban mégis színes jelek látszanak, a *Nézet és rétegek* ablak megmondja, miért: az Évszak eszköz van bekapcsolva, vagy a növénynek nincs ábrája (saját növény, átírt kód) – neki az adatlap *Piktogram* mezőjében választhatsz egyet.
 
 **Gyors műveletek (⚡)**: a rajz jobb oldalán, a nagyítógombok fölött. Kereshető lista minden funkcióról (pl. „csere”, „kép”, „mentés”), és az **első terv lépései** ellenőrzőlista: terület, rögzített elemek, növények, hibák javítása, változat, lista, mentés. A kereső van legfelül; egy lépés sorára bárhol koppintva elindul. A kész lépések maguktól kipipálódnak. Számítógépen **Ctrl+K** is megnyitja.
 
