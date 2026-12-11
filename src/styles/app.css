@@ -4303,3 +4303,20 @@ mark.help-hit {
 .guide [id] {
   scroll-margin-top: 70px;
 }
+
+/* 0.13.0: the project's name sits in the top bar from 600 px up, at the start of the data row below that. */
+.area-meta > .meta-project {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 599.98px) {
+  .area-switch .project-name {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .area-meta > .meta-project,
+  .area-meta.no-area {
+    display: none;
+  }
+}

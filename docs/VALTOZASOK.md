@@ -6,7 +6,7 @@ A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal aljá
 
 - **Keresés a súgóban**: a súgó tetején keresőmező. A találatok fejezetenként, rövid részlettel jelennek meg, koppintásra odaugrik, a szövegben kiemelve; kis- és nagybetű, ékezet nem számít. Internet nélkül is működik.
 - **Vissza a tervhez a Listából**: „← Vissza a tervhez” gomb a lista fejlécében.
-- **Projekt neve a felső sávban**: a ház ikon mellett felül „Projekt neve: „…””, alatta a terület neve, mint eddig.
+- **Projekt neve**: számítógépen a ház ikon mellett felül „Projekt neve: „…””, alatta a terület neve, mint eddig; telefonon a felső sáv alatti adatsor elején, teljes szélességben.
 - **Felhasználási feltételek**: a „Tájékoztató adatok” pont a növényadatokról szól, az „és az árak” kimaradt (az árakról az *Adatforrások* rész szól); hatályos 2026. december 11-től.
 
 ## 0.12.0 – 2026-12-11

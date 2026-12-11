@@ -420,6 +420,8 @@ export function App({ loading }: { loading: boolean }) {
     { id: 'backup', label: t('Mentés fájlba', 'Save to file'), done: lastBackupAt() != null, run: go(() => backupNow(project)) },
   ];
 
+  const projectLabel = t(`Projekt neve: „${localName(project.name)}”`, `Project name: “${localName(project.name)}”`);
+
   return (
     <div className="app">
       {/* One page heading for screen readers: the project and the area being planned; sheets use h2. */}
@@ -443,7 +445,7 @@ export function App({ loading }: { loading: boolean }) {
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
           {/* 0.13.0: the project's name above the area's, so it is clear which is which. */}
-          <span className="project-name">{t(`Projekt neve: „${localName(project.name)}”`, `Project name: “${localName(project.name)}”`)}</span>
+          <span className="project-name">{projectLabel}</span>
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
         </button>
         <div className="top-actions">
@@ -492,14 +494,21 @@ export function App({ loading }: { loading: boolean }) {
         </div>
       </header>
       {/* The area's data on a row of its own, so "Fekvés: dél · Napsütés: egész nap" stays readable next to the buttons. */}
-      {area && (
-        <div className="area-meta">
-          <span>
-            {area.widthCm} × {area.lengthCm} cm
-          </span>{' '}
-          · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · <span>{facingLabel(area)}</span> · <span>{sunLabel(area)}</span>
-        </div>
-      )}
+      {/* On phones (< 600 px) the project's name leads this row: next to the house icon it would not fit (0.13.0). */}
+      <div className={`area-meta${area ? '' : ' no-area'}`}>
+        <span className="meta-project">
+          {projectLabel}
+          {area ? ' · ' : ''}
+        </span>
+        {area && (
+          <>
+            <span>
+              {area.widthCm} × {area.lengthCm} cm
+            </span>{' '}
+            · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · <span>{facingLabel(area)}</span> · <span>{sunLabel(area)}</span>
+          </>
+        )}
+      </div>
 
       <BackupReminder />
       <WhatsNew />

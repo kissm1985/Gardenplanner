@@ -65,28 +65,36 @@ test('list: back to the plan, plan unchanged', async ({ page }) => {
   await expect(page.locator('.meta-count')).toHaveText(count!);
 });
 
-test('top bar: project name above the area name, both languages, no overlap on a narrow phone', async ({ page }) => {
+test('project name: in the data row on phones, next to the house icon on wide screens; both languages', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
-  const proj = page.locator('.area-switch .project-name');
-  const area = page.locator('.area-switch .area-name');
-  await expect(proj).toHaveText('Projekt neve: „Kertem”');
-  await expect(area).toHaveText('Házoldali sáv');
-  const [p, a] = [(await proj.boundingBox())!, (await area.boundingBox())!];
-  expect(p.y + p.height).toBeLessThanOrEqual(a.y + 0.5);
-  const sw = (await page.locator('.area-switch').boundingBox())!;
-  expect(p.x + p.width).toBeLessThanOrEqual(sw.x + sw.width + 0.5);
+  const top = page.locator('.area-switch .project-name');
+  const row = page.locator('.area-meta .meta-project');
+  // Phone: the whole label is readable at the start of the row under the top bar.
+  await expect(top).toBeHidden();
+  await expect(row).toHaveText('Projekt neve: „Kertem” ·');
+  await expect(page.locator('.area-switch .area-name')).toHaveText('Házoldali sáv');
+  const [r, bar] = [(await row.boundingBox())!, (await page.locator('.area-meta').boundingBox())!];
+  expect(r.x + r.width).toBeLessThanOrEqual(bar.x + bar.width + 0.5);
+  expect(await row.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true); // not cut off
   // Renamed project: the label follows.
   await menuItem(page, 'Projekt: mentés, nyomtatás');
   const name = page.locator('dialog[open]').getByLabel('Projekt neve');
   await name.fill('Nyaraló');
   await name.blur();
   await page.locator('dialog[open] .sheet-head button[aria-label="Bezárás"]').click();
-  await expect(proj).toHaveText('Projekt neve: „Nyaraló”');
-  // English.
+  await expect(row).toContainText('Projekt neve: „Nyaraló”');
   await menuItem(page, 'English');
-  await expect(proj).toHaveText('Project name: “Nyaraló”');
+  await expect(row).toContainText('Project name: “Nyaraló”');
+
+  // Wide screen: next to the house icon, above the area name; not repeated in the row.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(top).toHaveText('Project name: “Nyaraló”');
+  await expect(row).toBeHidden();
+  const [p, a] = [(await top.boundingBox())!, (await page.locator('.area-switch .area-name').boundingBox())!];
+  expect(p.y + p.height).toBeLessThanOrEqual(a.y + 0.5);
+  expect(await top.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
 });
 
 test('terms: plant data is informational, without "and prices"', async ({ page }) => {
