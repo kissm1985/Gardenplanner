@@ -102,3 +102,50 @@ describe('juglone from a planted walnut (D2)', () => {
     ).toBe(true);
   });
 });
+
+// ---------- M4: list sorting (D9) ----------
+import { nextSort, sortRows } from '../../src/engine/bomSort';
+import { buildBom } from '../../src/engine/bom';
+
+describe('list sorting (D9)', () => {
+  const st = () => useProject.getState();
+  useProject.setState({ project: null, currentAreaId: null, past: [], future: [] });
+  st().createProject(['house-strip']);
+  st().selectArea(st().project!.areas[0].id);
+  st().addRow('LA', [
+    [60, 0],
+    [60, 400],
+  ]);
+  st().placePlant('TH', 20, 20);
+  st().placePlant('TH', 20, 120);
+  st().placePlant('AC', 30, 250);
+  const rows = buildBom(st().project!).rows;
+  const names = (r: typeof rows) => r.map((x) => x.plant.code);
+
+  it('the template has several species to sort', () => expect(rows.length).toBeGreaterThan(2));
+
+  it('no sort keeps the list order; asc and desc are mirror images on distinct values', () => {
+    expect(sortRows(rows, null)).toBe(rows);
+    const asc = sortRows(rows, { key: 'planted', dir: 'asc' });
+    for (let i = 1; i < asc.length; i++) expect(asc[i].planted).toBeGreaterThanOrEqual(asc[i - 1].planted);
+    const desc = sortRows(rows, { key: 'planted', dir: 'desc' });
+    for (let i = 1; i < desc.length; i++) expect(desc[i].planted).toBeLessThanOrEqual(desc[i - 1].planted);
+    const h = sortRows(rows, { key: 'max', dir: 'desc' });
+    for (let i = 1; i < h.length; i++) expect(h[i].plant.maxHeightCm).toBeLessThanOrEqual(h[i - 1].plant.maxHeightCm);
+    expect(rows.length).toBe(asc.length);
+  });
+
+  it('names in Hungarian alphabetical order, the input untouched', () => {
+    const before = names(rows);
+    const byName = sortRows(rows, { key: 'name', dir: 'asc' }).map((r) => r.plant.nameHu);
+    expect(byName).toEqual([...byName].sort((a, b) => a.localeCompare(b, 'hu')));
+    expect(names(rows)).toEqual(before);
+  });
+
+  it('a header press goes asc, then desc, and a new column starts asc', () => {
+    expect(nextSort(null, 'name')).toEqual({ key: 'name', dir: 'asc' });
+    expect(nextSort({ key: 'name', dir: 'asc' }, 'name')).toEqual({ key: 'name', dir: 'desc' });
+    expect(nextSort({ key: 'name', dir: 'desc' }, 'name')).toEqual({ key: 'name', dir: 'asc' });
+    expect(nextSort({ key: 'name', dir: 'desc' }, 'price')).toEqual({ key: 'price', dir: 'asc' });
+  });
+});

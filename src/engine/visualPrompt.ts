@@ -5,7 +5,6 @@ import { bbox, centroid } from '../model/geometry';
 import { SOIL_LABEL } from '../model/plants';
 import { AREA_KIND_LABEL, ORIENTATION_LABEL, type Area, type Camera, type PlacedItem, type Plant, type Project, type Pt } from '../model/types';
 import { CAMERA_FOV } from '../model/camera';
-import { gardenLocation } from '../model/location';
 import { fillPath, fillPolygon } from './fill';
 import { areaSunLevel } from './rules';
 import { mulchAdvice } from './schedule';
@@ -326,8 +325,8 @@ export function buildVisualPrompt(project: Project, area: Area, items: PlacedIte
   L.push(hu ? '## 2. Telek' : '## 2. Site');
   L.push(
     hu
-      ? `${localName(area.name, 'hu')}: ${fmt(area.widthCm)} × ${fmt(area.lengthCm)} m, ${area.kind ? AREA_KIND_LABEL[area.kind] : 'évelőágyás'}, ${ORIENTATION_LABEL[area.orientation]}i fekvés, ${sun === 'sun' ? 'napos' : sun === 'part' ? 'félárnyékos' : 'árnyékos'}${area.sunUntil ? ` (közvetlen nap ${area.sunUntil})` : ''}${area.soil ? `, ${SOIL_LABEL[area.soil]} talaj` : ''}. Hely: ${gardenLocation(project.settings).name} környéki kertes ház (Magyarország).`
-      : `${localName(area.name, 'en')}: ${fmt(area.widthCm)} × ${fmt(area.lengthCm)} m, ${area.kind ?? 'bed'}, facing ${ORIENT_EN[area.orientation]}, ${sun === 'sun' ? 'sunny' : sun === 'part' ? 'half shade' : 'shade'}${area.sunUntil ? ` (direct sun ${area.sunUntil})` : ''}${area.soil ? `, ${area.soil} soil` : ''}. Setting: a family house garden near ${gardenLocation(project.settings).name}, Hungary.`,
+      ? `${localName(area.name, 'hu')}: ${fmt(area.widthCm)} × ${fmt(area.lengthCm)} m, ${area.kind ? AREA_KIND_LABEL[area.kind] : 'évelőágyás'}, ${ORIENTATION_LABEL[area.orientation]}i fekvés, ${sun === 'sun' ? 'napos' : sun === 'part' ? 'félárnyékos' : 'árnyékos'}${area.sunUntil ? ` (közvetlen nap ${area.sunUntil})` : ''}${area.soil ? `, ${SOIL_LABEL[area.soil]} talaj` : ''}. Hely: magyarországi kertes ház.`
+      : `${localName(area.name, 'en')}: ${fmt(area.widthCm)} × ${fmt(area.lengthCm)} m, ${area.kind ?? 'bed'}, facing ${ORIENT_EN[area.orientation]}, ${sun === 'sun' ? 'sunny' : sun === 'part' ? 'half shade' : 'shade'}${area.sunUntil ? ` (direct sun ${area.sunUntil})` : ''}${area.soil ? `, ${area.soil} soil` : ''}. Setting: a family house garden in Hungary.`,
   );
   L.push(
     hu

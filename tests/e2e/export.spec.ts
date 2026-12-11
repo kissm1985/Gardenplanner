@@ -1,5 +1,6 @@
 import { menuItem, openView } from './helpers';
 import { readFileSync } from 'node:fs';
+import { shareUrl } from '../../src/engine/share';
 import { expect, test, type Page } from '@playwright/test';
 
 async function setup(page: Page) {
@@ -41,12 +42,14 @@ test('acceptance: JSON backup restores the project exactly', async ({ page }) =>
   expect(JSON.parse(readFileSync((await dl2.path())!, 'utf8'))).toEqual(saved);
 });
 
-test('share link opens a read-only page on another device', async ({ page, browser, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('a read-only link sent earlier still opens on another device', async ({ page, browser }) => {
+  // 0.12.0 no longer makes these links (D6), but the ones already sent must keep working.
   await setup(page);
   await menu(page);
-  await page.getByRole('button', { name: 'Csak olvasható link' }).click();
-  const link = await page.getByLabel('Megosztható link').inputValue();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Teljes mentés (JSON)' }).click()]);
+  const project = JSON.parse(readFileSync((await dl.path())!, 'utf8'));
+  await expect(page.locator('dialog[open]').getByRole('button', { name: 'Csak olvasható link' })).toHaveCount(0);
+  const link = shareUrl(project, page.url());
   expect(link).toContain('#view=');
   const other = await browser.newContext();
   const q = await other.newPage();

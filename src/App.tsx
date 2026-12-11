@@ -344,9 +344,9 @@ export function App({ loading }: { loading: boolean }) {
     },
     {
       id: 'project',
-      label: t('Projekt: betöltés, megosztás, nyomtatás, képek', 'Project: load, share, print, images'),
-      hint: t('Link, PNG, SVG, PDF, helyszín, névjegy', 'Link, PNG, SVG, PDF, location, about'),
-      words: 'pdf png link helyszín éghajlat',
+      label: t('Projekt: mentés, betöltés, nyomtatás, képek', 'Project: save, load, print, images'),
+      hint: t('JSON, PNG, SVG, PDF, névjegy', 'JSON, PNG, SVG, PDF, about'),
+      words: 'pdf png svg json mentés nyomtatás',
       run: () => setSheet('project'),
     },
     {

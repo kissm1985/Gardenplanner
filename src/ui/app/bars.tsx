@@ -193,8 +193,8 @@ export function TopMenu({
           <button type="button" role="menuitem" className="menu-help" onClick={run(onHelp)} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
             ? {t('Súgó', 'Help')}
           </button>
-          <button type="button" role="menuitem" onClick={run(onProject)} aria-label={t('Projekt: mentés, megosztás, nyomtatás', 'Project: save, share, print')}>
-            {t('Projekt: mentés, megosztás, nyomtatás', 'Project: save, share, print')}
+          <button type="button" role="menuitem" onClick={run(onProject)} aria-label={t('Projekt: mentés, nyomtatás', 'Project: save, print')}>
+            {t('Projekt: mentés, nyomtatás', 'Project: save, print')}
           </button>
           <button type="button" role="menuitem" onClick={run(toggleTheme)} aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}>
             {dark ? '☀' : '☾'} {dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}

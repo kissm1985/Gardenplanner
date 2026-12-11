@@ -6,14 +6,11 @@ import { NurseryPanel } from './NurseryPanel';
 import { PdfHeaderPanel } from './PdfHeaderPanel';
 import { About } from './About';
 import { embedTopViews } from './pictograms';
-import { LocationField } from './LocationField';
 import { backupNow, isInstalled, REMIND_AFTER_DAYS, useBackupState } from './backup';
 import { bomFromEntries } from '../engine/bom';
 import { parseProject } from '../engine/io';
-import { shareUrl } from '../engine/share';
 import { activeVariant, migrate, selectCurrentArea, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
-import { copy } from './clipboard';
 import { downloadBlob, downloadText } from './download';
 import { planSvg, svgToPng, type LegendRow } from './exportImage';
 import { t } from '../i18n';
@@ -47,12 +44,9 @@ export function ProjectPanel({
   const project = useProject((s) => s.project)!;
   const area = useProject(selectCurrentArea);
   const [msg, setMsg] = useState('');
-  const [link, setLink] = useState('');
-  const [noNotes, setNoNotes] = useState(false);
   const [orient, setOrient] = useState<Orientation>('portrait');
   const [withLegend, setWithLegend] = useState(true);
   const fileRef = useRef<HTMLInputElement>(null);
-  const linkRef = useRef<HTMLTextAreaElement>(null);
   const month = useUi((s) => (s.tool === 'season' ? s.month : null));
 
   const load = async (file: File) => {
@@ -108,26 +102,6 @@ export function ProjectPanel({
     }
   };
 
-  const makeLink = async () => {
-    track('export', { format: 'link' });
-    const url = shareUrl(project, location.href, { withoutNotes: noNotes });
-    setLink(url);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: t(`${localName(project.name)} – kerterv`, `${localName(project.name)} – garden plan`), url });
-        return;
-      } catch {
-        /* fall back to copy */
-      }
-    }
-    const ok = await copy(url, linkRef.current);
-    setMsg(
-      ok
-        ? t('A link kimásolva. Telefonon is megnyitható, csak olvasható.', 'Link copied. It opens on phones too, read-only.')
-        : t('Jelöld ki és másold ki a linket a mezőből.', 'Select and copy the link from the box.'),
-    );
-  };
-
   return (
     <div className="form">
       <label className="field">
@@ -167,40 +141,6 @@ export function ProjectPanel({
       <NurseryPanel />
 
       <fieldset className="field-group">
-        <legend>{t('Megosztás', 'Sharing')}</legend>
-        <p className="share-notice">
-          {t(
-            'Aki megkapja a linket, látja a területek nevét, a növényeket és a jegyzeteket. A link a csevegőkben és a böngészőelőzményekben is megmarad, ezért ne legyen benne cím vagy név, amit nem szeretnél továbbadni. Háttérkép, látványkép és saját növényfotó nem kerül bele.',
-            'Whoever gets the link sees the area names, the plants and the notes. The link stays in chats and browser history, so keep out addresses or names you would not pass on. Background images, visualisations and own plant photos are never included.',
-          )}
-        </p>
-        <label className="check">
-          <input type="checkbox" checked={noNotes} onChange={(e) => setNoNotes(e.target.checked)} />
-          <span>{t('Jegyzetek nélkül', 'Without notes')}</span>
-        </label>
-        <button type="button" className="btn btn-small" onClick={makeLink}>
-          {t('Csak olvasható link', 'Read-only link')}
-        </button>
-        {link && (
-          <textarea
-            ref={linkRef}
-            className="sched-text"
-            readOnly
-            rows={3}
-            value={link}
-            onFocus={(e) => e.currentTarget.select()}
-            aria-label={t('Megosztható link', 'Shareable link')}
-          />
-        )}
-        <p className="mono muted">
-          {t(
-            'A terv a link végében, kódolva utazik – nincs szerver. A rajzon lévő változatokat mutatja.',
-            'The plan travels encoded at the end of the link – no server. It shows the variants on the plan.',
-          )}
-        </p>
-      </fieldset>
-
-      <fieldset className="field-group">
         <legend>
           {t('Kép a rajzról', 'Image of the plan')}
           {area ? ` – ${localName(area.name)}` : ''}
@@ -226,8 +166,6 @@ export function ProjectPanel({
               )}
         </p>
       </fieldset>
-
-      <LocationField />
 
       <fieldset className="field-group">
         <legend>{t('Látványterv ChatGPT-nek', 'Visualisation with ChatGPT')}</legend>

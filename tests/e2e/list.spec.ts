@@ -46,8 +46,10 @@ test('plant list: counts, reserve, copy as table, CSV and XLSX download', async 
 
   // Status: mark all lavender ordered, filter.
   await page.getByLabel('Levendula státusza').selectOption('ordered');
-  await page.getByRole('button', { name: 'kell', exact: true }).click();
+  // The status filter is in the table (on a phone: in the row above the cards); no filter buttons any more (0.12.0).
+  await expect(page.getByRole('button', { name: 'kell', exact: true })).toHaveCount(0);
+  await page.getByLabel('Státusz szűrő').selectOption('needed');
   await expect(page.getByText('Nincs „kell” státuszú tő.')).toBeVisible();
-  await page.getByRole('button', { name: 'megrendelve', exact: true }).click();
+  await page.getByLabel('Státusz szűrő').selectOption('ordered');
   await expect(page.locator('table.bom tbody tr').first()).toContainText('Levendula');
 });

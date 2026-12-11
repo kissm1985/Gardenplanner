@@ -268,7 +268,7 @@ export interface Settings {
   seedVersion?: number;
   /** How plants are drawn: coloured symbols with codes (default) or the concept plan's top-view pictograms. */
   planStyle?: 'symbol' | 'concept';
-  /** Where the garden is (frost dates, brief); Győr when missing. */
+  /** Saved by versions before 0.12.0 (frost dates, brief); kept in the file but no longer used. */
   location?: GardenLocation;
 }
 

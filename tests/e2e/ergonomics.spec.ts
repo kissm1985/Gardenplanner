@@ -131,7 +131,7 @@ test('project sheet: backup first, tier folded; idea picker without a scroll box
   await expect(page.locator('.ruler-span')).toHaveCount(2);
   expect(await page.locator('.rulers .is-out').count()).toBeGreaterThan(0);
 
-  await menuItem(page, 'Projekt: mentés, megosztás, nyomtatás');
+  await menuItem(page, 'Projekt: mentés, nyomtatás');
   const dlg = page.locator('dialog[open]');
   await expect(dlg.locator('.tier-summary')).toBeVisible();
   const legends = await dlg.locator('legend, .tier-summary').allTextContents();

@@ -2163,21 +2163,7 @@ table.cmp-table {
   gap: 12px;
 }
 .sched-window {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 10px;
-  align-items: end;
-}
-.sched-window .btn {
-  grid-column: 1 / -1;
-}
-@media (min-width: 640px) {
-  .sched-window {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  }
-  .sched-window .btn {
-    grid-column: auto;
-  }
+  margin: 0;
 }
 .sched-progress {
   display: grid;
@@ -4181,4 +4167,44 @@ h2.eyebrow {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   font-size: 13px;
   line-height: 1.4;
+}
+/* Plant list (0.12.0): sortable column headers with the status filter in its header; on a phone a row above the cards. */
+.bom th .th-sort {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.bom th .th-arrow {
+  font-size: 10px;
+  color: var(--mute);
+}
+.bom th[aria-sort='ascending'] .th-arrow,
+.bom th[aria-sort='descending'] .th-arrow {
+  color: var(--accent);
+}
+.bom th .lv-status-filter {
+  display: block;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 12px;
+}
+.lv-sortbar {
+  display: none;
+  gap: 8px;
+  margin: 8px 0;
+}
+.lv-sortbar .field {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .lv-sortbar {
+    display: flex;
+  }
 }
