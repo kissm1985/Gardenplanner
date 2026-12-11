@@ -2,6 +2,13 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.13.0 – 2026-12-11
+
+- **Search the help**: a search field at the top of the help. Results are listed by chapter with a short excerpt, a tap jumps there, matches are highlighted; case and accents do not matter. Works offline too.
+- **Back to the plan from the List**: a “← Back to the plan” button in the list header.
+- **Project name in the top bar**: next to the house icon, “Project name: “…”” on top, the area name below it as before.
+- **Terms of use**: the “Information only” point is about plant data, without “and prices” (prices are covered under *Data sources*); effective from 11 December 2026.
+
 ## 0.12.0 – 2026-12-11
 
 A simpler interface with labels that say what they mean:

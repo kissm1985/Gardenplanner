@@ -68,10 +68,10 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 **Felső sáv**
 
 - **Házikó**: vissza a kezdőoldalra (projektek, példatervek, sablonok).
-- **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta, külön sorban látszik a terület mérete, a tövek száma, a **Fekvés: …** (pl. *Fekvés: dél*) és a **Napsütés: …** (pl. *Napsütés: 13:00-ig* vagy *Napsütés: félárnyék*).
+- **Projekt neve: „…” / A terület neve ▾**: felül kis betűvel a projekt neve, alatta a terület neve; erre koppintva váltasz a területek között, és itt hozol létre újat. Alatta, külön sorban látszik a terület mérete, a tövek száma, a **Fekvés: …** (pl. *Fekvés: dél*) és a **Napsütés: …** (pl. *Napsütés: 13:00-ig* vagy *Napsütés: félárnyék*).
 - **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik. Visszavonás után néhány másodpercig „*Visszavonva* · **Újra**” sáv jelenik meg, így a lépés egy koppintással visszahozható.
 - **◫ Nézet**: felül a **Gyakori** kapcsolók (növények, méretvonalak, rács, figyelmeztetések, mágnes, fotók, növényméret), alatta összecsukva a **Haladó: további rétegek** (háttérkép, tőtáv-körök, rögzített elemek, juglone-zóna, kamera), majd a **tervező mód** (alap vagy koncepcióterv, lásd lent), **megjelenés** (automatikus, világos, sötét), **nyelv**; innen nyílik a növényadatbázis, a rögzített elemek, az ötletgenerátor, valamint a menetrend és gondozás.
-- **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg, panelként: telefonon a képernyő alsó felén, számítógépen jobb oldalt, így olvasás közben a terv látszik és használható. **Esc** vagy **×** zárja be.
+- **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg, panelként: telefonon a képernyő alsó felén, számítógépen jobb oldalt, így olvasás közben a terv látszik és használható. **Esc** vagy **×** zárja be. Felül a **Keresés a súgóban** mezővel szövegre kereshetsz (kis- és nagybetű, ékezet nem számít): a találatok fejezetenként, rövid részlettel jelennek meg, koppintásra odaugrik, a szövegben pedig sárgán ki vannak emelve. Internet nélkül is működik.
 - **⋯ Projekt**: mentés, betöltés, képek, nyomtatás. **⋯ Látványterv**: 3D kép és ChatGPT-leírás (lásd a [16. fejezetet](#16-látványterv-3d-és-chatgpt)).
 - **Kerek jelvény**: **⚠ és a figyelmeztetések száma** (piros, ha hiba van); ha nincs gond, zöld **✓**. Koppintásra nyílik a lista.
 
@@ -458,6 +458,7 @@ A **Lista** eszköz azt a tervet összesíti, **amelyik a rajzon látszik** (ez 
 - **Másolás szövegként**: üzenetbe, e-mailbe.
 - **Exportálás** gomb: alatta van a **Másolás táblázatként (Excel)** (beillesztve helyes oszlopokat ad), a **CSV**, az **XLSX** (fájl letöltése) és a **Megosztás** (telefonon a megosztó menüvel).
 - **Telefonon** a táblázat soronként kártyaként jelenik meg, így nem kell oldalra görgetni.
+- **← Vissza a tervhez**: a lista fejlécében; a tervhez visz (Kijelölés eszköz), a terv nem változik.
 
 <br clear="right">
 

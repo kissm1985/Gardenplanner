@@ -442,6 +442,8 @@ export function App({ loading }: { loading: boolean }) {
           <HomeIcon size={28} />
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
+          {/* 0.13.0: the project's name above the area's, so it is clear which is which. */}
+          <span className="project-name">{t(`Projekt neve: „${localName(project.name)}”`, `Project name: “${localName(project.name)}”`)}</span>
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
         </button>
         <div className="top-actions">

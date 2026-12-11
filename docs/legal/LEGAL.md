@@ -2,14 +2,14 @@
 
 Planterra · Created by Kiss-Mihály István · © 2026 Kiss-Mihály István. All rights reserved.
 
-*Effective from 30 October 2026. This text is an informational draft; have it reviewed by a lawyer before public release.*
+*Effective from 11 December 2026. This text is an informational draft; have it reviewed by a lawyer before public release.*
 
 ## Terms of use
 
 1. **The app.** Planterra is a garden planning app that runs in the browser on your own device. There is no sign-up, and it is free to use.
 2. **Copyright.** The app (program, interface, texts, visual identity, compilation of the plant database) is the author’s intellectual property. It may not be copied, distributed, modified or made publicly available without the author’s prior written permission. Bundled third-party components are under their own licences (see below).
 3. **Your plans.** The plans, notes, uploaded photos and visualisations you make are yours. The app does not send them to the author.
-4. **Information only.** Plant data (size, spacing, light and water needs, toxicity, juglone tolerance, soil, bloom) and prices are for information only; some are marked “to be checked”. Toxicity data is not medical or veterinary advice. Check it in a reliable source before planting, especially near children and pets.
+4. **Information only.** Plant data (size, spacing, light and water needs, toxicity, juglone tolerance, soil, bloom) is for information only; some of it is marked “to be checked”. Toxicity data is not medical or veterinary advice. Check it in a reliable source before planting, especially near children and pets.
 5. **Artificial intelligence.** The Visualisation feature makes a description and a plan that *you* send to an outside service (e.g. ChatGPT). The image made there is an illustration, not an exact plan. That service’s own terms apply to its use. Planterra is not affiliated with OpenAI; ChatGPT is a trademark of OpenAI.
 6. **Liability.** The app is provided “as is”. To the extent the law allows, the author is not liable for damage from planting or buying based on the plans, from plant toxicity, or from loss of data. Make backups regularly (⋯ → Full backup).
 7. **Changes.** These terms may change; the current version is always in the app.
