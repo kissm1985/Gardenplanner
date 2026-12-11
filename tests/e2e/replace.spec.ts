@@ -11,7 +11,8 @@ test('replace every lavender with catmint from the selection bar; undo restores'
   await page.mouse.click(b.x + 60 * cm, b.y + 100 * cm);
   await page.mouse.click(b.x + 60 * cm, b.y + 500 * cm); // 11 LA
   await page.getByRole('button', { name: 'Növény', exact: true }).click();
-  await page.mouse.click(b.x + 20 * cm, b.y + 300 * cm); // 12th LA, single plant (the palette covers the lower part)
+  // 12th LA, single plant: above the row, so its resize handle (kept clear of the plant's middle) does not cover the row.
+  await page.mouse.click(b.x + 20 * cm, b.y + 40 * cm);
   await expect(page.locator('.meta-count')).toHaveText('12 tő');
 
   await page.getByRole('button', { name: 'Kijelölés', exact: true }).click();

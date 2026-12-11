@@ -25,7 +25,7 @@ All data stays on your own device, there is no sign-up, and after the first visi
 12. [Season view](#12-season-view)
 13. [Plant list, ordering, cost](#13-plant-list-ordering-cost)
 14. [Planting schedule and care](#14-planting-schedule-and-care)
-15. [Saving, sharing, printing, images](#15-saving-sharing-printing-images)
+15. [Saving, printing, images](#15-saving-printing-images)
 16. [Visualisation (3D and ChatGPT)](#16-visualisation-3d-and-chatgpt)
 17. [Installing on the phone, offline use](#17-installing-on-the-phone-offline-use)
 18. [Tips and FAQ](#18-tips-and-faq)
@@ -68,11 +68,11 @@ The first time, a short three-step introduction shows the most important buttons
 **Top bar**
 
 - **House**: back to the start page (projects, example plans, templates).
-- **Area name ▾**: switch between areas and create new ones here. Below it: the size of the area, the number of plants, the facing and the sun.
+- **Area name ▾**: switch between areas and create new ones here. Below it, on its own row: the size of the area, the number of plants, **Facing: …** (e.g. *Facing: south*) and **Sun: …** (e.g. *Sun: until 13:00* or *Sun: part shade*).
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too. After an undo, “*Undone* · **Redo**” shows for a few seconds, so one tap brings the step back.
 - **◫ View**: the **Common** switches first (plants, dimensions, grid, warnings, snap, photos, plant size), then, folded, **Advanced: more layers** (background, spacing circles, fixed elements, juglone zone, camera), then the **plan style** (standard or concept plan, see below), **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
 - **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use, as a panel: the lower half of a phone screen, the right side on a computer, so the plan stays visible and usable while you read. **Esc** or **×** closes it.
-- **⋯ Project**: save, load, share, images, visualisation, print.
+- **⋯ Project**: save, load, images, print. **⋯ Visualisation**: 3D image and ChatGPT brief (see [chapter 16](#16-visualisation-3d-and-chatgpt)).
 - **Round badge**: **⚠ and the number of warnings** (red when there is an error); a green **✓** when all is fine. Tap it for the list.
 
 **Plan style** (*View → Plan style*, or in ⚡ quick actions):
@@ -170,17 +170,21 @@ Fixed elements are not plants but part of the plan: the rules and the idea gener
 |---|---|
 | **Lawn strip** | Tap its corners, then *Done*. Plants may go on it (e.g. a tree or bulbs in the grass) without a warning; the lawn does not count towards the bed area. |
 | **Paving, Gravel bed, Mulch** | Drag out the rectangle; a tap places one of the default size. |
-| **Path** | Drag along the line; it follows the longer direction. |
+| **Timber deck, Concrete, Driveway, Grass paver, Artificial turf, Sandpit** | Drag out the rectangle; a tap places one of the default size. |
+| **Wildflower meadow, Rock garden, Rain garden** | Drag out the rectangle. These can be planted. |
+| **Path, Stepping stones** | Drag along the line; it follows the longer direction. |
 
 **Objects**
 
 | Element | How you draw it |
 |---|---|
-| **Wall, Fence** | Drag along the line; it follows the longer direction. |
-| **Pond, Shed, Raised bed** | Drag out the rectangle (the pond becomes an oval); a tap places one of the default size. |
-| **Window, Tap, Manhole, Well, Compost bin, Rain barrel, Tree, Walnut, Bench, Other** | Tap the plan where it should go. |
+| **Fence** | Drag along the line; it follows the longer direction. |
+| **Pond, Shed, Raised bed, Pergola** | Drag out the rectangle (the pond becomes an oval); a tap places one of the default size. |
+| **Tap, Manhole, Well, Compost bin, Rain barrel, Bench, Table and chairs, Fire pit, grill, Garden light, Bird bath, Other** | Tap the plan where it should go. |
 
-**Gravel beds**, **mulch** and **raised beds** can be planted. A plant on paving, a path, pond, well, shed, compost bin, rain barrel, bench, tap or manhole gets a warning, and the idea generator and zone fill leave them free.
+**Gravel beds**, **mulch**, **raised beds**, **wildflower meadows**, **rock gardens**, **rain gardens** and the ground under a **pergola** can be planted. A plant on paving, a path, deck, concrete, driveway, grass paver, artificial turf, sandpit, pond, well, shed, compost bin, rain barrel, bench, table, fire pit, light, bird bath, tap or manhole gets a warning, and the idea generator and zone fill leave them free.
+
+**Wall, Window, Tree, Walnut**: since 0.12.0 these are no longer offered for new elements. Older plans, templates and examples keep them: they are drawn, can be edited, and the rules still use them. Plant trees and walnuts **as plants** (e.g. *Juglans regia*).
 
 **After placing**, the app switches to the **Select** tool by itself and the new element stays selected: drag it, resize it, or edit it with **Details**. For another element tap **Surfaces** or **Objects** again. (Likewise after a drift, a row, a curve or a lawn strip, Select is active; after single plants the Plant tool stays, so you can place several in a row.)
 
@@ -196,7 +200,7 @@ Fixed elements are not plants but part of the plan: the rules and the idea gener
 
 **Walnut and the juglone zone**
 
-Walnut roots release juglone, which harms many plants. The zone radius is set in the *Fixed elements* list (15 m by default). Inside the zone the app flags species whose juglone tolerance is undocumented or sensitive.
+Walnut roots release juglone, which harms many plants. A **walnut planted** on the plan (*Juglans*, e.g. JG) marks the zone itself, and so does a *Walnut* element in an older plan. The zone radius is set in the *Fixed elements* list (15 m by default). Inside the zone the app flags species whose juglone tolerance is undocumented or sensitive.
 
 **Background image**
 
@@ -445,7 +449,7 @@ The **List** tool totals **the plan on screen** (which is also the chosen varian
 - **Planting**: how many plants go in the ground.
 - **Order**: how many to order, with a **spare**. The spare % can be set (that much more to replace plants that fail); trees get none.
 - **Estimated cost**: hidden by default. Switch prices on with **Show prices** at the top of the list (or in *Menu → View and layers → Show prices*); then the list, the totals, the exports and the print show them. Prices marked “est.” are estimates, “shop” ones come from real offers. The browser remembers the setting.
-- **Filter**: *Combined* or per area; by status (*needed, ordered, have it, planted*).
+- **Sorting and filtering**: tap any column header for ascending order, again for descending. The status filter (*all, needed, ordered, have it, planted*) is in the **Status** column header. On a phone two drop-downs sit above the cards: **Sort** and **Status filter**. At the top: *Combined* or per area.
 - **Status**: can be set for a whole species at once in the table.
 - **Copy as text**: for messages and e-mail.
 - **Export** button: it holds **Copy as table (Excel)** (pastes into the right columns), **CSV**, **XLSX** (download a file) and **Share** (the share menu on phones).
@@ -457,7 +461,7 @@ The **List** tool totals **the plan on screen** (which is also the chosen varian
 
 Open it with **Planting schedule and care →** at the top of the *List* (or *View → Schedule and care*).
 
-- **Schedule**: give the start and end of planting. The app splits the work into days based on the area:
+- **Schedule**: made for the next autumn planting period (20 October – 3 November), no dates to enter; a period saved by an older version and its ticks are kept. The app splits the work into days based on the area:
   - soil preparation;
   - drip line and fabric, if ticked for the area;
   - trees first, then perennials by species;
@@ -465,26 +469,24 @@ Open it with **Planting schedule and care →** at the top of the *List* (or *Vi
   - a spare day for rain or late delivery.
 
   Tasks can be ticked off; **Copy the schedule as text** gives a text ready to share.
-- **Care calendar** for the climate of Győr: month by month, the tasks for the species in the plan (e.g. cutting back lavender, combing out grasses, watering young trees in drought).
+- **Care calendar** for the Hungarian climate (national average; the frost notes use it too, about 15 April and 25 October): month by month, the tasks for the species in the plan (e.g. cutting back lavender, combing out grasses, watering young trees in drought).
 - **Mulch advice**: light 4–8 mm gravel around drought-tolerant plants, bark elsewhere, with the recommended depth.
 
-## 15. Saving, sharing, printing, images
+## 15. Saving, printing, images
 
 <img src="img/en/16-projekt.png" width="280" align="right" alt="Project menu">
 
 **Automatic saving**: your work is saved on the device after every change; there is no “Save” button.
 
-The **⋯** (Menu) button in the top bar → **Project: save, share, print**:
+The **⋯** (Menu) button in the top bar → **Project: save, print**:
 
 - **Project name**
 - **Full backup (JSON)**: the whole project in one file. Use it to move to another device; it is also your backup. On a computer (Chrome, Edge) you can pick the folder too. Above it you see when you last backed up and whether the browser keeps the plan permanently. **Load from JSON** restores it (it replaces the current plan); the file is checked first, and a broken or oversized backup is refused.
 - **Backup reminder**: once there is something to lose and you have not backed up for a week (or ever), a bar below the top bar and on the start page says so. **Save to file** or **Later** (quiet for 3 days). In the *Project* sheet **Save and restore** comes first; when the plan is at risk, the backup status is highlighted with ⚠.
-- **Location and climate**: which town the garden is near (or your own frost dates). The schedule’s frost notes and the visualisation brief use it.
 - **About**: version, author, **Legal information and privacy** (terms of use, privacy notice, data sources) and the **open-source licences**.
-- **Read-only link**: the plan travels encoded at the end of the link, no server. Whoever opens it sees the plan and the list but can’t change them. Tick **Without notes** to leave the notes out; background images, visualisations and own plant photos are never included.
-- **Image of the plan**: **PNG** or **SVG**, optionally **with a legend** (code → plant name, Latin name, count).
-- **Visualisation**: 3D and ChatGPT, see the next chapter.
-- **Print / save as PDF**: A4, portrait or landscape. One page per area: plan view, four seasons, plant list, warnings, with a summary at the end. Save as PDF from the browser’s print dialog (“Save as PDF”).
+- **Print and export** (one block):
+  - **Image of the plan**: **PNG** or **SVG**, optionally **with a legend** (code → plant name, Latin name, count).
+  - **Print / save as PDF**: A4, portrait or landscape. One page per area: plan view, four seasons, plant list, warnings, with a summary at the end. Save as PDF from the browser’s print dialog (“Save as PDF”).
 - **Show the intro again**
 
 <br clear="right">
@@ -502,7 +504,7 @@ The **Visualisation** window makes two kinds of visualisation:
 
 <img src="img/en/17-chatgpt.png" width="280" align="right" alt="Visualisation with ChatGPT">
 
-**Opening it**: the **🖼 Visualisation** button in the **Variants** window, or **⋯ Project → Open visualisation**. It is made for the variant being edited on the plan.
+**Opening it**: **⋯ → 🖼 Visualisation** in the top bar, or the **🖼 Visualisation** button in the **Variants** window. It is made for the variant being edited on the plan. The ChatGPT part is a single block (*Image with ChatGPT*) with three subheadings: **1. Viewpoint**, **2. Style and mood**, **3. Finished images**.
 
 1. **Viewpoint on the plan**: place the camera with **📷 Viewpoint on the plan**. Press where you stand (e.g. on the terrace) and drag towards where you look. The orange view cone shows what will be in the picture. It can be moved or removed later. On the plan the camera only shows while you place it and while the Visualisation window is open; otherwise turn it on with *View → Layers → Visualisation viewpoint (camera)*.
 2. **Image**: from the camera (eye level), bird’s-eye, both (two images), or a generic view from the bottom edge.
@@ -573,7 +575,7 @@ Yes: *View → Language → Magyar*. The interface, warnings, lists and exports 
 **↶ Undo**, up to 100 steps. Deleted areas, variants and replacements come back too.
 
 **How can someone else look at my plan?**
-**⋯ → Read-only link**. If they should edit it too, send the **Full backup (JSON)** file; they open it with *Load from JSON*.
+Send the **Full backup (JSON)** file (*⋯ Project*); they open it with *Load from JSON*. The list can also be sent with *List → Export → Share*. Since 0.12.0 the app no longer makes read-only links, but links sent earlier still open.
 
 **Is the plant data accurate?**
 The starting list is built from general horticultural data. Uncertain data (especially toxicity, juglone tolerance and estimated prices) is marked **to check**; look it up before buying and correct it in the database.
@@ -583,7 +585,7 @@ The starting list is built from general horticultural data. Uncertain data (espe
 
 **Several projects**: on the start page **Your projects** lists the plans stored on this device (open, copy, rename, delete). The **Continue** button (filled, as it is the main step) opens the area you edited last. After an update a short bar names the new version once; **What’s new?** shows the changes, **OK** hides it. Start a new project with **+ New project**: first give its name (the suggested “My garden 2”, “My garden 3”… can be changed) and whether it starts **empty** or with a **template** (with a template you go straight to the planner); later rename it from the ⋯ menu. Tap a project to open its page, where its areas are and where you make new ones (see [chapter 1](#1-first-start)). Images (background, own photos, visualisations) are stored separately, once each, so saving stays quick.
 
-**Menu**: the **⋯** button in the top bar holds **Project: save, share, print**, **View and layers**, **Redo**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions**, **Keyboard shortcuts** and **Feedback**.
+**Menu**: the **⋯** button in the top bar holds **Project: save, print**, **🖼 Visualisation**, **Dark mode**, the language switch (**English / Magyar**), **Quick actions**, **Keyboard shortcuts** and **Feedback**.
 
 **Tiers** (*Project* window → **Tier**, tap to open): one app, three levels. There are no payments yet: choose freely; no plan is lost when you switch.
 

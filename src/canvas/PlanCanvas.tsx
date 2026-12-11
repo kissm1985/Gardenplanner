@@ -42,7 +42,7 @@ type Gesture =
   | { mode: 'vertex'; id: string; index: number; points: Pt[]; start: P2; moved: boolean }
   | { mode: 'pinch'; view: View; start: Map<number, P2> }
   | { mode: 'fxrect'; type: FixtureType; a: Pt; startPx: P2; moved: boolean }
-  | { mode: 'resize'; id: string; center: Pt; plant: Plant; start: P2; moved: boolean }
+  | { mode: 'resize'; id: string; center: Pt; plant: Plant; start: P2; moved: boolean; offset: number }
   | { mode: 'fxresize'; f: Fixture; start: P2; moved: boolean }
   | { mode: 'camera'; at: Pt; start: P2; moved: boolean };
 
@@ -220,7 +220,11 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     } else if (tool === 'select' && target.getAttribute?.('data-resize')) {
       const it = items.find((i) => i.id === target.getAttribute('data-resize'));
       const pl = it && plants.get(it.plantId);
-      if (it?.kind === 'plant' && pl) gesture.current = { mode: 'resize', id: it.id, center: [it.x, it.y], plant: pl, start: p, moved: false };
+      if (it?.kind === 'plant' && pl) {
+        // The handle of a small plant sits beyond its edge: measure the drag from where it was grabbed, so the size does not jump.
+        const offset = dist(toWorld(p), [it.x, it.y]) - plantRadius(effectivePlant(pl, it), settings.showMatureSize);
+        gesture.current = { mode: 'resize', id: it.id, center: [it.x, it.y], plant: pl, start: p, moved: false, offset };
+      }
     } else if ((tool === 'select' || tool === 'fixtures') && fxResize) {
       const f = area.fixtures.find((x) => x.id === fxResize);
       if (f) gesture.current = { mode: 'fxresize', f, start: p, moved: false };
@@ -304,7 +308,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     } else if (g.mode === 'resize') {
       if (!g.moved && Math.hypot(p.x - g.start.x, p.y - g.start.y) < 3) return;
       g.moved = true;
-      setResize({ id: g.id, spreadCm: spreadFromRadius(dist(toWorld(p), g.center), settings.showMatureSize) });
+      setResize({ id: g.id, spreadCm: spreadFromRadius(Math.max(1, dist(toWorld(p), g.center) - g.offset), settings.showMatureSize) });
     } else if (g.mode === 'fxrect') {
       if (!g.moved && Math.hypot(p.x - g.startPx.x, p.y - g.startPx.y) < TAP_SLOP_PX) return;
       g.moved = true;
@@ -395,7 +399,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
     if (g.mode === 'resize') {
       setResize(null);
       if (g.moved) {
-        const sp = spreadFromRadius(dist(toWorld(p), g.center), settings.showMatureSize);
+        const sp = spreadFromRadius(Math.max(1, dist(toWorld(p), g.center) - g.offset), settings.showMatureSize);
         useProject.getState().updateItems([g.id], { spreadCm: sp === g.plant.spreadCm ? undefined : sp });
       }
       return;

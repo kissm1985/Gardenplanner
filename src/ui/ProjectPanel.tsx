@@ -28,19 +28,7 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, '');
 
 /** Project menu: name, backup/restore, share link, images, print, intro. */
-export function ProjectPanel({
-  onPrint,
-  onIntro,
-  onDone,
-  onVisual,
-  onLegal,
-}: {
-  onPrint: (o: Orientation) => void;
-  onIntro: () => void;
-  onDone: () => void;
-  onVisual: () => void;
-  onLegal: () => void;
-}) {
+export function ProjectPanel({ onPrint, onIntro, onDone, onLegal }: { onPrint: (o: Orientation) => void; onIntro: () => void; onDone: () => void; onLegal: () => void }) {
   const project = useProject((s) => s.project)!;
   const area = useProject(selectCurrentArea);
   const [msg, setMsg] = useState('');
@@ -140,11 +128,13 @@ export function ProjectPanel({
 
       <NurseryPanel />
 
+      {/* 0.12.0: images and print in one block. */}
       <fieldset className="field-group">
-        <legend>
+        <legend>{t('Nyomtatás és exportálás', 'Print and export')}</legend>
+        <h4 className="group-sub">
           {t('Kép a rajzról', 'Image of the plan')}
           {area ? ` – ${localName(area.name)}` : ''}
-        </legend>
+        </h4>
         <div className="form-actions form-actions-start">
           <button type="button" className="btn btn-small" onClick={() => image('png')} disabled={!area}>
             PNG
@@ -165,23 +155,7 @@ export function ProjectPanel({
                 'The edited variant in base colours. From the season view you get that month’s colours.',
               )}
         </p>
-      </fieldset>
-
-      <fieldset className="field-group">
-        <legend>{t('Látványterv ChatGPT-nek', 'Visualisation with ChatGPT')}</legend>
-        <p className="mono muted">
-          {t(
-            'Leírás és rajz a ChatGPT-nek egy lépésben, nézőponttal, stílussal; a kész képek a változat mellett maradnak.',
-            'Description and plan for ChatGPT in one step, with a viewpoint and style; the finished images stay with the variant.',
-          )}
-        </p>
-        <FeatureButton feature="visual" className="btn btn-small btn-primary" onClick={onVisual} disabled={!area}>
-          {t('Látványterv megnyitása', 'Open visualisation')}
-        </FeatureButton>
-      </fieldset>
-
-      <fieldset className="field-group">
-        <legend>{t('Nyomtatás / PDF (A4)', 'Print / PDF (A4)')}</legend>
+        <h4 className="group-sub">{t('Nyomtatás / PDF (A4)', 'Print / PDF (A4)')}</h4>
         <div className="seg">
           <label className="seg-item">
             <input type="radio" name="orient" checked={orient === 'portrait'} onChange={() => setOrient('portrait')} />

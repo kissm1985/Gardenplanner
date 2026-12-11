@@ -4208,3 +4208,13 @@ h2.eyebrow {
     display: flex;
   }
 }
+
+/* 0.12.0: subheadings inside one block (Visualisation, Print and export). */
+.group-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.group-sub:first-of-type {
+  margin-top: 0;
+}

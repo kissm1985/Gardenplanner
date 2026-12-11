@@ -104,8 +104,7 @@ test('background image: upload, then set the scale with two points', async ({ pa
 test('ChatGPT visualisation: brief is copied and the plan PNG downloads', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await setup(page);
-  await menu(page);
-  await page.getByRole('button', { name: 'Látványterv megnyitása' }).click();
+  await menuItem(page, 'Látványterv');
   await page.locator('dialog[open]').getByLabel('Évszak').selectOption('2');
   await page.getByRole('button', { name: 'Leírás másolása' }).click();
   const text = await page.getByLabel('Leírás a látványtervhez').inputValue();

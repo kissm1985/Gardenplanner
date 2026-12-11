@@ -154,6 +154,7 @@ export function FixtureBar({ id, label, onProps }: { id: string; label: string; 
 export function TopMenu({
   onHelp,
   onProject,
+  onVisual,
   onQuick,
   onFeedback,
   onKeys,
@@ -161,6 +162,7 @@ export function TopMenu({
   onKeys: () => void;
   onHelp: () => void;
   onProject: () => void;
+  onVisual: () => void;
   onQuick: () => void;
   onFeedback: () => void;
 }) {
@@ -195,6 +197,9 @@ export function TopMenu({
           </button>
           <button type="button" role="menuitem" onClick={run(onProject)} aria-label={t('Projekt: mentés, nyomtatás', 'Project: save, print')}>
             {t('Projekt: mentés, nyomtatás', 'Project: save, print')}
+          </button>
+          <button type="button" role="menuitem" onClick={run(onVisual)} aria-label={t('Látványterv', 'Visualisation')}>
+            🖼 {t('Látványterv', 'Visualisation')}
           </button>
           <button type="button" role="menuitem" onClick={run(toggleTheme)} aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}>
             {dark ? '☀' : '☾'} {dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}

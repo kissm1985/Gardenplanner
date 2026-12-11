@@ -301,7 +301,7 @@ export function App({ loading }: { loading: boolean }) {
       : []),
     {
       id: 'visual',
-      label: t('Látványterv (ChatGPT)', 'Visualisation (ChatGPT)'),
+      label: t('Látványterv', 'Visualisation'),
       hint: t('Kamera a rajzon, leírás és kép küldése, kész képek', 'Camera on the plan, send brief and image, finished images'),
       words: 'kép kamera chatgpt ai mi',
       run: () => setSheet('visual'),
@@ -474,6 +474,7 @@ export function App({ loading }: { loading: boolean }) {
             onKeys={() => setSheet('keys')}
             onHelp={() => openHelp(HELP_SECTION[tool])}
             onProject={() => setSheet('project')}
+            onVisual={() => requireFeature('visual', () => setSheet('visual'))}
             onQuick={() => setSheet('quick')}
             onFeedback={() => setSheet('feedback')}
           />
@@ -749,7 +750,6 @@ export function App({ loading }: { loading: boolean }) {
                   setCoach(true);
                 }}
                 onDone={() => setSheet(null)}
-                onVisual={() => setSheet('visual')}
                 onLegal={() => setSheet('legal')}
               />
             </Lazy>

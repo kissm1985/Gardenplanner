@@ -1,4 +1,6 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { menuItem } from './helpers';
 
 // 0.12.0: simpler interface and clearer labels.
 test('top bar: labelled facing and sun, Redo and View next to Undo, not in the ⋯ menu', async ({ page }) => {
@@ -90,4 +92,68 @@ test('list: sortable columns and the status filter in the table (wide screen)', 
   await head.getByLabel('Szűrés státusz szerint').selectOption('ordered');
   await expect(page.locator('table.bom tbody tr:not(.tot)')).toHaveCount(1);
   await expect(first).toContainText('Levendula');
+});
+
+test('Visualisation from the ⋯ menu in one block; Project sheet: print and export together', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Kezdés/ }).click();
+  await menuItem(page, 'Projekt: mentés, nyomtatás');
+  let dlg = page.locator('dialog[open]');
+  await expect(dlg.getByText('Nyomtatás és exportálás')).toBeVisible(); // the sheet loads lazily
+  const legends = await dlg.locator('legend').allTextContents();
+  expect(legends).toContain('Nyomtatás és exportálás');
+  expect(legends.join('|')).not.toMatch(/Látványterv|Megosztás|Helyszín|Kép a rajzról/);
+  const block = dlg.locator('fieldset', { has: page.locator('legend', { hasText: 'Nyomtatás és exportálás' }) });
+  await expect(block.locator('h4')).toHaveText([/^Kép a rajzról/, 'Nyomtatás / PDF (A4)']);
+  await expect(block.getByRole('button', { name: 'PNG', exact: true })).toBeVisible();
+  await expect(block.getByRole('button', { name: 'Nyomtatás / mentés PDF-be' })).toBeVisible();
+  await dlg.locator('.sheet-head button[aria-label="Bezárás"]').click();
+
+  await menuItem(page, 'Látványterv');
+  dlg = page.locator('dialog[open]');
+  await expect(dlg.locator('.sheet-head')).toContainText('Látványterv');
+  const viz = dlg.locator('fieldset.visual-block');
+  await expect(viz.locator('legend')).toHaveText('Látványkép ChatGPT-vel');
+  await expect(viz.locator('h4')).toHaveText(['1. Nézőpont', '2. Stílus és hangulat', /^3\. Kész látványképek/]);
+  // The former separate boxes are gone (the 3D block above stays on its own).
+  expect((await dlg.locator('legend').allTextContents()).join('|')).not.toMatch(/^Nézőpont|\|Nézőpont|Stílus és hangulat|Kész látványképek/);
+  await expect(dlg.getByRole('button', { name: 'Küldés a ChatGPT-nek' })).toBeVisible();
+  await expect(dlg.locator('.visual-privacy')).toContainText('ChatGPT');
+  await expect(dlg.locator('.visual-privacy')).not.toContainText('település');
+});
+
+test('an old plan (retired objects, saved location and dates) still opens and works', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Kezdés/ }).click();
+  await menuItem(page, 'Projekt: mentés, nyomtatás');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Teljes mentés (JSON)' }).click()]);
+  const p = JSON.parse(readFileSync((await dl.path())!, 'utf8'));
+  // As an older version saved it.
+  p.name = 'Régi terv';
+  p.settings.location = { name: 'Miskolc', lastFrost: { month: 4, day: 25 }, firstFrost: { month: 10, day: 15 } };
+  p.schedule = { start: '2025-09-01', end: '2025-09-07', done: [] };
+  const a = p.areas[0];
+  a.fixtures.push(
+    { id: 'old-wall', type: 'wall', x: 0, y: 0, w: 120, h: 20 },
+    { id: 'old-window', type: 'window', x: 20, y: 0, w: 60, h: 10 },
+    { id: 'old-walnut', type: 'walnut', x: 60, y: 300, radius: 40 },
+    { id: 'old-tree', type: 'tree', x: 60, y: 600, radius: 30 },
+  );
+  const file = info.outputPath('old-plan.json');
+  writeFileSync(file, JSON.stringify(p));
+  page.once('dialog', (d) => d.accept());
+  await page.locator('dialog[open] input[type=file]').setInputFiles(file);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+
+  // Drawn, and the walnut's juglone zone still shows.
+  await expect(page.locator('.fx-wall .fx-body, .fx-wall').first()).toBeVisible();
+  await expect(page.locator('.fx-walnut').first()).toBeVisible();
+  expect(await page.locator('.zone-juglone').count()).toBeGreaterThan(0);
+  await expect(page.locator('.fx-tree').first()).toBeVisible();
+  await expect(page.locator('.fx-window').first()).toBeAttached();
+  // The saved schedule window is kept; no town name anywhere.
+  await page.getByRole('button', { name: 'Lista', exact: true }).click();
+  await page.getByRole('button', { name: /Ültetési menetrend és gondozás/ }).click();
+  await expect(page.locator('.sched-window')).toHaveText('Ültetési időszak: szeptember 1. – szeptember 7.');
+  await expect(page.locator('body')).not.toContainText('Miskolc');
 });

@@ -14,7 +14,7 @@ const IDS = {
   ideas: ['11-ötletgenerátor', '11-idea-generator'],
   season: ['12-évszaknézet', '12-season-view'],
   list: ['13-növénylista-rendelés-költség', '13-plant-list-ordering-cost'],
-  project: ['15-mentés-megosztás-nyomtatás-képek', '15-saving-sharing-printing-images'],
+  project: ['15-mentés-nyomtatás-képek', '15-saving-printing-images'],
   visual: ['16-látványterv-3d-és-chatgpt', '16-visualisation-3d-and-chatgpt'],
 } as const;
 
