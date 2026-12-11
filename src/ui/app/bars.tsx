@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { redoWithNote } from '../deleteWithUndo';
 // Small bars and choices around the plan: backup reminder, camera bar, quick toggles, plan style, theme, element bar.
 import { selectCurrentArea, useProject } from '../../store/projectStore';
 // Lazy: the pictogram list is not part of the start-up bundle.
@@ -153,16 +152,14 @@ export function FixtureBar({ id, label, onProps }: { id: string; label: string; 
 
 /** The ⋯ menu of the top bar: the less frequent actions, so the area name stays readable on phones. */
 export function TopMenu({
-  canRedo,
-  onView,
+  onHelp,
   onProject,
   onQuick,
   onFeedback,
   onKeys,
 }: {
-  canRedo: boolean;
-  onView: () => void;
   onKeys: () => void;
+  onHelp: () => void;
   onProject: () => void;
   onQuick: () => void;
   onFeedback: () => void;
@@ -192,14 +189,12 @@ export function TopMenu({
       </button>
       {open && (
         <div className="top-menu-list" role="menu">
+          {/* On the narrowest phones the help button moves here (CSS), so the area name keeps some room. */}
+          <button type="button" role="menuitem" className="menu-help" onClick={run(onHelp)} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
+            ? {t('Súgó', 'Help')}
+          </button>
           <button type="button" role="menuitem" onClick={run(onProject)} aria-label={t('Projekt: mentés, megosztás, nyomtatás', 'Project: save, share, print')}>
             {t('Projekt: mentés, megosztás, nyomtatás', 'Project: save, share, print')}
-          </button>
-          <button type="button" role="menuitem" onClick={run(onView)} aria-label={t('Nézet és rétegek', 'View and layers')}>
-            ◫ {t('Nézet és rétegek', 'View and layers')}
-          </button>
-          <button type="button" role="menuitem" disabled={!canRedo} onClick={run(redoWithNote)} aria-label={t('Újra', 'Redo')}>
-            ↷ {t('Újra', 'Redo')}
           </button>
           <button type="button" role="menuitem" onClick={run(toggleTheme)} aria-label={dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}>
             {dark ? '☀' : '☾'} {dark ? t('Világos mód', 'Light mode') : t('Sötét mód', 'Dark mode')}

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 're
 import { flushSync } from 'react-dom';
 import { SNAP_CM } from './canvas/constants';
 import { evaluate, partition } from './engine/rules';
-import { ORIENTATION_LABEL } from './model/types';
+import { facingLabel, sunLabel } from './engine/areaMeta';
 import { activeVariant, selectCurrentArea, selectItems, useProject } from './store/projectStore';
 import { useUi, type Layers, type Tool } from './store/uiStore';
 import { FIXTURE_LABEL } from './model/fixtures';
@@ -443,12 +443,6 @@ export function App({ loading }: { loading: boolean }) {
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
-          {area && (
-            <span className="area-meta mono">
-              {area.widthCm} × {area.lengthCm} cm · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · {ORIENTATION_LABEL[area.orientation]}
-              {area.sunUntil && ` · ${area.sunUntil}`}
-            </span>
-          )}
         </button>
         <div className="top-actions">
           <button
@@ -461,13 +455,24 @@ export function App({ loading }: { loading: boolean }) {
           >
             ↶
           </button>
+          <button type="button" className="icon-btn" onClick={redoWithNote} disabled={!canRedo} aria-label={t('Újra', 'Redo')} title={t(`Újra (${MOD}+Y)`, `Redo (${MOD}+Y)`)}>
+            ↷
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setSheet('view')}
+            aria-label={t('Nézet és rétegek', 'View and layers')}
+            title={t('Nézet és rétegek', 'View and layers')}
+          >
+            ◫
+          </button>
           <button type="button" className="icon-btn help-btn" onClick={() => openHelp(HELP_SECTION[tool])} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
             ?
           </button>
           <TopMenu
-            canRedo={canRedo}
-            onView={() => setSheet('view')}
             onKeys={() => setSheet('keys')}
+            onHelp={() => openHelp(HELP_SECTION[tool])}
             onProject={() => setSheet('project')}
             onQuick={() => setSheet('quick')}
             onFeedback={() => setSheet('feedback')}
@@ -483,6 +488,15 @@ export function App({ loading }: { loading: boolean }) {
           </button>
         </div>
       </header>
+      {/* The area's data on a row of its own, so "Fekvés: dél · Napsütés: egész nap" stays readable next to the buttons. */}
+      {area && (
+        <div className="area-meta">
+          <span>
+            {area.widthCm} × {area.lengthCm} cm
+          </span>{' '}
+          · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · <span>{facingLabel(area)}</span> · <span>{sunLabel(area)}</span>
+        </div>
+      )}
 
       <BackupReminder />
       <WhatsNew />

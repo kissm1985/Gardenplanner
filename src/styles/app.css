@@ -136,11 +136,11 @@ html[data-save-error] .topbar {
 }
 .area-meta {
   color: var(--mute);
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 2px max(12px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 .top-actions {
   display: flex;
@@ -2937,10 +2937,23 @@ polyline.shape-line {
 }
 
 /* ---------- quick language and theme switches ---------- */
+/* The narrowest phones: the help button moves into the ⋯ menu, so the area name keeps some room. */
 @media (max-width: 360px) {
   .top-actions .icon-btn {
     min-width: 38px;
   }
+  .top-actions .help-btn {
+    display: none;
+  }
+}
+@media (min-width: 361px) {
+  .top-menu-list .menu-help {
+    display: none;
+  }
+}
+.area-meta > span,
+.area-meta > b {
+  white-space: nowrap;
 }
 .welcome-switches .btn {
   min-width: var(--tap);

@@ -659,7 +659,8 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
       if (it?.kind !== 'plant' || !pl) return null;
       const r = plantRadius(effectivePlant(pl, it), settings.showMatureSize);
       const k = 9 / view!.s;
-      const hx = it.x + r;
+      // On a small plant the handle stays clear of the middle, so the plant itself can still be grabbed.
+      const hx = it.x + Math.max(r, 22 / view!.s);
       return (
         <g className="handles">
           <line className="resize-line" x1={it.x} y1={it.y} x2={hx} y2={it.y} vectorEffect="non-scaling-stroke" />

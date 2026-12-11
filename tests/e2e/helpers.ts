@@ -1,14 +1,22 @@
 import type { Page } from '@playwright/test';
 
-/** Items that live in the top bar's ⋯ menu (Project, View and layers, Redo, Dark/Light mode). */
+/** Items that live in the top bar's ⋯ menu (Project, Visualisation, Dark/Light mode, language…). */
 export async function menuItem(page: Page, name: string | RegExp) {
   await page.getByRole('button', { name: /^(Menü|Menu)$/ }).click();
   await page.getByRole('menuitem', { name }).click();
 }
 
+/** View and layers: a button of the top bar since 0.12.0. */
+export async function openView(page: Page) {
+  await page
+    .locator('.top-actions')
+    .getByRole('button', { name: /^(Nézet és rétegek|View and layers)$/ })
+    .click();
+}
+
 /** New projects open in the concept view (0.9.0); tests that read plant codes switch to the standard symbols. */
 export async function symbolView(page: Page) {
-  await menuItem(page, /Nézet és rétegek|View and layers/);
+  await openView(page);
   await page
     .locator('dialog[open]')
     .getByText(/Alap: színes jel|Standard: coloured symbol/)

@@ -4,9 +4,9 @@ import { hasFeature } from '../model/tier';
 import { buildBom, chosenItems, fmtFt, fmtInt } from '../engine/bom';
 import { evaluate, partition, RULE_LABEL } from '../engine/rules';
 import { MONTH_LABEL, SEASON_LABEL, SEASON_MONTH, type Season } from '../engine/season';
-import { JUGLONE_LABEL, SUN_LABEL, WATER_LABEL } from '../model/plants';
-import { ORIENTATION_LABEL, type Project } from '../model/types';
-import { areaSunLevel } from '../engine/rules';
+import { JUGLONE_LABEL, WATER_LABEL } from '../model/plants';
+import type { Project } from '../model/types';
+import { facingLabel, sunLabel } from '../engine/areaMeta';
 import type { Orientation } from './ProjectPanel';
 import { locale, t } from '../i18n';
 import { localName } from '../i18n/names';
@@ -60,7 +60,7 @@ export function PrintView({ project, orientation }: { project: Project; orientat
                 </div>
                 <h1>{localName(area.name)}</h1>
                 <p className="mono">
-                  {area.widthCm} × {area.lengthCm} cm · {ORIENTATION_LABEL[area.orientation]} · {SUN_LABEL[areaSunLevel(area)]}
+                  {area.widthCm} × {area.lengthCm} cm · {facingLabel(area)} · {sunLabel(area)}
                   {area.sunUntil ? t(` (napos ${area.sunUntil})`, ` (sun ${area.sunUntil})`) : ''} · {t('változat', 'variant')}: {localName(v.name)}
                 </p>
               </div>

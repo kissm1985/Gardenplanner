@@ -1,4 +1,4 @@
-import { menuItem, newProjectArea } from './helpers';
+import { newProjectArea, openView } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('round area, concept plan with pictograms, idea from preferred plants', async ({ page }) => {
@@ -21,7 +21,7 @@ test('round area, concept plan with pictograms, idea from preferred plants', asy
   // A new project opens in the concept view: the top-view drawing (spec #10), in every tier.
   await expect(page.locator('.plants image.plant-picto')).toHaveCount(1);
   await expect(page.locator('.plants .plant-code')).toHaveCount(0);
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await expect(dlg.getByLabel(/Koncepcióterv/)).toBeChecked();
   await expect(dlg.getByText(/🔒/)).toHaveCount(0);
 
