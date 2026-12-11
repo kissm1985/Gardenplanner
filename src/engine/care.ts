@@ -4,6 +4,7 @@ import type { Plant, Project } from '../model/types';
 import { t } from '../i18n';
 import { plantName } from '../model/plants';
 import { chosenItems } from './bom';
+import { isWalnutPlant } from './juglone';
 
 export interface CareTask {
   text: string;
@@ -152,7 +153,7 @@ export function plantsInPlan(project: Project): Plant[] {
 export function careCalendar(project: Project): CareTask[][] {
   const plants = plantsInPlan(project);
   const codes = new Set(plants.map((p) => p.code));
-  const ctx: Ctx = { walnut: project.areas.some((a) => a.fixtures.some((f) => f.type === 'walnut')) };
+  const ctx: Ctx = { walnut: project.areas.some((a) => a.fixtures.some((f) => f.type === 'walnut')) || plants.some(isWalnutPlant) };
   const months: CareTask[][] = Array.from({ length: 12 }, () => []);
   for (const g of GENERAL) if (!g.when || g.when(ctx)) for (const m of g.months) months[m - 1].push({ text: t(...g.text), codes: [] });
   for (const r of SPECIES) {

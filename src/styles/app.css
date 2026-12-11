@@ -1487,6 +1487,130 @@ button.warn-badge.is-ok .warn-num {
   border-style: solid;
   border-radius: var(--radius-sm);
 }
+/* 0.12.0: ten surfaces and five objects more (fills match FIXTURE_DEFAULT_COLOR). */
+.fx-deck .fx-body {
+  fill: #b08a5c;
+  stroke: #7d5f3c;
+}
+.fx-steppingStones .fx-body {
+  fill: #bdb6a8;
+  stroke: #8d8576;
+  stroke-dasharray: 10 6;
+}
+.fx-concrete .fx-body {
+  fill: #cfccc5;
+  stroke: #9b978e;
+}
+.fx-driveway .fx-body {
+  fill: #aaa59b;
+  stroke: #7c776d;
+}
+.fx-grassPaver .fx-body {
+  fill: #b9c89c;
+  stroke: #8a9a6c;
+  stroke-dasharray: 4 3;
+}
+.fx-turf .fx-body {
+  fill: #6fae4f;
+  stroke: #4d8235;
+}
+.fx-sandpit .fx-body {
+  fill: #ead9a6;
+  stroke: #a3875a;
+  stroke-width: 3;
+}
+.fx-meadow .fx-body {
+  fill: #c9d99c;
+  stroke: #8fa765;
+  stroke-dasharray: 1 3;
+}
+.fx-rockGarden .fx-body {
+  fill: #c2baab;
+  stroke: #857c6c;
+  stroke-dasharray: 6 2 1 2;
+}
+.fx-rainGarden .fx-body {
+  fill: #9cbfae;
+  stroke: #5f8b78;
+  stroke-dasharray: 3 2;
+}
+/* The pergola stands over the bed: an open frame, so the plants under it stay visible. */
+.fx-pergola .fx-body {
+  fill: color-mix(in srgb, #9a7b55 18%, transparent);
+  stroke: #9a7b55;
+  stroke-width: 3;
+}
+.fx-tableSet .fx-body {
+  fill: #b58a5a;
+  stroke: #7d5d3a;
+}
+.fx-firePit .fx-body {
+  fill: #8a6d5a;
+  stroke: #4f3d31;
+  stroke-width: 3;
+}
+.fx-lamp .fx-body {
+  fill: #e8d27a;
+  stroke: #9a8640;
+}
+.fx-birdBath .fx-body {
+  fill: #a9cfe0;
+  stroke: #6f675c;
+  stroke-width: 3;
+}
+:is(.fx-deck, .fx-driveway, .fx-turf, .fx-tableSet, .fx-firePit) .fx-label {
+  fill: #fff;
+}
+.fx-dot-deck {
+  background: #b08a5c;
+}
+.fx-dot-steppingStones {
+  background: #bdb6a8;
+}
+.fx-dot-concrete {
+  background: #cfccc5;
+}
+.fx-dot-driveway {
+  background: #aaa59b;
+}
+.fx-dot-grassPaver {
+  background: #b9c89c;
+}
+.fx-dot-turf {
+  background: #6fae4f;
+}
+.fx-dot-sandpit {
+  background: #ead9a6;
+}
+.fx-dot-meadow {
+  background: #c9d99c;
+}
+.fx-dot-rockGarden {
+  background: #c2baab;
+}
+.fx-dot-rainGarden {
+  background: #9cbfae;
+}
+.fx-dot-pergola {
+  background: transparent;
+  border-color: #9a7b55;
+  border-style: solid;
+}
+.fx-dot-tableSet {
+  background: #b58a5a;
+}
+.fx-dot-firePit {
+  background: #8a6d5a;
+  border-radius: 50%;
+}
+.fx-dot-lamp {
+  background: #e8d27a;
+  border-radius: 50%;
+}
+.fx-dot-birdBath {
+  background: #a9cfe0;
+  border-radius: 50%;
+}
 .fx-window rect {
   stroke: var(--drip);
   stroke-dasharray: none;

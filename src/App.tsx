@@ -407,7 +407,7 @@ export function App({ loading }: { loading: boolean }) {
     area.fixtures.some((x) => x.id === selectedFixture);
   const steps: Step[] = [
     { id: 'area', label: t('Terület megadása (méret, fekvés, napsütés)', 'Set up an area (size, facing, sun)'), done: project.areas.length > 0, run: () => setSheet('areas') },
-    { id: 'fixtures', label: t('Rögzített elemek (fal, gyep, fa…)', 'Fixed elements (wall, lawn, tree…)'), done: anyFixtures, run: tool_('fixtures') },
+    { id: 'fixtures', label: t('Rögzített elemek (gyep, terasz, kerítés…)', 'Fixed elements (lawn, deck, fence…)'), done: anyFixtures, run: tool_('fixtures') },
     { id: 'plants', label: t('Növények elhelyezése', 'Place plants'), done: anyItems, run: tool_('plant') },
     { id: 'warnings', label: t('Hibák javítása a figyelmeztetések alapján', 'Fix errors from the warnings'), done: anyItems && errors === 0, run: () => setSheet('warnings') },
     {

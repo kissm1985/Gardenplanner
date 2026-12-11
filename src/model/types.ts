@@ -119,6 +119,22 @@ export type FixtureType =
   | 'bench'
   | 'raisedBed'
   | 'mulch'
+  // 0.12.0: ten surfaces and five objects more
+  | 'deck'
+  | 'steppingStones'
+  | 'concrete'
+  | 'driveway'
+  | 'grassPaver'
+  | 'turf'
+  | 'sandpit'
+  | 'meadow'
+  | 'rockGarden'
+  | 'rainGarden'
+  | 'pergola'
+  | 'tableSet'
+  | 'firePit'
+  | 'lamp'
+  | 'birdBath'
   | 'other';
 
 export interface Fixture {

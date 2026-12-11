@@ -699,7 +699,7 @@ export function PlanCanvas({ area, settings, plantDb, warnings }: Props) {
           data-scale={view.s.toFixed(4)}
         >
           <g transform={`translate(${view.tx} ${view.ty}) scale(${view.s})`}>
-            {layers.zones && <FixtureZonesLayer area={area} settings={settings} drag={fxDrag} />}
+            {layers.zones && <FixtureZonesLayer area={area} settings={settings} drag={fxDrag} items={items} plants={plants} />}
             <defs>
               <AreaClip area={area} id={`clip-${area.id}`} />
             </defs>

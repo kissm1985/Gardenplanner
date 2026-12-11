@@ -43,7 +43,7 @@ test('Felületek and Objektumok tools: draw, then back to Select; colour saved; 
   // Objects: a tap places a tap, then Select is active again.
   await page.getByRole('button', { name: 'Objektumok', exact: true }).click();
   const objects = page.getByRole('toolbar', { name: 'Objektumok' });
-  for (const name of ['Fal', 'Kerítés', 'Csap', 'Akna', 'Kút', 'Kerti tó', 'Tároló', 'Komposztáló', 'Esővízgyűjtő', 'Magaságyás', 'Fa', 'Pad', 'Egyéb'])
+  for (const name of ['Kerítés', 'Csap', 'Akna', 'Kút', 'Kerti tó', 'Tároló', 'Komposztáló', 'Esővízgyűjtő', 'Magaságyás', 'Pad', 'Pergola', 'Egyéb'])
     await expect(objects.getByRole('button', { name, exact: true })).toBeVisible();
   await objects.getByRole('button', { name: 'Csap' }).click();
   await page.mouse.click(...P(60, 700));

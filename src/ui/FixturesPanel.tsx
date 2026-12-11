@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { FeatureButton } from './Locked';
 import { polygonArea } from '../model/geometry';
-import { FIXTURE_DEFAULT_COLOR, FIXTURE_LABEL, OBJECT_TYPES, SURFACE_TYPES, newFixture, retype } from '../model/fixtures';
+import { FIXTURE_DEFAULT_COLOR, FIXTURE_LABEL, offeredTypes, newFixture, retype } from '../model/fixtures';
 import type { Area, Fixture, FixtureType } from '../model/types';
 import { startLawnEdit } from './ShapeEditBar';
 import { selectCurrentArea, useProject } from '../store/projectStore';
@@ -12,7 +12,8 @@ import { loadImage } from './imageFile';
 
 export { FIXTURE_LABEL };
 
-const ADDABLE: FixtureType[] = [...SURFACE_TYPES.filter((x) => x !== 'lawn'), ...OBJECT_TYPES];
+/** New elements: the offered types (no wall, window, tree or walnut since 0.12.0; the lawn is drawn on the plan). */
+const ADDABLE: FixtureType[] = [...offeredTypes('surfaces').filter((x) => x !== 'lawn'), ...offeredTypes('objects')];
 
 /** List, add and edit fixed elements; walnut juglone radius setting. */
 export function FixturesPanel({ onDone }: { onDone: () => void }) {
@@ -90,15 +91,17 @@ export function FixturesPanel({ onDone }: { onDone: () => void }) {
       </p>
       <h3 className="sub-h">{t('Új felület a nézet közepére', 'New surface in the middle of the view')}</h3>
       <div className="seg">
-        {SURFACE_TYPES.filter((x) => x !== 'lawn').map((ty) => (
-          <button key={ty} type="button" className="btn btn-small" onClick={() => add(ty)}>
-            + {FIXTURE_LABEL[ty]}
-          </button>
-        ))}
+        {offeredTypes('surfaces')
+          .filter((x) => x !== 'lawn')
+          .map((ty) => (
+            <button key={ty} type="button" className="btn btn-small" onClick={() => add(ty)}>
+              + {FIXTURE_LABEL[ty]}
+            </button>
+          ))}
       </div>
       <h3 className="sub-h">{t('Új objektum a nézet közepére', 'New object in the middle of the view')}</h3>
       <div className="seg">
-        {OBJECT_TYPES.map((ty) => (
+        {offeredTypes('objects').map((ty) => (
           <button key={ty} type="button" className="btn btn-small" onClick={() => add(ty)}>
             + {FIXTURE_LABEL[ty]}
           </button>
@@ -151,7 +154,8 @@ function FixtureForm({ f, onBack, onReshape }: { f: Fixture; onBack: () => void;
         <label className="field">
           <span>{t('Típus', 'Type')}</span>
           <select value={f.type} onChange={(e) => upd(retype(f, e.target.value as FixtureType))}>
-            {ADDABLE.map((ty) => (
+            {/* A saved plan's retired type stays listed for that element only. */}
+            {(ADDABLE.includes(f.type) ? ADDABLE : [f.type, ...ADDABLE]).map((ty) => (
               <option key={ty} value={ty}>
                 {FIXTURE_LABEL[ty]}
               </option>
