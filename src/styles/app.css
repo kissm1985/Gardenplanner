@@ -120,6 +120,15 @@ html[data-save-error] .topbar {
   padding: 2px 4px;
   cursor: pointer;
 }
+.project-name {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
 .area-name {
   font-size: 18px;
   font-weight: 600;
@@ -4217,4 +4226,97 @@ h2.eyebrow {
 }
 .group-sub:first-of-type {
   margin-top: 0;
+}
+
+/* 0.13.0: list title row with the back button; wraps on narrow phones. */
+.lv-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.lv-title .eyebrow {
+  margin: 0;
+  min-width: 0;
+}
+
+/* 0.13.0: search in the help. The field stays at the top while the guide scrolls. */
+.help-search {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  margin: -14px -16px 10px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.help-search input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+}
+.help-results {
+  margin-bottom: 14px;
+}
+.help-status,
+.help-more {
+  margin: 0 0 6px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.help-results ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.help-results button {
+  width: 100%;
+  min-height: var(--tap);
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.help-results button span {
+  color: var(--mute);
+  font-size: 14px;
+}
+mark.help-hit {
+  /* Fixed colours: readable in light and dark mode alike. */
+  background: #ffe58a;
+  color: #1d1d1b;
+  border-radius: 2px;
+}
+.guide [id] {
+  scroll-margin-top: 70px;
+}
+
+/* 0.13.0: the project's name sits in the top bar from 600 px up, at the start of the data row below that. */
+.area-meta > .meta-project {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 599.98px) {
+  .area-switch .project-name {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .area-meta > .meta-project,
+  .area-meta.no-area {
+    display: none;
+  }
 }

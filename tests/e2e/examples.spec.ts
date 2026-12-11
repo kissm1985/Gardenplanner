@@ -12,7 +12,7 @@ test('example plans on the start page open as a planted area', async ({ page }) 
   await dlg.getByLabel('Hosszúság (cm)').fill('1000');
   await expect(dlg.getByRole('status')).toContainText('A saját méretben kb.');
   await dlg.getByRole('button', { name: 'Hozzáadás a saját méretben' }).click();
-  await expect(page.locator('.topbar').getByText('Angolkert')).toBeVisible();
+  await expect(page.locator('.topbar .area-name')).toHaveText('Angolkert');
   await expect(page.locator('.plants .plant').first()).toBeVisible();
   // New projects open in the concept view: pictograms instead of codes.
   await expect(page.locator('.plants .plant-picto').first()).toBeVisible();

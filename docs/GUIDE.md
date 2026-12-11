@@ -68,10 +68,10 @@ The first time, a short three-step introduction shows the most important buttons
 **Top bar**
 
 - **House**: back to the start page (projects, example plans, templates).
-- **Area name ▾**: switch between areas and create new ones here. Below it, on its own row: the size of the area, the number of plants, **Facing: …** (e.g. *Facing: south*) and **Sun: …** (e.g. *Sun: until 13:00* or *Sun: part shade*).
+- **Project name: “…” / Area name ▾**: the project’s name in small type on top, the area’s name below it (on a phone the project’s name leads the data row below instead, as it would not fit here); tap to switch between areas and create new ones here. Below it, on its own row: the size of the area, the number of plants, **Facing: …** (e.g. *Facing: south*) and **Sun: …** (e.g. *Sun: until 13:00* or *Sun: part shade*).
 - **↶ / ↷**: undo and redo (up to 100 steps). On a computer **Ctrl+Z** and **Ctrl+Y** work too. After an undo, “*Undone* · **Redo**” shows for a few seconds, so one tap brings the step back.
 - **◫ View**: the **Common** switches first (plants, dimensions, grid, warnings, snap, photos, plant size), then, folded, **Advanced: more layers** (background, spacing circles, fixed elements, juglone zone, camera), then the **plan style** (standard or concept plan, see below), **appearance** (automatic, light, dark), **language**; the plant database, fixed elements, idea generator and schedule open from here as well.
-- **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use, as a panel: the lower half of a phone screen, the right side on a computer, so the plan stays visible and usable while you read. **Esc** or **×** closes it.
+- **? Help**: this guide, inside the app, offline too. It opens at the chapter for the tool in use, as a panel: the lower half of a phone screen, the right side on a computer, so the plan stays visible and usable while you read. **Esc** or **×** closes it. At the top, **Search the help** finds text (case and accents do not matter): results are listed by chapter with a short excerpt, a tap jumps there, and the matches are highlighted in yellow in the text. Works offline too.
 - **⋯ Project**: save, load, images, print. **⋯ Visualisation**: 3D image and ChatGPT brief (see [chapter 16](#16-visualisation-3d-and-chatgpt)).
 - **Round badge**: **⚠ and the number of warnings** (red when there is an error); a green **✓** when all is fine. Tap it for the list.
 
@@ -454,6 +454,7 @@ The **List** tool totals **the plan on screen** (which is also the chosen varian
 - **Copy as text**: for messages and e-mail.
 - **Export** button: it holds **Copy as table (Excel)** (pastes into the right columns), **CSV**, **XLSX** (download a file) and **Share** (the share menu on phones).
 - **On a phone** each row of the table shows as a card, so there is no sideways scrolling.
+- **← Back to the plan**: in the list header; takes you to the plan (Select tool), the plan does not change.
 
 <br clear="right">
 

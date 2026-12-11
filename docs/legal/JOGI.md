@@ -2,14 +2,14 @@
 
 Planterra · Készítette: Kiss-Mihály István · © 2026 Kiss-Mihály István. Minden jog fenntartva.
 
-*Hatályos: 2026. október 30-tól. Ez a szöveg tájékoztató jellegű tervezet; nyilvános közzététel előtt érdemes jogásszal átnézetni.*
+*Hatályos: 2026. december 11-től. Ez a szöveg tájékoztató jellegű tervezet; nyilvános közzététel előtt érdemes jogásszal átnézetni.*
 
 ## Felhasználási feltételek
 
 1. **Az alkalmazás.** A Planterra kerttervező alkalmazás, amely a böngészőben, a felhasználó saját készülékén fut. Regisztráció nincs, a használat ingyenes.
 2. **Szerzői jog.** Az alkalmazás (program, felület, szövegek, arculat, növényadatbázis összeállítása) a készítő szellemi tulajdona. A készítő előzetes írásbeli engedélye nélkül nem másolható, nem terjeszthető, nem módosítható és nem tehető nyilvánosan elérhetővé. A beépített harmadik féltől származó összetevők a saját licencük alatt állnak (lásd lent).
 3. **A te terveid.** Az általad készített tervek, jegyzetek, feltöltött fotók és látványképek a tieid. Az alkalmazás ezeket nem küldi el a készítőnek.
-4. **Tájékoztató adatok.** A növényadatok (méret, tőtáv, fény- és vízigény, mérgezőség, juglone-tűrés, talaj, virágzás) és az árak tájékoztató jellegűek; egy részük „ellenőrizendő” jelölésű. A mérgezőségi adatok nem orvosi vagy állatorvosi tanácsok. Ültetés előtt, különösen gyerekek és háziállatok közelében, ellenőrizd őket megbízható forrásban.
+4. **Tájékoztató adatok.** A növényadatok (méret, tőtáv, fény- és vízigény, mérgezőség, juglone-tűrés, talaj, virágzás) tájékoztató jellegűek; egy részük „ellenőrizendő” jelölésű. A mérgezőségi adatok nem orvosi vagy állatorvosi tanácsok. Ültetés előtt, különösen gyerekek és háziállatok közelében, ellenőrizd őket megbízható forrásban.
 5. **Mesterséges intelligencia.** A „Látványterv” funkció leírást és rajzot készít, amelyet *te* küldesz el egy külső szolgáltatásnak (pl. ChatGPT). Az ott készülő kép illusztráció, nem pontos terv. A külső szolgáltatás használatára annak saját feltételei vonatkoznak. A Planterra nem kapcsolódik az OpenAI-hoz; a ChatGPT név az OpenAI védjegye.
 6. **Felelősség.** Az alkalmazást „ahogy van” állapotban adjuk. A készítő a jogszabályok által megengedett mértékben nem felel a tervek alapján végzett ültetésből, vásárlásból, a növények mérgezőségéből vagy az adatok elvesztéséből eredő károkért. Készíts rendszeresen mentést (⋯ → Teljes mentés).
 7. **Változások.** A feltételek változhatnak; a mindenkori változat az alkalmazásban olvasható.
