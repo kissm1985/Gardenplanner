@@ -173,8 +173,38 @@ const FIXTURE_COLOR: Partial<Record<Fixture['type'], string>> = {
   compost: '#6e5238',
   rainBarrel: '#5f88a0',
   mulch: '#6b4f3a',
+  deck: '#a8835a',
+  steppingStones: '#b9b2a4',
+  concrete: '#c9c6bf',
+  driveway: '#a39e94',
+  grassPaver: '#9fb57f',
+  turf: '#5fa040',
+  sandpit: '#e3d29c',
+  meadow: '#a9c27a',
+  rockGarden: '#b7ae9e',
+  rainGarden: '#86ab92',
+  pergola: '#8f7150',
+  tableSet: '#a87e52',
+  firePit: '#6f5a4a',
+  lamp: '#e2cc72',
+  birdBath: '#9fb7c2',
 };
-const FIXTURE_HEIGHT: Partial<Record<Fixture['type'], number>> = { wall: 1.2, shed: 2.2, bench: 0.45, raisedBed: 0.35, well: 0.6, compost: 0.9, rainBarrel: 0.9, fence: 1 };
+// Existing simple shapes only (no new 3D models): a box of this height; the rest lie flat.
+const FIXTURE_HEIGHT: Partial<Record<Fixture['type'], number>> = {
+  wall: 1.2,
+  shed: 2.2,
+  bench: 0.45,
+  raisedBed: 0.35,
+  well: 0.6,
+  compost: 0.9,
+  rainBarrel: 0.9,
+  fence: 1,
+  sandpit: 0.25,
+  tableSet: 0.75,
+  firePit: 0.35,
+  lamp: 0.8,
+  birdBath: 0.7,
+};
 
 function fixtureObject(f: Fixture): THREE.Object3D | null {
   const color = f.color ?? FIXTURE_COLOR[f.type] ?? '#b9b2a4';

@@ -1,4 +1,4 @@
-// Where the garden is: the planting schedule's frost warnings and the visualisation brief use it.
+// Where the garden is. Since 0.12.0 only HU_FROST (the national average) is used; a saved location is ignored.
 // Frost dates are long-term averages, rounded, for information only; any of them can be edited.
 import type { Settings } from './types';
 
@@ -27,6 +27,9 @@ export const LOCATION_PRESETS: GardenLocation[] = [
   { name: 'Debrecen', lastFrost: { month: 4, day: 20 }, firstFrost: { month: 10, day: 20 } },
   { name: 'Miskolc', lastFrost: { month: 4, day: 25 }, firstFrost: { month: 10, day: 15 } },
 ];
+
+/** Hungarian national averages (0.12.0): the schedule's frost hints use these; a location saved by an older version is ignored. */
+export const HU_FROST: { lastFrost: MonthDay; firstFrost: MonthDay } = { lastFrost: { month: 4, day: 15 }, firstFrost: { month: 10, day: 25 } };
 
 export const gardenLocation = (s: Settings | undefined): GardenLocation => s?.location ?? DEFAULT_LOCATION;
 

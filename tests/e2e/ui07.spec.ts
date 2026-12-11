@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { menuItem } from './helpers';
+import { menuItem, openView } from './helpers';
 
 test('simple mode, larger text, tree crowns, feedback', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
   // Simple mode: fewer tools, the rest under More.
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   const dlg = page.locator('dialog[open]');
   await dlg.getByLabel(/Egyszerű mód/).check();
   await dlg.getByLabel('Nagyobb betűk').check();

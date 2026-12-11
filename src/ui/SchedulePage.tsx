@@ -8,7 +8,6 @@ import { useUi } from '../store/uiStore';
 import { copy } from './clipboard';
 import { PlantChip } from './PlantChip';
 import { locale, t } from '../i18n';
-import { gardenLocation } from '../model/location';
 import { plantName } from '../model/plants';
 
 type Tab = 'plant' | 'care' | 'mulch';
@@ -49,8 +48,6 @@ export function SchedulePage() {
 function PlantingTab() {
   const project = useProject((s) => s.project)!;
   const win = project.schedule ?? { ...defaultWindow(), done: [] };
-  const [start, setStart] = useState(win.start);
-  const [end, setEnd] = useState(win.end);
   const plan = useMemo(() => buildSchedule(project, win.start, win.end), [project, win.start, win.end]);
   const done = new Set(project.schedule?.done ?? []);
   const all = plan.days.flatMap((d) => d.tasks);
@@ -59,11 +56,7 @@ function PlantingTab() {
   const taRef = useRef<HTMLTextAreaElement>(null);
   const st = useProject.getState();
 
-  const apply = () => {
-    if (!start || !end || end < start) return setToast(t('A záró dátum ne legyen a kezdő előtt.', 'The end date must not be before the start date.'));
-    setToast('');
-    st.setScheduleWindow(start, end);
-  };
+  const fmtDay = (iso: string) => fromIso(iso).toLocaleDateString(locale(), { month: 'long', day: 'numeric' });
   const toggle = (id: string) => {
     // The first tick also stores the (default) window, so ticks are never lost.
     if (!project.schedule) st.setScheduleWindow(win.start, win.end);
@@ -73,19 +66,8 @@ function PlantingTab() {
 
   return (
     <section className="sched-tab">
-      <div className="sched-window">
-        <label className="field">
-          <span>{t('Kezdés', 'Start')}</span>
-          <input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
-        </label>
-        <label className="field">
-          <span>{t('Befejezés', 'End')}</span>
-          <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
-        </label>
-        <button type="button" className="btn btn-primary" onClick={apply} disabled={start === win.start && end === win.end}>
-          {t('Menetrend készítése', 'Make the schedule')}
-        </button>
-      </div>
+      {/* 0.12.0: no date inputs; the next autumn planting period, or the window an older version saved. */}
+      <p className="sched-window muted">{t(`Ültetési időszak: ${fmtDay(win.start)} – ${fmtDay(win.end)}`, `Planting period: ${fmtDay(win.start)} – ${fmtDay(win.end)}`)}</p>
       {toast && (
         <p className="form-error" role="alert">
           {toast}
@@ -175,8 +157,8 @@ function CareTab() {
     <section className="sched-tab">
       <p className="mono muted">
         {t(
-          `Magyarországi éghajlatra írt naptár (${gardenLocation(project.settings).name}); a helyszín a Projekt ablakban állítható. Csak a tervben szereplő fajok jelennek meg.`,
-          `Calendar written for the Hungarian climate (${gardenLocation(project.settings).name}); set the location in the Project window. Only species in the plan are shown.`,
+          'Magyarországi éghajlatra írt naptár (országos átlag). Csak a tervben szereplő fajok jelennek meg.',
+          'Calendar written for the Hungarian climate (national average). Only species in the plan are shown.',
         )}
       </p>
       <ol className="months-cal">

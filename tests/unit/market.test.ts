@@ -159,9 +159,9 @@ describe('built-in plants: version 7 (market survey)', () => {
     }
   });
 
-  it('D3: the walnut is a plant, and its note points to the walnut object for the juglone zone', () => {
+  it('D3: the walnut is a plant, and (since 0.12.0) it marks the juglone zone itself', () => {
     const jg = SEED_PLANTS.find((p) => p.code === 'JG')!;
     expect(jg.nameLat).toMatch(/^Juglans regia/);
-    expect(jg.notes).toContain('Diófa objektumot');
+    expect(jg.notes).toContain('maga jelöli ki a juglonzónát');
   });
 });

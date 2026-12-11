@@ -6,14 +6,11 @@ import { NurseryPanel } from './NurseryPanel';
 import { PdfHeaderPanel } from './PdfHeaderPanel';
 import { About } from './About';
 import { embedTopViews } from './pictograms';
-import { LocationField } from './LocationField';
 import { backupNow, isInstalled, REMIND_AFTER_DAYS, useBackupState } from './backup';
 import { bomFromEntries } from '../engine/bom';
 import { parseProject } from '../engine/io';
-import { shareUrl } from '../engine/share';
 import { activeVariant, migrate, selectCurrentArea, useProject } from '../store/projectStore';
 import { useUi } from '../store/uiStore';
-import { copy } from './clipboard';
 import { downloadBlob, downloadText } from './download';
 import { planSvg, svgToPng, type LegendRow } from './exportImage';
 import { t } from '../i18n';
@@ -31,28 +28,13 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, '');
 
 /** Project menu: name, backup/restore, share link, images, print, intro. */
-export function ProjectPanel({
-  onPrint,
-  onIntro,
-  onDone,
-  onVisual,
-  onLegal,
-}: {
-  onPrint: (o: Orientation) => void;
-  onIntro: () => void;
-  onDone: () => void;
-  onVisual: () => void;
-  onLegal: () => void;
-}) {
+export function ProjectPanel({ onPrint, onIntro, onDone, onLegal }: { onPrint: (o: Orientation) => void; onIntro: () => void; onDone: () => void; onLegal: () => void }) {
   const project = useProject((s) => s.project)!;
   const area = useProject(selectCurrentArea);
   const [msg, setMsg] = useState('');
-  const [link, setLink] = useState('');
-  const [noNotes, setNoNotes] = useState(false);
   const [orient, setOrient] = useState<Orientation>('portrait');
   const [withLegend, setWithLegend] = useState(true);
   const fileRef = useRef<HTMLInputElement>(null);
-  const linkRef = useRef<HTMLTextAreaElement>(null);
   const month = useUi((s) => (s.tool === 'season' ? s.month : null));
 
   const load = async (file: File) => {
@@ -108,26 +90,6 @@ export function ProjectPanel({
     }
   };
 
-  const makeLink = async () => {
-    track('export', { format: 'link' });
-    const url = shareUrl(project, location.href, { withoutNotes: noNotes });
-    setLink(url);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: t(`${localName(project.name)} – kerterv`, `${localName(project.name)} – garden plan`), url });
-        return;
-      } catch {
-        /* fall back to copy */
-      }
-    }
-    const ok = await copy(url, linkRef.current);
-    setMsg(
-      ok
-        ? t('A link kimásolva. Telefonon is megnyitható, csak olvasható.', 'Link copied. It opens on phones too, read-only.')
-        : t('Jelöld ki és másold ki a linket a mezőből.', 'Select and copy the link from the box.'),
-    );
-  };
-
   return (
     <div className="form">
       <label className="field">
@@ -166,45 +128,13 @@ export function ProjectPanel({
 
       <NurseryPanel />
 
+      {/* 0.12.0: images and print in one block. */}
       <fieldset className="field-group">
-        <legend>{t('Megosztás', 'Sharing')}</legend>
-        <p className="share-notice">
-          {t(
-            'Aki megkapja a linket, látja a területek nevét, a növényeket és a jegyzeteket. A link a csevegőkben és a böngészőelőzményekben is megmarad, ezért ne legyen benne cím vagy név, amit nem szeretnél továbbadni. Háttérkép, látványkép és saját növényfotó nem kerül bele.',
-            'Whoever gets the link sees the area names, the plants and the notes. The link stays in chats and browser history, so keep out addresses or names you would not pass on. Background images, visualisations and own plant photos are never included.',
-          )}
-        </p>
-        <label className="check">
-          <input type="checkbox" checked={noNotes} onChange={(e) => setNoNotes(e.target.checked)} />
-          <span>{t('Jegyzetek nélkül', 'Without notes')}</span>
-        </label>
-        <button type="button" className="btn btn-small" onClick={makeLink}>
-          {t('Csak olvasható link', 'Read-only link')}
-        </button>
-        {link && (
-          <textarea
-            ref={linkRef}
-            className="sched-text"
-            readOnly
-            rows={3}
-            value={link}
-            onFocus={(e) => e.currentTarget.select()}
-            aria-label={t('Megosztható link', 'Shareable link')}
-          />
-        )}
-        <p className="mono muted">
-          {t(
-            'A terv a link végében, kódolva utazik – nincs szerver. A rajzon lévő változatokat mutatja.',
-            'The plan travels encoded at the end of the link – no server. It shows the variants on the plan.',
-          )}
-        </p>
-      </fieldset>
-
-      <fieldset className="field-group">
-        <legend>
+        <legend>{t('Nyomtatás és exportálás', 'Print and export')}</legend>
+        <h4 className="group-sub">
           {t('Kép a rajzról', 'Image of the plan')}
           {area ? ` – ${localName(area.name)}` : ''}
-        </legend>
+        </h4>
         <div className="form-actions form-actions-start">
           <button type="button" className="btn btn-small" onClick={() => image('png')} disabled={!area}>
             PNG
@@ -225,25 +155,7 @@ export function ProjectPanel({
                 'The edited variant in base colours. From the season view you get that month’s colours.',
               )}
         </p>
-      </fieldset>
-
-      <LocationField />
-
-      <fieldset className="field-group">
-        <legend>{t('Látványterv ChatGPT-nek', 'Visualisation with ChatGPT')}</legend>
-        <p className="mono muted">
-          {t(
-            'Leírás és rajz a ChatGPT-nek egy lépésben, nézőponttal, stílussal; a kész képek a változat mellett maradnak.',
-            'Description and plan for ChatGPT in one step, with a viewpoint and style; the finished images stay with the variant.',
-          )}
-        </p>
-        <FeatureButton feature="visual" className="btn btn-small btn-primary" onClick={onVisual} disabled={!area}>
-          {t('Látványterv megnyitása', 'Open visualisation')}
-        </FeatureButton>
-      </fieldset>
-
-      <fieldset className="field-group">
-        <legend>{t('Nyomtatás / PDF (A4)', 'Print / PDF (A4)')}</legend>
+        <h4 className="group-sub">{t('Nyomtatás / PDF (A4)', 'Print / PDF (A4)')}</h4>
         <div className="seg">
           <label className="seg-item">
             <input type="radio" name="orient" checked={orient === 'portrait'} onChange={() => setOrient('portrait')} />

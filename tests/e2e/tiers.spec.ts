@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('Basic tier: fewer plants, locked tools explain themselves, switching back keeps the plan', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Kezdés/ }).click();
-  await menuItem(page, 'Projekt: mentés, megosztás, nyomtatás');
+  await menuItem(page, 'Projekt: mentés, nyomtatás');
   const dlg = page.locator('dialog[open]');
   await dlg.locator('.tier-summary').click();
   await dlg.getByRole('radio', { name: /Alap/ }).check();

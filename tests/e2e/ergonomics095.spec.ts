@@ -1,7 +1,7 @@
 // Usability fixes, third round (0.9.5).
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { menuItem } from './helpers';
+import { menuItem, openView } from './helpers';
 
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version as string;
 
@@ -25,7 +25,7 @@ test('readable toolbar, View sheet groups, shortcuts list, hidden page heading',
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/ – Házoldali sáv$/);
 
   // View sheet: common switches first, the rest folded.
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   const dlg = page.locator('dialog[open]');
   await expect(dlg.locator('legend').first()).toHaveText('Gyakori');
   await expect(dlg.getByLabel('Méretvonalak')).toBeVisible();

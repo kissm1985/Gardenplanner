@@ -6,7 +6,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Alpesi sziklakert: 6,0 × 8,0 m, kavicsos / kőkert, déli fekvés, napos (közvetlen nap egész nap), tápanyagszegény talaj. Hely: Győr környéki kertes ház (Magyarország).
+Alpesi sziklakert: 6,0 × 8,0 m, kavicsos / kőkert, déli fekvés, napos (közvetlen nap egész nap), tápanyagszegény talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (6,0; 0), (6,0; 8,0), (0; 8,0).
 - Szikla: x 2,2–3,4 m, y 1,2–1,9 m.
@@ -218,7 +218,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Kastélykert: 12,0 × 16,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Kastélykert: 12,0 × 16,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (12,0; 0), (12,0; 16,0), (0; 16,0).
 - Kerti ösvény (lépőkő vagy kavics) („Főtengely”): x 5,6–6,4 m, y 0,0–16,0 m.
@@ -583,7 +583,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Vidéki udvar: 10,0 × 12,0 m, évelőágyás, délkeleti fekvés, napos (közvetlen nap 15:00-ig), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Vidéki udvar: 10,0 × 12,0 m, évelőágyás, délkeleti fekvés, napos (közvetlen nap 15:00-ig), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (10,0; 0), (10,0; 12,0), (0; 12,0).
 - Kerítés: x -0,1–0,0 m, y 0,0–12,0 m.
@@ -759,7 +759,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Kanyargó előkerti ágyás: 9,0 × 7,0 m, szegély, alacsony sövény, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Kanyargó előkerti ágyás: 9,0 × 7,0 m, szegély, alacsony sövény, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás alakja (sarokpontok, m): (0,0; 0,0), (9,0; 0,0), (9,0; 3,0), (8,7; 3,2), (8,4; 3,5), (8,1; 3,7), (7,8; 3,8), (7,5; 4,0), (7,2; 4,1), (6,9; 4,1), (6,6; 4,2), (6,3; 4,2), (6,0; 4,2), (5,7; 4,2), (5,4; 4,2), (5,1; 4,2), (4,8; 4,3), (4,5; 4,4), (4,2; 4,5), (3,9; 4,7), (3,6; 4,9), (3,3; 5,1), (3,0; 5,3), (2,7; 5,6), (2,4; 5,8), (2,1; 6,0), (1,8; 6,2), (1,5; 6,3), (1,2; 6,4), (0,9; 6,5), (0,6; 6,5), (0,3; 6,5), (0,0; 6,5).
 - Kerítés: x 0,0–9,0 m, y -0,1–0,0 m.
@@ -898,7 +898,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Angolkert: 10,0 × 14,0 m, szegély, alacsony sövény, délnyugati fekvés, napos (közvetlen nap délutántól napos), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Angolkert: 10,0 × 14,0 m, szegély, alacsony sövény, délnyugati fekvés, napos (közvetlen nap délutántól napos), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (10,0; 0), (10,0; 14,0), (0; 14,0).
 - Gyep: ívelt, lágy szélű nyírt gyep, kb. x 2,5–7,5 m, y 0,0–14,0 m között (alakja a mellékelt rajzon). Növény nincs rajta.
@@ -1119,7 +1119,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Japánkert: 8,0 × 10,0 m, árnyékágyás, keleti fekvés, félárnyékos (közvetlen nap 11:00-ig), savanyú talaj. Hely: Győr környéki kertes ház (Magyarország).
+Japánkert: 8,0 × 10,0 m, árnyékágyás, keleti fekvés, félárnyékos (közvetlen nap 11:00-ig), savanyú talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (8,0; 0), (8,0; 10,0), (0; 10,0).
 - Kerti tó (víztükör, természetes kőszegély): x 4,2–7,2 m, y 1,2–3,2 m.
@@ -1259,7 +1259,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Mediterrán kert: 8,0 × 10,0 m, kavicsos / kőkert, déli fekvés, napos (közvetlen nap egész nap), homokos talaj. Hely: Győr környéki kertes ház (Magyarország).
+Mediterrán kert: 8,0 × 10,0 m, kavicsos / kőkert, déli fekvés, napos (közvetlen nap egész nap), homokos talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (8,0; 0), (8,0; 10,0), (0; 10,0).
 - Burkolat / járda („Terasz”): x 0,0–8,0 m, y 8,3–10,0 m.
@@ -1663,7 +1663,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Modern városi kert: 6,0 × 9,0 m, évelőágyás, nyugati fekvés, napos (közvetlen nap 13:00-tól), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Modern városi kert: 6,0 × 9,0 m, évelőágyás, nyugati fekvés, napos (közvetlen nap 13:00-tól), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (6,0; 0), (6,0; 9,0), (0; 9,0).
 - A ház fala (vakolt, világos): x -0,2–0,0 m, y 0,0–9,0 m.
@@ -1777,7 +1777,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Kerek pillangókert: 7,0 × 7,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Kerek pillangókert: 7,0 × 7,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás kör alakú, 7,0 m átmérőjű, a (3,5; 3,5) m középponttal.
 - Kút (kőkáva) („Madáritató”): x 3,1–3,9 m, y 3,1–3,9 m.
@@ -1992,7 +1992,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Prérikert: 8,0 × 10,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Prérikert: 8,0 × 10,0 m, évelőágyás, déli fekvés, napos (közvetlen nap egész nap), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (8,0; 0), (8,0; 10,0), (0; 10,0).
 - Kerti ösvény (lépőkő vagy kavics) („Nyírt ösvény”): x 3,6–4,4 m, y 0,0–10,0 m.
@@ -2285,7 +2285,7 @@ Kerttervező látványtervezőként dolgozol. Készíts fotórealisztikus kerti 
 Ha mellékelve van a manifest.json (a Planterra 3D látványtervéből), annak koordinátái azonosak a növénytábla koordinátáival.
 
 ## 2. Telek
-Árnyékkert: 7,0 × 9,0 m, árnyékágyás, északi fekvés, árnyékos (közvetlen nap alig napos), vályog talaj. Hely: Győr környéki kertes ház (Magyarország).
+Árnyékkert: 7,0 × 9,0 m, árnyékágyás, északi fekvés, árnyékos (közvetlen nap alig napos), vályog talaj. Hely: magyarországi kertes ház.
 Koordináták: a mellékelt alaprajz bal felső sarka a (0; 0) pont, x a szélesség (balról jobbra), y a hossz (felülről lefelé), méterben.
 Az ágyás téglalap, sarokpontjai (m): (0; 0), (7,0; 0), (7,0; 9,0), (0; 9,0).
 - Meglévő fa: nagy lombkoronájú fa a (3,5; 3,8) m pontnál, korona sugara kb. 3,2 m.

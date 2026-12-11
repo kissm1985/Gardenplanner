@@ -1,4 +1,4 @@
-import { menuItem } from './helpers';
+import { openView } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('draw a lawn strip in an area; plants on it are fine (no warning); reshape it later', async ({ page }) => {
@@ -27,7 +27,7 @@ test('draw a lawn strip in an area; plants on it are fine (no warning); reshape 
   await expect(page.locator('.warn-badge')).toHaveClass(/is-ok/);
 
   // The fixture list shows its size and lets me reshape it on the plan.
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await page.getByRole('button', { name: 'Rögzített elemek' }).click();
   const dlg = page.locator('dialog[open]');
   await expect(dlg).toContainText(/Gyep · x \d+ · y \d+ · 2,[3-6] m²/);

@@ -2,6 +2,23 @@
 
 The newest version is at the top. The app's version number is shown at the bottom of the start page and in About.
 
+## 0.12.0 – 2026-12-11
+
+A simpler interface with labels that say what they mean:
+
+- **Labels**: the area details sit on their own row under the top bar: **Facing: south**, **Sun: until 13:00** (or *full sun / part shade / shade*).
+- **Redo and View in the top bar**, as icon buttons next to Undo; no longer in the ⋯ menu.
+- **10 new surfaces**: Timber deck, Stepping stones, Concrete, Driveway, Grass paver, Artificial turf, Sandpit, plus Wildflower meadow, Rock garden and Rain garden – the last three can be planted.
+- **5 new objects**: Pergola, Table and chairs, Fire pit/grill, Garden light, Bird bath (in the 3D visualisation too).
+- **Wall, Window, Tree, Walnut**: no longer offered for new elements; older plans, templates and examples keep them, they can be edited and the rules still use them. Plant trees and walnuts as plants.
+- **Juglone zone from a planted walnut**: a walnut on the plan (*Juglans*, JG) marks the zone itself; the warnings and the care task use it.
+- **Plant list**: every column sorts (ascending/descending); the status filter moved into the *Status* column header. On a phone, **Sort** and **Status filter** drop-downs sit above the cards.
+- **Planting schedule**: no date inputs; made for the next autumn planting period. A period saved earlier and its ticks are kept.
+- **Location and climate** form removed: frost notes use the Hungarian national average without a town name; the visualisation brief names no town. A location saved in an old plan is ignored.
+- **Sharing**: the Project sheet no longer makes read-only links; links sent earlier still open. The list’s *Share* button stays.
+- **Visualisation** is in the ⋯ menu and no longer in the Project sheet. The ChatGPT part is one block with three subheadings (Viewpoint, Style and mood, Finished images).
+- **Print and export**: *Image of the plan* and *Print / PDF* in one block of the Project sheet.
+
 ## 0.11.1 – 2026-12-08
 
 - **Why are the plant drawings missing?** In concept plan mode the *View and layers* window says when coloured symbols show anyway: the **Season** tool deliberately shows the month’s colours (the drawings come back with the other tools); own plants and plants with a changed code have no drawing – the window lists them and points to the *Pictogram* field of the plant’s data card.

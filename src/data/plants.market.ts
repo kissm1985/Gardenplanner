@@ -147,12 +147,12 @@ export const MARKET_SEEDS = [
     symbol: 'diamond',
     color: '#7a5a3a',
     notes:
-      'Hazai fajta; nagy fa, legalább 10–12 m hely kell. Juglont termel: a juglon-zóna figyelmeztetéseihez tedd le a Rögzített elemek → Diófa objektumot is a fa helyére. A penészes dió és a zöld burok kutyára mérgező.',
+      'Hazai fajta; nagy fa, legalább 10–12 m hely kell. Juglont termel: a terven elhelyezve maga jelöli ki a juglonzónát, a benne álló érzékeny fajokra figyelmeztetés jön. A penészes dió és a zöld burok kutyára mérgező.',
     en: {
       bloomColor: 'greenish catkins',
       foliageColor: 'green, pinnate',
       notes:
-        'Hungarian variety; a large tree that needs at least 10–12 m. It produces juglone: for the juglone-zone warnings, also place the Fixed elements → Walnut object where the tree stands. Mouldy nuts and the green husks are toxic to dogs.',
+        'Hungarian variety; a large tree that needs at least 10–12 m. It produces juglone: placed on the plan it marks the juglone zone itself, and sensitive species in it get a warning. Mouldy nuts and the green husks are toxic to dogs.',
     },
   }),
   fruit({

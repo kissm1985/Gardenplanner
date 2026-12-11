@@ -2,12 +2,28 @@ import { useUi } from '../../store/uiStore';
 import { memo } from 'react';
 import { MOVE_WHEN_SELECTED, ROUND } from '../../model/fixtures';
 import { localName } from '../../i18n/names';
-import type { Area, Fixture, FixtureType, Pt, Settings } from '../../model/types';
+import type { Area, Fixture, FixtureType, PlacedItem, Plant, Pt, Settings } from '../../model/types';
+import { isWalnutPlant } from '../../engine/juglone';
 
 const pts = (p: [number, number][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
 
 /** Point-like fixtures that move as soon as they are grabbed; the larger ones move once selected (MOVE_WHEN_SELECTED). */
-export const DRAGGABLE: ReadonlySet<FixtureType> = new Set(['walnut', 'tree', 'window', 'tap', 'manhole', 'other', 'well', 'compost', 'rainBarrel', 'bench']);
+export const DRAGGABLE: ReadonlySet<FixtureType> = new Set([
+  'walnut',
+  'tree',
+  'window',
+  'tap',
+  'manhole',
+  'other',
+  'well',
+  'compost',
+  'rainBarrel',
+  'bench',
+  'tableSet',
+  'firePit',
+  'lamp',
+  'birdBath',
+]);
 
 export interface FixtureDrag {
   id: string;
@@ -139,10 +155,27 @@ function FixtureShape({ f, fs, selected, interactive }: { f: Fixture; fs: number
   );
 }
 
-/** Influence zones drawn under the bed: walnut juglone radius (user setting, default 15 m). */
-export const FixtureZonesLayer = memo(function FixtureZonesLayer({ area, settings, drag }: { area: Area; settings: Settings; drag: FixtureDrag | null }) {
+/** Influence zones drawn under the bed: walnut juglone radius (user setting, default 15 m), from walnut elements and planted walnuts. */
+export const FixtureZonesLayer = memo(function FixtureZonesLayer({
+  area,
+  settings,
+  drag,
+  items,
+  plants,
+}: {
+  area: Area;
+  settings: Settings;
+  drag: FixtureDrag | null;
+  items: PlacedItem[];
+  plants: Map<string, Plant>;
+}) {
   return (
     <g className="zones" pointerEvents="none">
+      {items
+        .filter((it) => it.kind === 'plant' && isWalnutPlant(plants.get(it.plantId)))
+        .map((it) =>
+          it.kind === 'plant' ? <circle key={it.id} className="zone-juglone" cx={it.x} cy={it.y} r={settings.walnutRadiusCm} vectorEffect="non-scaling-stroke" /> : null,
+        )}
       {area.fixtures
         .filter((f) => f.type === 'walnut')
         .map((raw) => {

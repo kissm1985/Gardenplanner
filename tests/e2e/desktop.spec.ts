@@ -49,8 +49,8 @@ test('wide screen: tools on the left, palette and selection in the right panel, 
   await expect(side).toContainText('itt, a panelben szerkeszted');
   await side.locator('.fx-tool').first().click();
   await page.mouse.click(area.x + area.width / 2, area.y + area.height / 2);
-  await expect(side).toContainText('Kijelölt elem · Fal');
-  await expect(side.getByLabel('Felirat')).toHaveValue('Fal');
+  await expect(side).toContainText('Kijelölt elem · Kerítés');
+  await expect(side.getByLabel('Felirat')).toHaveValue('Kerítés');
   await expect(page.locator('main .selbar')).toHaveCount(0);
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await side.getByRole('button', { name: 'Kész' }).click();

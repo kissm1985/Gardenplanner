@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { track } from '../engine/analytics';
 import { roomForArea } from './Locked';
 import { SOIL_LABEL } from '../model/plants';
-import { AREA_KIND_LABEL, ORIENTATION_LABEL, type Area } from '../model/types';
+import { AREA_KIND_LABEL, type Area } from '../model/types';
+import { facingLabel, sunLabel } from '../engine/areaMeta';
 import { useProject } from '../store/projectStore';
 import { AreaForm } from './AreaForm';
 import { startLawnEdit, startShapeEdit } from './ShapeEditBar';
@@ -160,7 +161,7 @@ function AreaCard({
       <button type="button" className="area-open" onClick={onOpen}>
         <b>{localName(a.name)}</b>
         <span className="mono">
-          {a.widthCm} × {a.lengthCm} cm · {ORIENTATION_LABEL[a.orientation]}
+          {a.widthCm} × {a.lengthCm} cm · {facingLabel(a)} · {sunLabel(a)}
           {a.sunUntil && t(` · napos ${a.sunUntil}`, ` · sun ${a.sunUntil}`)}
         </span>
       </button>

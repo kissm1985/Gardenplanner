@@ -1,5 +1,6 @@
 // Rule engine (SPEC §4.5). Pure function of the area, its active items, the plant list and the
 // settings; runs after every change. Warnings carry a stable id so the user can mute them.
+import { walnutCentres } from './juglone';
 import { centroid, dist, pointInPolygon } from '../model/geometry';
 import { effectivePlant, JUGLONE_LABEL, plantName, SOIL_LABEL, SUN_LABEL, TOXIC_LABEL, WATER_LABEL } from '../model/plants';
 import type { Area, Fixture, PlacedItem, Plant, Pt, Settings, SunNeed, WaterNeed } from '../model/types';
@@ -141,7 +142,7 @@ export function evaluate(area: Area, items: PlacedItem[], plantDb: Plant[], sett
   // Species-level rules: one warning per species, listing all its items.
   const bySpecies = new Map<string, PlacedItem[]>();
   for (const it of items) if (plants.has(it.plantId)) bySpecies.set(it.plantId, [...(bySpecies.get(it.plantId) ?? []), it]);
-  const walnuts = area.fixtures.filter((f) => f.type === 'walnut');
+  const walnuts = walnutCentres(area, items, (code) => plants.get(code));
 
   for (const [code, its] of bySpecies) {
     const p = plants.get(code)!;
@@ -210,7 +211,7 @@ export function evaluate(area: Area, items: PlacedItem[], plantDb: Plant[], sett
     // Juglone: any position within the walnut radius.
     if (walnuts.length && p.juglone !== 'tolerant') {
       const r = settings.walnutRadiusCm;
-      const inZone = its.filter((it) => (posByItem.get(it.id) ?? []).some((q) => walnuts.some((w) => dist(q, [w.x, w.y]) <= r)));
+      const inZone = its.filter((it) => (posByItem.get(it.id) ?? []).some((q) => walnuts.some((w) => dist(q, w) <= r)));
       if (inZone.length) {
         const zoneIds = inZone.map((i) => i.id);
         const label = `${plantName(p)}${plural(

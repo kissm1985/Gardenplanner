@@ -188,8 +188,10 @@ export function VisualPanel({ onPickCamera }: { onPickCamera: () => void }) {
         )}
       </p>
 
-      <fieldset className="field-group">
-        <legend>{t('Nézőpont', 'Viewpoint')}</legend>
+      {/* 0.12.0: one block, three steps under subheadings (was three separate boxes). */}
+      <fieldset className="field-group visual-block">
+        <legend>{t('Látványkép ChatGPT-vel', 'Image with ChatGPT')}</legend>
+        <h4 className="group-sub">{t('1. Nézőpont', '1. Viewpoint')}</h4>
         <p className="mono muted">
           {cam
             ? t(
@@ -217,10 +219,8 @@ export function VisualPanel({ onPickCamera }: { onPickCamera: () => void }) {
           ['both', t('mindkettő (két kép)', 'both (two images)')],
           ['eye', t('általános, az alsó szélről', 'generic, from the bottom edge')],
         ] as [Viewpoint, string][])}
-      </fieldset>
 
-      <fieldset className="field-group">
-        <legend>{t('Stílus és hangulat', 'Style and mood')}</legend>
+        <h4 className="group-sub">{t('2. Stílus és hangulat', '2. Style and mood')}</h4>
         <div className="field-row">
           {sel('style', t('Stílus', 'Style'), [
             ['photo', t('fotórealisztikus', 'photorealistic')],
@@ -254,50 +254,48 @@ export function VisualPanel({ onPickCamera }: { onPickCamera: () => void }) {
             <span>{t('Kifejlett állapot (2–3 év múlva)', 'Mature (in 2–3 years)')}</span>
           </label>
         </div>
-      </fieldset>
 
-      <p className="share-notice visual-privacy">
-        {t(
-          'A leírást (terület- és növénynevek, méretek, a beállított település; jegyzetek nélkül) és a rajzot a ChatGPT kapja meg, az OpenAI feltételei szerint. Ne írj a terület nevébe címet vagy személynevet. A háttérkép és a fotóid nem kerülnek bele.',
-          'ChatGPT receives the description (area and plant names, sizes, the town you set; no notes) and the plan, under OpenAI’s terms. Keep addresses and personal names out of the area name. Background images and your photos are not included.',
-        )}
-      </p>
-      <div className="form-actions form-actions-start">
-        <button type="button" className="btn btn-primary" onClick={send}>
-          {t('Küldés a ChatGPT-nek', 'Send to ChatGPT')}
-        </button>
-        <button type="button" className="btn btn-small" onClick={copyText}>
-          {t('Leírás másolása', 'Copy description')}
-        </button>
-        <button type="button" className="btn btn-small" onClick={savePng}>
-          {t('Rajz PNG-ben', 'Plan as PNG')}
-        </button>
-      </div>
-      <p className="mono muted">
-        {t(
-          'Telefonon a megosztó menü nyílik meg: válaszd a ChatGPT-t, és a leírás a rajzzal együtt érkezik. Számítógépen a leírás a vágólapra kerül, a rajz letöltődik, és új lapon megnyílik a ChatGPT.',
-          'On a phone the share sheet opens: pick ChatGPT and the description arrives with the plan. On a computer the description goes to the clipboard, the plan downloads and ChatGPT opens in a new tab.',
-        )}
-      </p>
-      {msg && (
-        <p className="toast" role="status">
-          {msg}
+        <p className="share-notice visual-privacy">
+          {t(
+            'A leírást (terület- és növénynevek, méretek; jegyzetek nélkül) és a rajzot a ChatGPT kapja meg, az OpenAI feltételei szerint. Ne írj a terület nevébe címet vagy személynevet. A háttérkép és a fotóid nem kerülnek bele.',
+            'ChatGPT receives the description (area and plant names, sizes; no notes) and the plan, under OpenAI’s terms. Keep addresses and personal names out of the area name. Background images and your photos are not included.',
+          )}
         </p>
-      )}
-      {text && (
-        <textarea
-          ref={taRef}
-          className="sched-text"
-          readOnly
-          rows={8}
-          value={text}
-          onFocus={(e) => e.currentTarget.select()}
-          aria-label={t('Leírás a látványtervhez', 'Visualisation description')}
-        />
-      )}
+        <div className="form-actions form-actions-start">
+          <button type="button" className="btn btn-primary" onClick={send}>
+            {t('Küldés a ChatGPT-nek', 'Send to ChatGPT')}
+          </button>
+          <button type="button" className="btn btn-small" onClick={copyText}>
+            {t('Leírás másolása', 'Copy description')}
+          </button>
+          <button type="button" className="btn btn-small" onClick={savePng}>
+            {t('Rajz PNG-ben', 'Plan as PNG')}
+          </button>
+        </div>
+        <p className="mono muted">
+          {t(
+            'Telefonon a megosztó menü nyílik meg: válaszd a ChatGPT-t, és a leírás a rajzzal együtt érkezik. Számítógépen a leírás a vágólapra kerül, a rajz letöltődik, és új lapon megnyílik a ChatGPT.',
+            'On a phone the share sheet opens: pick ChatGPT and the description arrives with the plan. On a computer the description goes to the clipboard, the plan downloads and ChatGPT opens in a new tab.',
+          )}
+        </p>
+        {msg && (
+          <p className="toast" role="status">
+            {msg}
+          </p>
+        )}
+        {text && (
+          <textarea
+            ref={taRef}
+            className="sched-text"
+            readOnly
+            rows={8}
+            value={text}
+            onFocus={(e) => e.currentTarget.select()}
+            aria-label={t('Leírás a látványtervhez', 'Visualisation description')}
+          />
+        )}
 
-      <fieldset className="field-group">
-        <legend>{t(`Kész látványképek – ${localName(v.name)}`, `Finished images – ${localName(v.name)}`)}</legend>
+        <h4 className="group-sub">{t(`3. Kész látványképek – ${localName(v.name)}`, `3. Finished images – ${localName(v.name)}`)}</h4>
         {viewing ? (
           <figure className="render-view">
             <img src={viewing.dataUrl} alt={t('Látványkép', 'Visualisation')} />

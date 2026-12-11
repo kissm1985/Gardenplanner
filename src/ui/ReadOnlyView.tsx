@@ -4,7 +4,8 @@ import { buildBom, chosenItems, fmtFt, fmtInt } from '../engine/bom';
 import { useShowPrices } from '../model/prices';
 import { decodeShare } from '../engine/share';
 import { SEASON_LABEL, SEASON_MONTH, type Season } from '../engine/season';
-import { ORIENTATION_LABEL, type Project } from '../model/types';
+import type { Project } from '../model/types';
+import { facingLabel, sunLabel } from '../engine/areaMeta';
 import { saveAsNew, setCurrentProjectId } from '../store/persist';
 import { migrate } from '../store/projectStore';
 import { PlantChip } from './PlantChip';
@@ -81,7 +82,7 @@ export function ReadOnlyView({ code }: { code: string }) {
         <div className="ro-body">
           <div className="ro-plan">
             <p className="mono muted">
-              {area.widthCm} × {area.lengthCm} cm · {ORIENTATION_LABEL[area.orientation]}
+              {area.widthCm} × {area.lengthCm} cm · {facingLabel(area)} · {sunLabel(area)}
               {area.sunUntil ? t(` · napos ${area.sunUntil}`, ` · sun ${area.sunUntil}`) : ''} · {area.variants[0].name}
             </p>
             <StaticPlan area={area} items={chosenItems(area)} plantDb={p.plantDb} month={month} showMature={p.settings.showMatureSize} labelPx={320} />

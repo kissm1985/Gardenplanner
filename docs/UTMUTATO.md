@@ -25,7 +25,7 @@ Minden adat a saját készülékeden marad, nincs regisztráció, és első megn
 12. [Évszaknézet](#12-évszaknézet)
 13. [Növénylista, rendelés, költség](#13-növénylista-rendelés-költség)
 14. [Ültetési menetrend és gondozás](#14-ültetési-menetrend-és-gondozás)
-15. [Mentés, megosztás, nyomtatás, képek](#15-mentés-megosztás-nyomtatás-képek)
+15. [Mentés, nyomtatás, képek](#15-mentés-nyomtatás-képek)
 16. [Látványterv (3D és ChatGPT)](#16-látványterv-3d-és-chatgpt)
 17. [Telepítés a telefonra, offline használat](#17-telepítés-a-telefonra-offline-használat)
 18. [Tippek és gyakori kérdések](#18-tippek-és-gyakori-kérdések)
@@ -68,11 +68,11 @@ Első alkalommal egy rövid, háromlépéses bevezető mutatja meg a legfontosab
 **Felső sáv**
 
 - **Házikó**: vissza a kezdőoldalra (projektek, példatervek, sablonok).
-- **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta látszik a terület mérete, a tövek száma, az égtáj és a napsütés.
+- **A terület neve ▾**: itt váltasz a területek között, és itt hozol létre újat. Alatta, külön sorban látszik a terület mérete, a tövek száma, a **Fekvés: …** (pl. *Fekvés: dél*) és a **Napsütés: …** (pl. *Napsütés: 13:00-ig* vagy *Napsütés: félárnyék*).
 - **↶ / ↷**: visszavonás és újra (100 lépésig). Számítógépen **Ctrl+Z** és **Ctrl+Y** is működik. Visszavonás után néhány másodpercig „*Visszavonva* · **Újra**” sáv jelenik meg, így a lépés egy koppintással visszahozható.
 - **◫ Nézet**: felül a **Gyakori** kapcsolók (növények, méretvonalak, rács, figyelmeztetések, mágnes, fotók, növényméret), alatta összecsukva a **Haladó: további rétegek** (háttérkép, tőtáv-körök, rögzített elemek, juglone-zóna, kamera), majd a **tervező mód** (alap vagy koncepcióterv, lásd lent), **megjelenés** (automatikus, világos, sötét), **nyelv**; innen nyílik a növényadatbázis, a rögzített elemek, az ötletgenerátor, valamint a menetrend és gondozás.
 - **? Súgó**: ez az útmutató, az alkalmazáson belül, internet nélkül is. Az éppen használt eszközhöz tartozó fejezetnél nyílik meg, panelként: telefonon a képernyő alsó felén, számítógépen jobb oldalt, így olvasás közben a terv látszik és használható. **Esc** vagy **×** zárja be.
-- **⋯ Projekt**: mentés, betöltés, megosztás, képek, látványterv, nyomtatás.
+- **⋯ Projekt**: mentés, betöltés, képek, nyomtatás. **⋯ Látványterv**: 3D kép és ChatGPT-leírás (lásd a [16. fejezetet](#16-látványterv-3d-és-chatgpt)).
 - **Kerek jelvény**: **⚠ és a figyelmeztetések száma** (piros, ha hiba van); ha nincs gond, zöld **✓**. Koppintásra nyílik a lista.
 
 **Tervező mód** (*Nézet → Tervező mód*, vagy a ⚡ gyors műveletek között):
@@ -170,17 +170,21 @@ A rögzített elemek nem növények, de a terv része: a szabályok és az ötle
 |---|---|
 | **Gyepsáv** | Koppints a sarkaira, majd *Kész*. Növény is kerülhet rá (pl. fa vagy hagymások a gyepben), figyelmeztetés nélkül; a gyep nem számít bele az ágyás területébe. |
 | **Térkő, burkolat, Kavicságy, Mulcs** | Húzd végig a téglalapot; egy koppintás alapméretű elemet tesz le. |
-| **Járda, ösvény** | Húzd végig a vonalat; a hosszabb irányba áll be. |
+| **Fa terasz, Betonfelület, Kocsibeálló, Gyeprács, Műfű, Homokozó** | Húzd végig a téglalapot; egy koppintás alapméretű elemet tesz le. |
+| **Virágos rét, Sziklakert, Esőkert** | Húzd végig a téglalapot. Ezekbe ültethetsz is. |
+| **Járda, ösvény, Lépőkősor** | Húzd végig a vonalat; a hosszabb irányba áll be. |
 
 **Objektumok**
 
 | Elem | Hogyan rajzolod |
 |---|---|
-| **Fal, Kerítés** | Húzd végig a vonalat; a hosszabb irányba áll be. |
-| **Kerti tó, Tároló, Magaságyás** | Húzd végig a téglalapot (a tó ovális lesz); egy koppintás alapméretű elemet tesz le. |
-| **Ablak, Csap, Akna, Kút, Komposztáló, Esővízgyűjtő, Fa, Diófa, Pad, Egyéb** | Koppints a rajzra, ahová kerüljön. |
+| **Kerítés** | Húzd végig a vonalat; a hosszabb irányba áll be. |
+| **Kerti tó, Tároló, Magaságyás, Pergola** | Húzd végig a téglalapot (a tó ovális lesz); egy koppintás alapméretű elemet tesz le. |
+| **Csap, Akna, Kút, Komposztáló, Esővízgyűjtő, Pad, Kerti asztal székekkel, Tűzrakóhely, grill, Kerti lámpa, Madáritató, Egyéb** | Koppints a rajzra, ahová kerüljön. |
 
-A **kavicságyba**, a **mulcsba** és a **magaságyásba** ültethetsz. A burkolatra, járdára, tóra, kútra, tárolóra, komposztálóra, esővízgyűjtőre, padra, csapra és aknára tett növényre a program figyelmeztet, az ötletgenerátor és a kitöltés pedig szabadon hagyja őket.
+A **kavicságyba**, a **mulcsba**, a **magaságyásba**, a **virágos rétbe**, a **sziklakertbe**, az **esőkertbe** és a **pergola** alá ültethetsz. A burkolatra, járdára, teraszra, betonra, kocsibeállóra, gyeprácsra, műfűre, homokozóra, tóra, kútra, tárolóra, komposztálóra, esővízgyűjtőre, padra, asztalra, tűzrakóhelyre, lámpára, madáritatóra, csapra és aknára tett növényre a program figyelmeztet, az ötletgenerátor és a kitöltés pedig szabadon hagyja őket.
+
+**Fal, Ablak, Fa, Diófa**: a 0.12.0 óta nem tehetők le újként. A régebbi tervekben, sablonokban és példatervekben megmaradnak: látszanak, szerkeszthetők, és a szabályok továbbra is számolnak velük. Fát és diófát **növényként** ültess (pl. *Juglans regia*).
 
 **Lerakás után** az alkalmazás magától a **Kijelölés** eszközre vált, az új elem kijelölve marad: húzhatod, méretezheted, az **Adatok** gombbal szerkesztheted. Újabb elemhez koppints ismét a **Felületek** vagy az **Objektumok** gombra. (Ugyanígy a folt, a sor, az ív és a gyepsáv megrajzolása után is a Kijelölés lesz aktív; egyedi tövek után a Növény eszköz marad, hogy egymás után többet is letehess.)
 
@@ -196,7 +200,7 @@ A **kavicságyba**, a **mulcsba** és a **magaságyásba** ültethetsz. A burkol
 
 **Diófa és juglone-zóna**
 
-A diófa gyökere juglont termel, ami sok növénynek árt. A *Rögzített elemek* listájában állítható a zóna sugara (alapból 15 m). A zónán belül a program jelzi azokat a fajokat, amelyek juglone-tűrése nem dokumentált vagy érzékeny.
+A diófa gyökere juglont termel, ami sok növénynek árt. A zónát a tervre ültetett **diófa növény** (*Juglans*, pl. JG) maga jelöli ki, és egy régi tervben lévő *Diófa* elem is. A *Rögzített elemek* listájában állítható a zóna sugara (alapból 15 m). A zónán belül a program jelzi azokat a fajokat, amelyek juglone-tűrése nem dokumentált vagy érzékeny.
 
 **Háttérkép**
 
@@ -449,7 +453,7 @@ A **Lista** eszköz azt a tervet összesíti, **amelyik a rajzon látszik** (ez 
 - **Ültetés**: hány tő kerül a földbe.
 - **Rendelés**: hány darabot rendelj, **tartalékkal**. A tartalék %-a állítható (ennyivel többet rendelsz pótlásra, ha egy tő nem ered meg); a fák nem kapnak tartalékot.
 - **Becsült költség**: alapból rejtve. Az árakat a lista tetején lévő **Árak megjelenítése** kapcsoló (vagy a *Menü → Nézet és rétegek → Árak megjelenítése*) kapcsolja be; ekkor a lista, az összesítés, az exportok és a nyomtatás is mutatja őket. A „becsl.” jelölésű árak becslések, a „bolt” jelölésűek valós ajánlatból származnak. A beállítást a böngésző megjegyzi.
-- **Szűrés**: *Összesítve* vagy területenként; állapot szerint (*kell, megrendelve, megvan, beültetve*).
+- **Rendezés és szűrés**: bármelyik oszlop fejlécére koppintva növekvő, újra koppintva csökkenő sorrend. Az állapot szerinti szűrő (*mind, kell, megrendelve, megvan, beültetve*) az **Állapot** oszlop fejlécében van. Telefonon a kártyák fölött két legördülő: **Rendezés** és **Státusz szűrő**. Felül választhatsz: *Összesítve* vagy területenként.
 - **Állapot**: a táblázatban fajonként egyszerre állítható.
 - **Másolás szövegként**: üzenetbe, e-mailbe.
 - **Exportálás** gomb: alatta van a **Másolás táblázatként (Excel)** (beillesztve helyes oszlopokat ad), a **CSV**, az **XLSX** (fájl letöltése) és a **Megosztás** (telefonon a megosztó menüvel).
@@ -461,7 +465,7 @@ A **Lista** eszköz azt a tervet összesíti, **amelyik a rajzon látszik** (ez 
 
 A *Lista* tetején az **Ültetési menetrend és gondozás →** gomb nyitja meg (vagy *Nézet → Menetrend és gondozás*).
 
-- **Menetrend**: add meg az ültetés kezdetét és végét. A program napokra bontja a munkát a terület mérete alapján:
+- **Menetrend**: a következő őszi ültetési időszakra (október 20. – november 3.) készül, dátumot nem kell megadni; egy régebbi verzióban mentett időszak és a pipák megmaradnak. A program napokra bontja a munkát a terület mérete alapján:
   - talaj-előkészítés;
   - csepegtető és agrotextil, ha a területnél bejelölted;
   - előbb a fák, aztán az évelők fajonként;
@@ -469,26 +473,24 @@ A *Lista* tetején az **Ültetési menetrend és gondozás →** gomb nyitja meg
   - tartaléknap esőre vagy késő szállításra.
 
   A feladatok kipipálhatók, a **Menetrend másolása szövegként** gomb megosztásra kész szöveget ad.
-- **Gondozási naptár** Győr éghajlatára: hónapról hónapra a tervben szereplő fajok teendői (pl. levendula visszavágása, díszfüvek kifésülése, fiatal fák öntözése aszályban).
+- **Gondozási naptár** a magyarországi éghajlatra (országos átlag; a fagyfigyelmeztetések is ezzel számolnak, kb. április 15. és október 25.): hónapról hónapra a tervben szereplő fajok teendői (pl. levendula visszavágása, díszfüvek kifésülése, fiatal fák öntözése aszályban).
 - **Mulcsajánlás**: szárazságtűrő növények köré világos, 4–8 mm-es kavics, máshová fakéreg, a javasolt vastagsággal.
 
-## 15. Mentés, megosztás, nyomtatás, képek
+## 15. Mentés, nyomtatás, képek
 
 <img src="img/16-projekt.png" width="280" align="right" alt="Projekt menü">
 
 **Automatikus mentés**: a munka minden módosítás után a készüléken mentődik, nincs „Mentés” gomb.
 
-A felső sáv **⋯** (Menü) gombja → **Projekt: mentés, megosztás, nyomtatás**:
+A felső sáv **⋯** (Menü) gombja → **Projekt: mentés, nyomtatás**:
 
 - **Projekt neve**
 - **Teljes mentés (JSON)**: a teljes projekt egy fájlban. Ezzel viheted át másik eszközre, és ez a biztonsági mentés is. Számítógépen (Chrome, Edge) kiválaszthatod a mappát is. Fölötte látszik, mikor mentettél utoljára, és hogy a böngésző tartósan tárolja-e a tervet. **Betöltés JSON-ból**: visszatölti (a mostani terv helyére kerül); a program előbb ellenőrzi a fájlt, és a hibás vagy túl nagy mentést nem tölti be.
 - **Mentés-emlékeztető**: ha már van mit elveszíteni, és egy hete (vagy még soha) nem mentettél, a felső sáv alatt és a kezdőoldalon egy sáv szól. **Mentés fájlba** vagy **Később** (3 napig csendben marad). A *Projekt* ablakban a **Mentés és visszatöltés** rész van legfelül; ha a terv veszélyben van, a mentés állapota ⚠ jellel, kiemelve látszik.
-- **Helyszín és éghajlat**: a kert melyik város közelében van (vagy saját fagydátumok). A menetrend fagyfigyelmeztetései és a látványterv-leírás ezt használják.
 - **Névjegy**: verzió, készítő, **Jogi információk és adatvédelem** (felhasználási feltételek, adatvédelmi tájékoztató, adatforrások) és a **nyílt forrású licencek**.
-- **Csak olvasható link**: a terv a link végében, kódolva utazik, szerver nélkül. Aki megnyitja, látja a rajzot és a listát, de nem tudja módosítani. A **Jegyzetek nélkül** jelölővel a jegyzetek kimaradnak; háttérkép, látványkép és saját növényfotó sosem kerül bele.
-- **Kép a rajzról**: **PNG** vagy **SVG**, kérésre **jelmagyarázattal** (kód → növény neve, latin neve, darabszám).
-- **Látványterv ChatGPT-nek**: lásd a következő fejezetet.
-- **Nyomtatás / mentés PDF-be**: A4, álló vagy fekvő tájolásban. Területenként egy oldal: felülnézet, négy évszak, növénylista, figyelmeztetések, a végén összesítés. PDF-be a böngésző nyomtatási ablakában menthetsz („Mentés PDF-ként”).
+- **Nyomtatás és exportálás** (egy blokkban):
+  - **Kép a rajzról**: **PNG** vagy **SVG**, kérésre **jelmagyarázattal** (kód → növény neve, latin neve, darabszám).
+  - **Nyomtatás / mentés PDF-be**: A4, álló vagy fekvő tájolásban. Területenként egy oldal: felülnézet, négy évszak, növénylista, figyelmeztetések, a végén összesítés. PDF-be a böngésző nyomtatási ablakában menthetsz („Mentés PDF-ként”).
 - **Bevezető újra**
 
 <br clear="right">
@@ -502,7 +504,7 @@ A **Látványterv** ablakban kétféle látványterv készülhet:
 - **3D látványterv a tervből**: a **Látványterv készítése** gomb a rajzon látható változatot légi nézetben, a terv adataiból számolva rajzolja meg (nem fotó, nem MI-kép): minden növény a helyén, fajonként saját formával (lombos fa, tűlevelű, díszfű, virágfüzér, párna, bokor) és színnel, kerítéssel a terület szélén, méretvonalakkal és címblokkal. Szabad alakú területen is működik. Letölthető **PNG**-ben (2400 px széles), **PDF**-ben (A4 fekvő: a kép, a fajok összesítése és a teljes növénylista azonosítóval, fajjal és koordinátával), és **manifest.json**-ként (növényenként azonosító, faj, előírt és ténylegesen létrehozott pozíció). Telefonon is működik, internet nélkül is.
 - **Látványterv ChatGPT-vel**: a program részletes leírást és rajzot készít, amiből egy képgeneráló mesterséges intelligencia valósághű képet tud rajzolni (lásd lent).
 
-**Megnyitás**: a **Változatok** ablak **🖼 Látványterv** gombjával, vagy a **⋯ Projekt → Látványterv megnyitása** gombbal. A rajzon éppen szerkesztett változatról készül.
+**Megnyitás**: a felső sáv **⋯ → 🖼 Látványterv** menüpontjával, vagy a **Változatok** ablak **🖼 Látványterv** gombjával. A rajzon éppen szerkesztett változatról készül. A ChatGPT-s rész egyetlen blokk (*Látványkép ChatGPT-vel*), három alcímmel: **1. Nézőpont**, **2. Stílus és hangulat**, **3. Kész látványképek**.
 
 1. **Nézőpont a rajzon**: a **📷 Nézőpont a rajzon** gombbal tedd le a kamerát. Nyomd meg ott, ahol állsz (pl. a teraszon), és húzd a nézés irányába. A narancssárga látómező mutatja, mi lesz a képen. Később áthelyezheted vagy törölheted. A rajzon a kamera csak a nézőpont kijelölése közben és a Látványterv ablak nyitva tartásakor látszik; máskor a *Nézet → Rétegek → Látványterv nézőpontja (kamera)* kapcsolóval jelenítheted meg.
 2. **Kép**: a kamerából (szemmagasság), madártávlatból, mindkettő (két kép), vagy általános nézet az alsó szélről.
@@ -573,7 +575,7 @@ Igen: *Nézet → Nyelv → English*. A felület, a figyelmeztetések, a listák
 **↶ Visszavonás**, akár 100 lépésig. A törölt terület, változat és csere is visszahozható.
 
 **Hogyan nézhet bele valaki más?**
-**⋯ → Csak olvasható link**. Ha szerkeszteni is szeretné, küldd el a **Teljes mentés (JSON)** fájlt; a *Betöltés JSON-ból* gombbal nyithatja meg.
+Küldd el a **Teljes mentés (JSON)** fájlt (*⋯ Projekt*); a *Betöltés JSON-ból* gombbal nyithatja meg. A listát a *Lista → Exportálás → Megosztás* gombbal is elküldheted. Csak olvasható linket a 0.12.0 óta nem készít a program, de a korábban elküldött linkek továbbra is megnyílnak.
 
 **Pontosak a növényadatok?**
 A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (különösen a mérgezőség, a juglone-tűrés és a becsült ár) **ellenőrizendőként** vannak jelölve; vásárlás előtt nézz utána, és javítsd az adatbázisban.
@@ -583,7 +585,7 @@ A kezdőlista kertészeti alapadatokból készült. A bizonytalan adatok (külö
 
 **Több projekt**: a kezdőképernyőn a **Projektjeid** lista mutatja a készüléken tárolt terveket (megnyitás, másolás, átnevezés, törlés). A **Folytatás** gomb (kitöltött, mert ez a fő lépés) a legutóbb szerkesztett területet nyitja meg. Frissítés után egyszer egy rövid sáv jelzi az új verziót; a **Mi változott?** megmutatja az újdonságokat, a **Rendben** elrejti. Új projektet a **+ Új projekt** gombbal indíthatsz: először a nevét adod meg (az ajánlott „Kertem 2”, „Kertem 3”… átírható), és azt, hogy **üresen** vagy egy **sablonnal** induljon (sablonnal rögtön a tervezőbe jutsz); később a ⋯ menü **Átnevezés** pontjával módosíthatod. Egy projektre koppintva a projektoldalára jutsz, ahol a területei vannak, és ahol újat hozhatsz létre (lásd az [1. fejezetet](#1-első-indítás)). A képek (háttérkép, saját fotó, látványkép) külön, egyszer tárolódnak, így a projekt mentése gyors marad.
 
-**Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, megosztás, nyomtatás**, a **Nézet és rétegek**, az **Újra**, a **Sötét mód**, a nyelvváltó (**English / Magyar**), a **Gyors műveletek**, a **Billentyűparancsok** és a **Visszajelzés**.
+**Menü**: a felső sáv **⋯** gombja alatt van a **Projekt: mentés, nyomtatás**, a **🖼 Látványterv**, a **Sötét mód**, a nyelvváltó (**English / Magyar**), a **Gyors műveletek**, a **Billentyűparancsok** és a **Visszajelzés**.
 
 **Csomagok** (*Projekt* ablak → **Csomag**, koppintásra nyílik le): egy alkalmazás, három szint. Fizetés még nincs, a csomag szabadon választható, és csomagváltáskor egy terv sem vész el.
 

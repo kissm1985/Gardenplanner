@@ -1,4 +1,4 @@
-import { menuItem, openArea } from './helpers';
+import { menuItem, openArea, openView } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('switch to English and back: interface, plant names, warnings, help', async ({ page }) => {
@@ -27,7 +27,7 @@ test('switch to English and back: interface, plant names, warnings, help', async
   await page.locator('dialog[open] .sheet-head button[aria-label="Close"]').click();
 
   // Back to Hungarian from the View menu; the choice is remembered.
-  await menuItem(page, 'View and layers');
+  await openView(page);
   await page.locator('dialog[open]').getByLabel('Magyar').click();
   await expect(page.getByRole('button', { name: 'Kijelölés', exact: true })).toBeVisible();
   await page.reload();

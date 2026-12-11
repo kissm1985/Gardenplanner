@@ -17,14 +17,16 @@ test('Wikipedia photos stay off until turned on: no request to Wikimedia before'
   expect(hits).toEqual([]);
 });
 
-test('the share link warns about its content and can leave notes out; served with security headers', async ({ page }) => {
+test('served with security headers; the project sheet makes no share link any more (0.12.0)', async ({ page }) => {
   const res = await page.goto('/');
   const h = res!.headers();
   expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
   expect(h['x-content-type-options']).toBe('nosniff');
   await page.getByRole('button', { name: /Kezdés/ }).click();
-  await menuItem(page, 'Projekt: mentés, megosztás, nyomtatás');
+  await menuItem(page, 'Projekt: mentés, nyomtatás');
   const dlg = page.locator('dialog[open]');
-  await expect(dlg.locator('.share-notice')).toContainText('csevegőkben');
-  await expect(dlg.getByLabel('Jegyzetek nélkül')).toBeVisible();
+  await expect(dlg.getByText('Teljes mentés (JSON)')).toBeVisible();
+  await expect(dlg.locator('.share-notice')).toHaveCount(0);
+  await expect(dlg.getByLabel('Jegyzetek nélkül')).toHaveCount(0);
+  await expect(dlg.getByText('Helyszín és éghajlat')).toHaveCount(0);
 });

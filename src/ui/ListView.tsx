@@ -14,6 +14,7 @@ import { STATUS_LABEL } from './Selection';
 import { copy } from './clipboard';
 import { localName } from '../i18n/names';
 import { t } from '../i18n';
+import { nextSort, sortRows, type Sort, type SortKey } from '../engine/bomSort';
 
 type Scope = 'all' | string;
 
@@ -27,6 +28,7 @@ export function ListView() {
   // Default: the plan on screen – the current area's shown variant.
   const [scope, setScope] = useState<Scope>(current?.id ?? 'all');
   const [status, setStatus] = useState<ItemStatus | null>(null);
+  const [sort, setSort] = useState<Sort | null>(null);
   const [toast, setToast] = useState('');
   const [fallback, setFallback] = useState('');
   // The fallback text box only shows once copying has failed (it stays in the page for the execCommand copy).
@@ -80,6 +82,36 @@ export function ListView() {
   };
 
   const perArea = bom.areas.length > 1;
+  // Sorting and the status filter live in the table (0.12.0); on a phone, where the table is cards, in a row above it.
+  const rows = useMemo(() => sortRows(bom.rows, sort), [bom.rows, sort]);
+  const columns: [SortKey, string][] = [
+    ['name', t('Növény', 'Plant')],
+    ...(perArea ? bom.areas.map((a): [SortKey, string] => [`area:${a.id}`, localName(a.name)]) : []),
+    ['planted', t('Ültetés', 'Plant')],
+    ['order', t('Rendelés', 'Order')],
+    ['pot', t('Kiszerelés', 'Pot size')],
+    ['max', 'Max.'],
+    ['spacing', t('Tőtáv', 'Spacing')],
+    ['water', t('Víz', 'Water')],
+    ['juglone', 'Juglone'],
+    ...(prices
+      ? ([
+          ['price', t('Egységár', 'Unit price')],
+          ['subtotal', t('Részösszeg', 'Subtotal')],
+        ] as [SortKey, string][])
+      : []),
+    ['status', t('Státusz', 'Status')],
+  ];
+  const statusFilter = (label: string) => (
+    <select className="lv-status-filter" value={status ?? ''} onChange={(e) => setStatus((e.target.value || null) as ItemStatus | null)} aria-label={label}>
+      <option value="">{t('mind', 'all')}</option>
+      {STATUSES.map((s) => (
+        <option key={s} value={s}>
+          {STATUS_LABEL[s]}
+        </option>
+      ))}
+    </select>
+  );
   const scoped = scope === 'all' ? null : project.areas.find((a) => a.id === scope);
   const eyebrow = scoped
     ? t(`Növénylista · látható terv: ${localName(activeVariant(scoped).name)}`, `Plant list · plan on screen: ${localName(activeVariant(scoped).name)}`)
@@ -99,16 +131,6 @@ export function ListView() {
           {project.areas.map((a) => (
             <ScopeChip key={a.id} on={scope === a.id} onClick={() => setScope(a.id)}>
               {localName(a.name)}
-            </ScopeChip>
-          ))}
-        </div>
-        <div className="seg" role="group" aria-label={t('Státusz szűrő', 'Status filter')}>
-          <ScopeChip on={!status} onClick={() => setStatus(null)}>
-            {t('mind', 'all')}
-          </ScopeChip>
-          {STATUSES.map((s) => (
-            <ScopeChip key={s} on={status === s} onClick={() => setStatus(s)}>
-              {STATUS_LABEL[s]}
             </ScopeChip>
           ))}
         </div>
@@ -198,6 +220,32 @@ export function ListView() {
         </span>
       </div>
 
+      <div className="lv-sortbar">
+        <label className="field">
+          <span>{t('Rendezés', 'Sort')}</span>
+          <select
+            value={sort ? `${sort.key}|${sort.dir}` : ''}
+            onChange={(e) => {
+              const [key, dir] = e.target.value.split('|');
+              setSort(key ? { key: key as SortKey, dir: dir as Sort['dir'] } : null);
+            }}
+          >
+            <option value="">{t('alapsorrend', 'default order')}</option>
+            {columns.flatMap(([key, label]) => [
+              <option key={`${key}|asc`} value={`${key}|asc`}>
+                {label} ▲
+              </option>,
+              <option key={`${key}|desc`} value={`${key}|desc`}>
+                {label} ▼
+              </option>,
+            ])}
+          </select>
+        </label>
+        <label className="field">
+          <span>{t('Státusz', 'Status')}</span>
+          {statusFilter(t('Státusz szűrő', 'Status filter'))}
+        </label>
+      </div>
       {bom.rows.length === 0 ? (
         <p className="empty lv-empty">
           {status
@@ -209,27 +257,25 @@ export function ListView() {
           <table className="bom">
             <thead>
               <tr>
-                <th>{t('Növény', 'Plant')}</th>
-                {perArea &&
-                  bom.areas.map((a) => (
-                    <th key={a.id} className="m">
-                      {localName(a.name)}
+                {columns.map(([key, label]) => {
+                  const on = sort?.key === key;
+                  const num = !['name', 'pot', 'water', 'juglone', 'status'].includes(key);
+                  return (
+                    <th key={key} className={num ? 'm' : undefined} aria-sort={on ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                      <button type="button" className="th-sort" onClick={() => setSort((cur) => nextSort(cur, key))} title={t('Rendezés', 'Sort')}>
+                        {label}
+                        <span className="th-arrow" aria-hidden="true">
+                          {on ? (sort!.dir === 'asc' ? '▲' : '▼') : '↕'}
+                        </span>
+                      </button>
+                      {key === 'status' && statusFilter(t('Szűrés státusz szerint', 'Filter by status'))}
                     </th>
-                  ))}
-                <th className="m">{t('Ültetés', 'Plant')}</th>
-                <th className="m">{t('Rendelés', 'Order')}</th>
-                <th>{t('Kiszerelés', 'Pot size')}</th>
-                <th className="m">Max.</th>
-                <th className="m">{t('Tőtáv', 'Spacing')}</th>
-                <th>{t('Víz', 'Water')}</th>
-                <th>Juglone</th>
-                {prices && <th className="m">{t('Egységár', 'Unit price')}</th>}
-                {prices && <th className="m">{t('Részösszeg', 'Subtotal')}</th>}
-                <th>{t('Státusz', 'Status')}</th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
-              {bom.rows.map((r) => (
+              {rows.map((r) => (
                 <tr key={r.plant.code}>
                   <td className="bom-plant">
                     <span className="bom-name">

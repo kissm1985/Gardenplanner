@@ -1,4 +1,4 @@
-import { menuItem, openArea } from './helpers';
+import { openArea, openView } from './helpers';
 import { expect, test } from '@playwright/test';
 
 test('planting schedule: window, checklist ticks persist; care calendar and mulch', async ({ page }) => {
@@ -22,10 +22,10 @@ test('planting schedule: window, checklist ticks persist; care calendar and mulc
 
   await page.getByRole('button', { name: 'Lista', exact: true }).click();
   await page.getByRole('button', { name: /Ültetési menetrend és gondozás/ }).click();
-  await page.getByLabel('Kezdés').fill('2026-10-20');
-  await page.getByLabel('Befejezés').fill('2026-10-26');
-  await page.getByRole('button', { name: 'Menetrend készítése' }).click();
-  await expect(page.locator('.day')).toHaveCount(7);
+  // No date inputs (0.12.0): the next autumn planting period, 20 Oct – 3 Nov.
+  await expect(page.locator('input[type=date]')).toHaveCount(0);
+  await expect(page.locator('.sched-window')).toHaveText('Ültetési időszak: október 20. – november 3.');
+  await expect(page.locator('.day')).toHaveCount(15);
   const first = page.locator('.task').first();
   await expect(first).toContainText('Talaj-előkészítés – Házoldali sáv');
   await expect(page.locator('.warn').first()).toContainText('első fagy');
@@ -35,10 +35,10 @@ test('planting schedule: window, checklist ticks persist; care calendar and mulc
   await page.waitForTimeout(600);
   await page.reload();
   await openArea(page);
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await page.getByRole('button', { name: 'Menetrend és gondozás' }).click();
   await expect(page.locator('.task').first().locator('input')).toBeChecked();
-  await expect(page.getByLabel('Kezdés')).toHaveValue('2026-10-20');
+  await expect(page.locator('.sched-window')).toContainText('október 20.');
 
   await page.getByRole('tab', { name: 'Gondozási naptár' }).click();
   await expect(page.locator('.month-card')).toHaveCount(12);

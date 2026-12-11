@@ -2,6 +2,23 @@
 
 A legújabb verzió van felül. Az alkalmazás verziószáma a kezdőoldal alján és a Névjegyben látszik.
 
+## 0.12.0 – 2026-12-11
+
+Egyszerűbb felület, beszédesebb feliratok:
+
+- **Feliratok**: a terület adatai a felső sáv alatt, külön sorban: **Fekvés: dél**, **Napsütés: 13:00-ig** (vagy *egész nap / félárnyék / árnyék*).
+- **Újra és Nézet a felső sávban**, ikongombként a Visszavonás mellett; a ⋯ menüből kikerültek.
+- **10 új felület**: Fa terasz, Lépőkősor, Betonfelület, Kocsibeálló, Gyeprács, Műfű, Homokozó, valamint Virágos rét, Sziklakert és Esőkert – az utóbbi háromba ültetni is lehet.
+- **5 új objektum**: Pergola, Kerti asztal székekkel, Tűzrakóhely/grill, Kerti lámpa, Madáritató (a 3D látványtervben is).
+- **Fal, Ablak, Fa, Diófa**: újként már nem tehetők le; a régi tervekben, sablonokban és példatervekben megmaradnak, szerkeszthetők, és a szabályok számolnak velük. Fát és diófát növényként ültess.
+- **Juglonzóna a diófa növénytől**: a tervre ültetett dió (*Juglans*, JG) maga jelöli ki a zónát; a figyelmeztetések és a gondozási feladat is ezzel számol.
+- **Növénylista**: minden oszlop rendezhető (növekvő/csökkenő); az állapotszűrő az *Állapot* oszlop fejlécébe került. Telefonon a kártyák fölött **Rendezés** és **Státusz szűrő** legördülő.
+- **Ültetési menetrend**: nincs dátummező; a következő őszi ültetési időszakra készül. Egy régebben mentett időszak és a pipák megmaradnak.
+- **Helyszín és éghajlat** űrlap megszűnt: a fagyfigyelmeztetések az országos átlaggal számolnak, településnév nélkül; a látványterv-leírásban sincs település. A régi tervben mentett helyszínt a program figyelmen kívül hagyja.
+- **Megosztás**: a Projekt ablak már nem készít csak olvasható linket; a korábban elküldött linkek továbbra is megnyílnak. A lista *Megosztás* gombja megmaradt.
+- **Látványterv** a ⋯ menüben; a Projekt ablakból kikerült. A ChatGPT-s rész egy blokk három alcímmel (Nézőpont, Stílus és hangulat, Kész látványképek).
+- **Nyomtatás és exportálás**: a *Kép a rajzról* és a *Nyomtatás / PDF* egy blokkban a Projekt ablakban.
+
 ## 0.11.1 – 2026-12-08
 
 - **Miért nem látszanak a növényábrák?** Koncepcióterv-módban a *Nézet és rétegek* ablak megmondja, ha valami miatt mégis színes jelek látszanak: az **Évszak** eszköznél szándékosan a hónap színei látszanak (a többi eszköznél visszajönnek az ábrák); a saját és az átírt kódú növényeknek pedig nincs ábrájuk – az ablak felsorolja őket, és megmondja, hogy az adatlap *Piktogram* mezőjében választható nekik egy.

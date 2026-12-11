@@ -1,5 +1,6 @@
-import { menuItem } from './helpers';
+import { menuItem, openView } from './helpers';
 import { readFileSync } from 'node:fs';
+import { shareUrl } from '../../src/engine/share';
 import { expect, test, type Page } from '@playwright/test';
 
 async function setup(page: Page) {
@@ -41,12 +42,14 @@ test('acceptance: JSON backup restores the project exactly', async ({ page }) =>
   expect(JSON.parse(readFileSync((await dl2.path())!, 'utf8'))).toEqual(saved);
 });
 
-test('share link opens a read-only page on another device', async ({ page, browser, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('a read-only link sent earlier still opens on another device', async ({ page, browser }) => {
+  // 0.12.0 no longer makes these links (D6), but the ones already sent must keep working.
   await setup(page);
   await menu(page);
-  await page.getByRole('button', { name: 'Csak olvasható link' }).click();
-  const link = await page.getByLabel('Megosztható link').inputValue();
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Teljes mentés (JSON)' }).click()]);
+  const project = JSON.parse(readFileSync((await dl.path())!, 'utf8'));
+  await expect(page.locator('dialog[open]').getByRole('button', { name: 'Csak olvasható link' })).toHaveCount(0);
+  const link = shareUrl(project, page.url());
   expect(link).toContain('#view=');
   const other = await browser.newContext();
   const q = await other.newPage();
@@ -84,7 +87,7 @@ test('print document: one page per area plus summary; images download', async ({
 
 test('background image: upload, then set the scale with two points', async ({ page }) => {
   const { b, cm } = await setup(page);
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await page.getByRole('button', { name: 'Rögzített elemek' }).click();
   await page.locator('dialog[open] input[type=file][accept="image/*"]').setInputFiles('public/icon-512.png');
   await expect(page.locator('.bg-image')).toHaveAttribute('width', '120');
@@ -101,8 +104,7 @@ test('background image: upload, then set the scale with two points', async ({ pa
 test('ChatGPT visualisation: brief is copied and the plan PNG downloads', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await setup(page);
-  await menu(page);
-  await page.getByRole('button', { name: 'Látványterv megnyitása' }).click();
+  await menuItem(page, 'Látványterv');
   await page.locator('dialog[open]').getByLabel('Évszak').selectOption('2');
   await page.getByRole('button', { name: 'Leírás másolása' }).click();
   const text = await page.getByLabel('Leírás a látványtervhez').inputValue();
@@ -164,7 +166,7 @@ test('Látványterv: camera on the plan, style and mood, send in one step, finis
   await dlg.locator('.sheet-head button[aria-label="Bezárás"]').click();
   // Back on the plan the camera is hidden; the View layer can show it.
   await expect(page.locator('.camera')).toHaveCount(0);
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await page.locator('dialog[open] .view-advanced summary').click(); // the camera layer is under Advanced
   await page
     .locator('dialog[open]')

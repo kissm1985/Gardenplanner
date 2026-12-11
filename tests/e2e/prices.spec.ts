@@ -2,7 +2,7 @@
 // the exports and the print document; the choice survives a reload.
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { menuItem } from './helpers';
+import { menuItem, openView } from './helpers';
 
 async function plantRowAndOpenList(page: Page) {
   await page.getByRole('button', { name: 'Sor', exact: true }).click();
@@ -24,7 +24,7 @@ async function csvText(page: Page) {
 }
 
 async function setPrices(page: Page, on: boolean) {
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   const box = page.locator('dialog[open]').getByRole('checkbox', { name: /Árak megjelenítése/ });
   if (on) await box.check();
   else await box.uncheck();

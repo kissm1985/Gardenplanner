@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { menuItem } from './helpers';
+import { openView } from './helpers';
 
 // 0.11.1: the View sheet says why a concept plan still shows coloured symbols.
 test('concept plan: notes for the season view and for plants without a drawing', async ({ page }) => {
@@ -29,7 +29,7 @@ test('concept plan: notes for the season view and for plants without a drawing',
   await expect(page.locator('.plants .plant-code')).toHaveText('ZZ');
 
   const dlg = page.locator('dialog[open]');
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await expect(dlg.getByLabel(/Koncepcióterv/)).toBeChecked();
   const notes = dlg.locator('.plan-style-note');
   await expect(notes).toHaveCount(1);
@@ -44,7 +44,7 @@ test('concept plan: notes for the season view and for plants without a drawing',
   // Season tool: every plant is a coloured symbol, and the sheet says why.
   await page.getByRole('button', { name: 'Évszak', exact: true }).click();
   await expect(page.locator('.plants image.plant-picto')).toHaveCount(0);
-  await menuItem(page, 'Nézet és rétegek');
+  await openView(page);
   await expect(notes).toHaveCount(2);
   await expect(notes.first()).toContainText('Évszak nézetben a színes jelek látszanak');
 });

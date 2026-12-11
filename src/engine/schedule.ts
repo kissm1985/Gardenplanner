@@ -6,7 +6,7 @@ import { plantName } from '../model/plants';
 import type { Area, Plant, Project } from '../model/types';
 import { chosenItems } from './bom';
 import { itemCount } from './fill';
-import { gardenLocation, type MonthDay } from '../model/location';
+import { HU_FROST, type MonthDay } from '../model/location';
 import { localName } from '../i18n/names';
 import { locale, t } from '../i18n';
 
@@ -191,22 +191,22 @@ export function buildSchedule(project: Project, start: string, end: string): { d
 
   const s = fromIso(start);
   const e = fromIso(end);
-  const loc = gardenLocation(project.settings);
+  const loc = HU_FROST;
   const lastFrost = new Date(s.getFullYear(), loc.lastFrost.month - 1, loc.lastFrost.day);
   const firstFrost = new Date(e.getFullYear(), loc.firstFrost.month - 1, loc.firstFrost.day);
   const fmtMd = (d: MonthDay) => new Date(2000, d.month - 1, d.day).toLocaleDateString(locale(), { month: 'long', day: 'numeric' });
   if (s < lastFrost && s.getMonth() >= 1)
     notes.push(
       t(
-        `${loc.name}: kb. ${fmtMd(loc.lastFrost)}-ig lehet fagy. A kezdés előtt figyeld az előrejelzést, a friss ültetést takard.`,
-        `${loc.name}: frost is possible until about ${fmtMd(loc.lastFrost)}. Watch the forecast and cover fresh plantings.`,
+        `Az országos átlag szerint kb. ${fmtMd(loc.lastFrost)}-ig lehet fagy. A kezdés előtt figyeld az előrejelzést, a friss ültetést takard.`,
+        `On the national average, frost is possible until about ${fmtMd(loc.lastFrost)}. Watch the forecast and cover fresh plantings.`,
       ),
     );
   if (e > firstFrost && e.getMonth() >= 8)
     notes.push(
       t(
-        `${loc.name}: az első fagy kb. ${fmtMd(loc.firstFrost)} körül várható. A fagy előtt öntözz be alaposan, a mulcs védi a gyökereket. Fát és évelőt még 1–2 hétig lehet ültetni, amíg a talaj nem fagy.`,
-        `${loc.name}: the first frost is expected around ${fmtMd(loc.firstFrost)}. Water in well before it; mulch protects the roots. Trees and perennials can still go in for 1–2 weeks while the soil is not frozen.`,
+        `Az országos átlag szerint az első fagy kb. ${fmtMd(loc.firstFrost)} körül várható. A fagy előtt öntözz be alaposan, a mulcs védi a gyökereket. Fát és évelőt még 1–2 hétig lehet ültetni, amíg a talaj nem fagy.`,
+        `On the national average, the first frost is expected around ${fmtMd(loc.firstFrost)}. Water in well before it; mulch protects the roots. Trees and perennials can still go in for 1–2 weeks while the soil is not frozen.`,
       ),
     );
   if (e.getMonth() >= 5 && e.getMonth() <= 7)

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 're
 import { flushSync } from 'react-dom';
 import { SNAP_CM } from './canvas/constants';
 import { evaluate, partition } from './engine/rules';
-import { ORIENTATION_LABEL } from './model/types';
+import { facingLabel, sunLabel } from './engine/areaMeta';
 import { activeVariant, selectCurrentArea, selectItems, useProject } from './store/projectStore';
 import { useUi, type Layers, type Tool } from './store/uiStore';
 import { FIXTURE_LABEL } from './model/fixtures';
@@ -301,7 +301,7 @@ export function App({ loading }: { loading: boolean }) {
       : []),
     {
       id: 'visual',
-      label: t('Látványterv (ChatGPT)', 'Visualisation (ChatGPT)'),
+      label: t('Látványterv', 'Visualisation'),
       hint: t('Kamera a rajzon, leírás és kép küldése, kész képek', 'Camera on the plan, send brief and image, finished images'),
       words: 'kép kamera chatgpt ai mi',
       run: () => setSheet('visual'),
@@ -344,9 +344,9 @@ export function App({ loading }: { loading: boolean }) {
     },
     {
       id: 'project',
-      label: t('Projekt: betöltés, megosztás, nyomtatás, képek', 'Project: load, share, print, images'),
-      hint: t('Link, PNG, SVG, PDF, helyszín, névjegy', 'Link, PNG, SVG, PDF, location, about'),
-      words: 'pdf png link helyszín éghajlat',
+      label: t('Projekt: mentés, betöltés, nyomtatás, képek', 'Project: save, load, print, images'),
+      hint: t('JSON, PNG, SVG, PDF, névjegy', 'JSON, PNG, SVG, PDF, about'),
+      words: 'pdf png svg json mentés nyomtatás',
       run: () => setSheet('project'),
     },
     {
@@ -407,7 +407,7 @@ export function App({ loading }: { loading: boolean }) {
     area.fixtures.some((x) => x.id === selectedFixture);
   const steps: Step[] = [
     { id: 'area', label: t('Terület megadása (méret, fekvés, napsütés)', 'Set up an area (size, facing, sun)'), done: project.areas.length > 0, run: () => setSheet('areas') },
-    { id: 'fixtures', label: t('Rögzített elemek (fal, gyep, fa…)', 'Fixed elements (wall, lawn, tree…)'), done: anyFixtures, run: tool_('fixtures') },
+    { id: 'fixtures', label: t('Rögzített elemek (gyep, terasz, kerítés…)', 'Fixed elements (lawn, deck, fence…)'), done: anyFixtures, run: tool_('fixtures') },
     { id: 'plants', label: t('Növények elhelyezése', 'Place plants'), done: anyItems, run: tool_('plant') },
     { id: 'warnings', label: t('Hibák javítása a figyelmeztetések alapján', 'Fix errors from the warnings'), done: anyItems && errors === 0, run: () => setSheet('warnings') },
     {
@@ -443,12 +443,6 @@ export function App({ loading }: { loading: boolean }) {
         </button>
         <button type="button" className="area-switch" onClick={() => setSheet('areas')} aria-haspopup="dialog">
           <span className="area-name">{area ? localName(area.name) : t('Nincs terület', 'No area')}</span>
-          {area && (
-            <span className="area-meta mono">
-              {area.widthCm} × {area.lengthCm} cm · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · {ORIENTATION_LABEL[area.orientation]}
-              {area.sunUntil && ` · ${area.sunUntil}`}
-            </span>
-          )}
         </button>
         <div className="top-actions">
           <button
@@ -461,14 +455,26 @@ export function App({ loading }: { loading: boolean }) {
           >
             ↶
           </button>
+          <button type="button" className="icon-btn" onClick={redoWithNote} disabled={!canRedo} aria-label={t('Újra', 'Redo')} title={t(`Újra (${MOD}+Y)`, `Redo (${MOD}+Y)`)}>
+            ↷
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setSheet('view')}
+            aria-label={t('Nézet és rétegek', 'View and layers')}
+            title={t('Nézet és rétegek', 'View and layers')}
+          >
+            ◫
+          </button>
           <button type="button" className="icon-btn help-btn" onClick={() => openHelp(HELP_SECTION[tool])} aria-label={t('Súgó: felhasználói útmutató', 'Help: user guide')}>
             ?
           </button>
           <TopMenu
-            canRedo={canRedo}
-            onView={() => setSheet('view')}
             onKeys={() => setSheet('keys')}
+            onHelp={() => openHelp(HELP_SECTION[tool])}
             onProject={() => setSheet('project')}
+            onVisual={() => requireFeature('visual', () => setSheet('visual'))}
             onQuick={() => setSheet('quick')}
             onFeedback={() => setSheet('feedback')}
           />
@@ -483,6 +489,15 @@ export function App({ loading }: { loading: boolean }) {
           </button>
         </div>
       </header>
+      {/* The area's data on a row of its own, so "Fekvés: dél · Napsütés: egész nap" stays readable next to the buttons. */}
+      {area && (
+        <div className="area-meta">
+          <span>
+            {area.widthCm} × {area.lengthCm} cm
+          </span>{' '}
+          · <b className="meta-count">{t(`${total} tő`, `${total} plants`)}</b> · <span>{facingLabel(area)}</span> · <span>{sunLabel(area)}</span>
+        </div>
+      )}
 
       <BackupReminder />
       <WhatsNew />
@@ -735,7 +750,6 @@ export function App({ loading }: { loading: boolean }) {
                   setCoach(true);
                 }}
                 onDone={() => setSheet(null)}
-                onVisual={() => setSheet('visual')}
                 onLegal={() => setSheet('legal')}
               />
             </Lazy>
